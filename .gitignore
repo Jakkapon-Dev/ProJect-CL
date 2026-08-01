@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Excluded html & asset files (User Request)
+assets/
+index.html
+index เพิ่มตัวเลือก.html
+index อนิเมะชั่น.html
+
+# Environment & logs
+.env
+.env.local
+*.log
+
+# OS & IDE junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
