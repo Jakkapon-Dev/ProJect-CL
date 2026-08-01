@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring Personal Color Explorer</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* 1. ค่าเริ่มต้นหน้าเมนูเลือกฤดู (Clean / Monochrome) */
+        /* -------------------------------------------------------------------------- */
+        :root {
+            --bg-main: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-main: #212529;
+            --text-muted: #6c757d;
+            --primary-accent: #111111;
+            --border-color: #e9ecef;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* 2. หน้าจอโหลด (Loading Screen) */
+        /* -------------------------------------------------------------------------- */
+        .loading-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 60px 0;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--border-color);
+            border-top: 4px solid var(--primary-accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* 3. หน้าเลือกฤดูกาลหลัก (Season Selector) */
+        /* -------------------------------------------------------------------------- */
+        .view-section {
+            display: none;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            transition: all 0.5s ease;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        .main-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--primary-accent);
+            transition: color 0.5s ease;
+        }
+
+        .btn-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .season-btn {
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--card-bg);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .season-btn:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary-accent);
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* 4. หน้า Spring Dashboard & Color Swatches */
+        /* -------------------------------------------------------------------------- */
+        .tag-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            background: var(--primary-accent);
+            color: #ffffff;
+            margin-bottom: 15px;
+            transition: background 0.5s ease;
+        }
+
+        .desc-box {
+            margin: 20px 0;
+            line-height: 1.7;
+            color: var(--text-muted);
+            transition: color 0.5s ease;
+        }
+
+        /* กล่องเตือนสีที่ควรหลีกเลี่ยง */
+        .avoid-box {
+            background: rgba(0, 0, 0, 0.04);
+            border-left: 4px solid var(--primary-accent);
+            padding: 15px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+
+        /* จานสีให้คลิกเลือกลิสต์สี */
+        .color-palette-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .swatch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .swatch-card {
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s ease;
+            background: var(--card-bg);
+        }
+
+        .swatch-card:hover {
+            transform: scale(1.05);
+        }
+
+        .color-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin: 0 auto 8px auto;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .swatch-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .nav-back-btn {
+            padding: 10px 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text-main);
+            cursor: pointer;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- 1. หน้าเลือกฤดูกาลเริ่มต้น -->
+        <div id="viewHome" class="view-section active">
+            <span class="tag-badge">Personal Color</span>
+            <h1 class="main-title">Select Your Season</h1>
+            <p class="desc-box">เลือกฤดูกาลที่ต้องการเพื่อสำรวจ Palette สี และทดลองเปลี่ยนธีมแบบเจาะจงสี</p>
+
+            <div class="btn-grid">
+                <button class="season-btn" onclick="loadSeason('spring')">🌸 Spring</button>
+                <button class="season-btn" onclick="alert('ลองกด Spring ดูก่อนได้เลยครับ!')">🌊 Summer</button>
+                <button class="season-btn" onclick="alert('ลองกด Spring ดูก่อนได้เลยครับ!')">🍂 Autumn</button>
+                <button class="season-btn" onclick="alert('ลองกด Spring ดูก่อนได้เลยครับ!')">❄️ Winter</button>
+            </div>
+        </div>
+
+        <!-- 2. หน้าจอ Loading Animation (หมุน 1.5 วินาที) -->
+        <div id="loadingScreen" class="loading-screen">
+            <div class="spinner"></div>
+            <p style="font-weight: 600; letter-spacing: 0.5px;">กำลังโหลดธีม Spring...</p>
+        </div>
+
+        <!-- 3. หน้าแสดงรายละเอียด Spring & เลือกสีเฉพาะ -->
+        <div id="viewSpring" class="view-section">
+            <span class="tag-badge" id="springBadge">Spring Palette 🌸</span>
+            <h1 class="main-title" id="springTitle">Spring Theme</h1>
+
+            <div class="desc-box">
+                <p><strong>ลักษณะสี:</strong> โทนอุ่น สว่าง สดใส รู้สึกสดชื่น มีชีวิตชีวา (Warm & Bright)</p>
+            </div>
+
+            <div class="avoid-box">
+                ⚠️ <strong>สีที่ควรหลีกเลี่ยง:</strong> สีดำสนิท, สีเทาเข้ม, สีโทนหม่นอมเทา (จะทำให้ใบหน้าหมอง)
+            </div>
+
+            <div class="color-palette-title">คลิกเลือกสีเพื่อทดสอบธีมเว็บ:</div>
+
+            <!-- จานสี Spring ทั้งหมดให้เลือก -->
+            <div class="swatch-grid">
+                <!-- กลุ่ม Peach / Coral / Warm Pink -->
+                <div class="swatch-card" onclick="applyColorTheme('peach')">
+                    <div class="color-circle" style="background: #ffb5a7;"></div>
+                    <div class="swatch-name">Peach</div>
+                </div>
+                <div class="swatch-card" onclick="applyColorTheme('coral')">
+                    <div class="color-circle" style="background: #ff7e67;"></div>
+                    <div class="swatch-name">Coral</div>
+                </div>
+                <div class="swatch-card" onclick="applyColorTheme('lime')">
+                    <div class="color-circle" style="background: #cddc39;"></div>
+                    <div class="swatch-name">Bright Lime</div>
+                </div>
+                <div class="swatch-card" onclick="applyColorTheme('cream')">
+                    <div class="color-circle" style="background: #fdf6e3;"></div>
+                    <div class="swatch-name">Cream</div>
+                </div>
+                <div class="swatch-card" onclick="applyColorTheme('camel')">
+                    <div class="color-circle" style="background: #c19a6b;"></div>
+                    <div class="swatch-name">Camel</div>
+                </div>
+            </div>
+
+            <button class="nav-back-btn" onclick="goHome()">← กลับหน้าหลัก</button>
+        </div>
+
+    </div>
+
+    <script>
+        const viewHome = document.getElementById('viewHome');
+        const loadingScreen = document.getElementById('loadingScreen');
+        const viewSpring = document.getElementById('viewSpring');
+
+        // ฟังก์ชันโหลดหน้าฤดูกาล พร้อมอนิเมชันหมุน 1.5 วินาที
+        function loadSeason(season) {
+            // 1. ซ่อนหน้าหลัก
+            viewHome.classList.remove('active');
+
+            // 2. แสดงหน้าหมุน Loading
+            loadingScreen.style.display = 'flex';
+
+            // 3. หน่วงเวลา 1.5 วินาที (1500ms) แล้วค่อยโชว์หน้า Spring
+            setTimeout(() => {
+                loadingScreen.style.display = 'none';
+                viewSpring.classList.add('active');
+            }, 1500);
+        }
+
+        // ระบบเปลี่ยนธีมสีตามสีที่ผู้ใช้กดเลือกใน Spring (เช่น Peach, Coral)
+        const colorThemes = {
+            peach: {
+                bgMain: '#fff5f2',        /* พีชอ่อนมาก เป็นพื้นหลังสบายตา */
+                cardBg: '#ffffff',
+                textMain: '#5c3a21',      /* น้ำตาลอุ่น (หลีกเลี่ยงสีดำ) */
+                textMuted: '#8c6547',
+                primaryAccent: '#ff7e67'  /* ส้มพีชเข้มสดใส เป็นสีเน้นหลัก */
+            },
+            coral: {
+                bgMain: '#fff0ed',
+                cardBg: '#ffffff',
+                textMain: '#4a1e1b',
+                textMuted: '#7a3f3a',
+                primaryAccent: '#e64a19'  /* โทนส้มปะการัง */
+            },
+            lime: {
+                bgMain: '#f9fbe7',
+                cardBg: '#ffffff',
+                textMain: '#333b14',
+                textMuted: '#556223',
+                primaryAccent: '#82b1ff'
+            },
+            cream: {
+                bgMain: '#fdfbf7',
+                cardBg: '#ffffff',
+                textMain: '#4a3b32',
+                textMuted: '#735f52',
+                primaryAccent: '#d4a373'  /* โทนครีม-อูฐ อบอุ่น */
+            },
+            camel: {
+                bgMain: '#f7f3ee',
+                cardBg: '#ffffff',
+                textMain: '#2b1e16',
+                textMuted: '#5e4839',
+                primaryAccent: '#a66a38'
+            }
+        };
+
+        function applyColorTheme(colorKey) {
+            const theme = colorThemes[colorKey];
+            const root = document.documentElement;
+
+            // อัปเดต CSS Variables ให้สอดคล้องกันทั้งหน้า
+            root.style.setProperty('--bg-main', theme.bgMain);
+            root.style.setProperty('--card-bg', theme.cardBg);
+            root.style.setProperty('--text-main', theme.textMain);
+            root.style.setProperty('--text-muted', theme.textMuted);
+            root.style.setProperty('--primary-accent', theme.primaryAccent);
+        }
+
+        // ฟังก์ชันย้อนกลับหน้าแรก
+        function goHome() {
+            viewSpring.classList.remove('active');
+            viewHome.classList.add('active');
+
+            // รีเซ็ตกลับเป็นสีมินิมอลหน้าแรก
+            const root = document.documentElement;
+            root.style.setProperty('--bg-main', '#f8f9fa');
+            root.style.setProperty('--card-bg', '#ffffff');
+            root.style.setProperty('--text-main', '#212529');
+            root.style.setProperty('--text-muted', '#6c757d');
+            root.style.setProperty('--primary-accent', '#111111');
+        }
+    </script>
+</body>
+
+</html>

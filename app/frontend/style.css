@@ -1,0 +1,531 @@
+/* ==========================================================================
+   COLORISTSHOP - Pure Neutral Canvas with Circular Reveal Theme Morphing
+   ========================================================================== */
+
+/* 1. INITIAL MONOCHROME BLACK, GRAY, WHITE THEME (BEFORE SEASON SELECT) */
+:root, html[data-season="default"], html:not([data-season]) {
+  --bg-dark: #0f0f12;
+  --bg-card: #18181d;
+  --bg-glass: rgba(24, 24, 29, 0.92);
+  --border-glass: rgba(255, 255, 255, 0.16);
+
+  --text-main: #ffffff;
+  --text-muted: #a0a0ab;
+  --text-dim: #71717a;
+
+  --accent-gold: #ffffff;
+  --neon-accent: #ffffff;
+  --icon-bg: #272730;
+
+  --font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --transition-normal: 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* 🌸 Spring Season Theme (Warm Coral & Peach Glow) */
+html[data-season="spring"] {
+  --bg-dark: #fff5f0;
+  --bg-card: #ffffff;
+  --text-main: #2d1810;
+  --text-muted: #8c5a4a;
+  --neon-accent: #ff6b4a;
+  --border-glass: rgba(255, 107, 74, 0.2);
+  --shadow-card: 0 15px 35px rgba(255, 107, 74, 0.12);
+}
+
+/* ☀️ Summer Season Theme (Soft Lavender & Pastel Sky) */
+html[data-season="summer"] {
+  --bg-dark: #f4f3fa;
+  --bg-card: #ffffff;
+  --text-main: #1b1528;
+  --text-muted: #6a5b8c;
+  --neon-accent: #7c5ac2;
+  --border-glass: rgba(124, 90, 194, 0.2);
+  --shadow-card: 0 15px 35px rgba(124, 90, 194, 0.12);
+}
+
+/* 🍂 Autumn Season Theme (Amber Terracotta & Earthy Ochre) */
+html[data-season="autumn"] {
+  --bg-dark: #fdf5ec;
+  --bg-card: #ffffff;
+  --text-main: #2a1a08;
+  --text-muted: #8c5d26;
+  --neon-accent: #d97706;
+  --border-glass: rgba(217, 119, 6, 0.2);
+  --shadow-card: 0 15px 35px rgba(217, 119, 6, 0.12);
+}
+
+/* ❄️ Winter Season Theme (Cool Cyan & Midnight Contrast) */
+html[data-season="winter"] {
+  --bg-dark: #edfcf9;
+  --bg-card: #ffffff;
+  --text-main: #062c30;
+  --text-muted: #2d6a70;
+  --neon-accent: #00b4d8;
+  --border-glass: rgba(0, 180, 216, 0.2);
+  --shadow-card: 0 15px 35px rgba(0, 180, 216, 0.12);
+}
+
+/* 5-SECOND RIPPLE CONTAINER & ANIMATION (FROM เทคนิคการเปลี่ยนสี.html) */
+#ripple-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.color-ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: rippleExpand 5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  will-change: transform;
+}
+
+@keyframes rippleExpand {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(4.5);
+  }
+}
+
+/* Global Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+  position: relative;
+  /* ⚡ เปลี่ยนสีตัวอักษรและคอนทราสต์ทันที (0.1s) */
+  transition: color 0.1s ease;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.glass-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-glass);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  /* ⚡ สลับสีพื้นหลังการ์ดและขอบการ์ดรวดเร็ว (0.1s) */
+  transition: background-color 0.1s ease, border-color 0.1s ease, color 0.1s ease, transform var(--transition-normal);
+}
+
+/* Header & Navigation */
+.main-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(246, 246, 246, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-glass);
+  padding: 1.1rem 0;
+  transition: display 0.3s ease;
+}
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.brand-logo { text-decoration: none; }
+.brand-name {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 3px;
+  color: var(--text-main);
+}
+.brand-name .highlight { color: var(--text-main); }
+
+.header-search { max-width: 250px; position: relative; }
+.header-search input {
+  width: 100%; background: #ffffff; border: 1px solid var(--border-glass); border-radius: 20px; padding: 0.4rem 1rem 0.4rem 2.2rem; font-size: 0.8rem; color: var(--text-main); outline: none;
+}
+.header-search .search-icon {
+  position: absolute; left: 0.8rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.75rem;
+}
+
+.main-nav { display: flex; align-items: center; gap: 0.8rem; }
+.nav-link {
+  color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 600; padding: 0.4rem 0.6rem; border-radius: 8px; transition: all 0.2s ease;
+}
+.nav-link:hover, .nav-link.active { color: var(--text-main); background: rgba(0,0,0,0.05); }
+
+.header-actions { display: flex; align-items: center; gap: 1rem; }
+.icon-text-link {
+  display: inline-flex; align-items: center; gap: 0.4rem; color: var(--text-main); font-size: 0.85rem; font-weight: 600; text-decoration: none;
+}
+
+/* Footer Styling */
+.main-footer {
+  background: #111111;
+  color: #f6f6f6;
+  padding: 3rem 0 1.5rem 0;
+  margin-top: 3rem;
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; }
+.footer-brand p { font-size: 0.85rem; color: #aaaaaa; margin-top: 0.5rem; }
+.footer-column h4 { font-size: 0.95rem; margin-bottom: 1rem; color: #ffffff; }
+.footer-column ul { list-style: none; }
+.footer-column a { color: #aaaaaa; text-decoration: none; font-size: 0.85rem; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 2rem; padding-top: 1rem; font-size: 0.75rem; color: #888888; }
+
+/* Buttons System */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.8rem 1.8rem; border-radius: 30px; font-weight: 700; font-size: 0.95rem; cursor: pointer; border: none; text-decoration: none; transition: all var(--transition-normal);
+}
+.btn-primary { background: #111111; color: #ffffff; }
+.btn-primary:hover { background: #333333; transform: translateY(-2px); }
+.btn-glow { box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12); }
+.btn-glass { background: #ffffff; border: 1px solid var(--border-glass); color: var(--text-main); }
+.btn-glass:hover { background: #f0f0f0; }
+.btn-secondary { background: #f0f0f0; border: 1px solid var(--border-glass); color: var(--text-main); }
+.btn-block { width: 100%; }
+.btn-sm { padding: 0.5rem 1rem; font-size: 0.85rem; }
+.btn-lg { padding: 1rem 2rem; font-size: 1.1rem; }
+
+/* SPA PAGE SWITCHING ANIMATION */
+.spa-page {
+  display: none; padding: 2.5rem 0; animation: fadeIn 0.4s ease-in-out;
+}
+.spa-page.active { display: block; }
+
+#page-landing.active {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* HIDE HEADER & FOOTER ON LANDING PAGE */
+body.landing-mode .main-header,
+body.landing-mode .main-footer {
+  display: none !important;
+}
+
+/* ==========================================================================
+   SPACIOUS FULL-SCREEN PORTAL DESIGN (PLAIN NEUTRAL MONOCHROME INITIAL STATE)
+   ========================================================================== */
+.ascii-wireframe-portal {
+  max-width: 1050px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.portal-main-title {
+  font-family: var(--font-serif);
+  font-size: 4.5rem;
+  font-weight: 800;
+  letter-spacing: 8px;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+  line-height: 1.05;
+}
+.portal-sub-tagline {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 2rem;
+}
+
+/* Active Theme Badge */
+.active-theme-badge-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2.2rem;
+}
+.active-theme-badge {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-glass);
+  color: var(--text-main);
+  padding: 0.65rem 1.6rem;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-card);
+  transition: all 0.35s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.active-theme-badge strong {
+  color: var(--neon-accent, #ffffff);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.portal-instruction-prompt {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 2.2rem;
+}
+
+/* 2x2 Season Cards Grid - Full Width & High Impact */
+.season-cards-grid-ascii {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.season-card-ascii {
+  background: var(--bg-card);
+  border: 2px solid var(--border-glass);
+  border-radius: 24px;
+  padding: 2.2rem 1.8rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: left;
+  color: var(--text-main);
+  box-shadow: var(--shadow-card);
+  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.season-icon-ascii {
+  font-size: 2.8rem;
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  background: var(--icon-bg, rgba(255, 255, 255, 0.08));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+.season-label-ascii h3 {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--text-main);
+  margin-bottom: 0.2rem;
+  transition: color 0.3s ease;
+}
+.season-label-ascii span {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.season-card-ascii:hover {
+  transform: translateY(-6px);
+  background: var(--text-main);
+  color: var(--bg-dark);
+  border-color: var(--text-main);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+}
+.season-card-ascii:hover .season-label-ascii h3,
+.season-card-ascii:hover .season-label-ascii span {
+  color: var(--bg-dark);
+}
+.season-card-ascii:hover .season-icon-ascii {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.reset-theme-container {
+  margin-bottom: 2.8rem;
+}
+
+/* 3 Stacked Full-Width Buttons */
+.stacked-actions-ascii {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.ascii-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.35rem 2rem;
+  border: 2px solid var(--border-glass);
+  border-radius: 22px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-card);
+  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.ascii-btn .btn-icon {
+  font-size: 1.45rem;
+}
+.ascii-btn:hover {
+  background: var(--text-main);
+  color: var(--bg-dark);
+  border-color: var(--text-main);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* PAGE 2: MYSTERY BOX & WHEEL */
+.game-wrapper { padding: 3rem 2rem; max-width: 700px; margin: 0 auto; }
+.game-desc { color: var(--text-muted); margin-bottom: 2rem; }
+.wheel-container { position: relative; width: 280px; height: 280px; margin: 0 auto 2rem auto; }
+.color-wheel { width: 100%; height: 100%; border-radius: 50%; border: 4px solid var(--border-glass); position: relative; overflow: hidden; transition: transform 4s cubic-bezier(0.15, 0.9, 0.2, 1); }
+.wheel-sec { position: absolute; width: 50%; height: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; color: #fff; }
+.sec-winter { top: 0; left: 0; background: #00b4d8; color: #fff; }
+.sec-spring { top: 0; right: 0; background: #ff6b4a; }
+.sec-summer { bottom: 0; right: 0; background: #7c5ac2; color: #fff; }
+.sec-autumn { bottom: 0; left: 0; background: #d97706; }
+.wheel-pointer { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); font-size: 2rem; color: var(--neon-accent); z-index: 10; }
+.game-actions { display: flex; justify-content: center; gap: 1rem; }
+.game-result-box { margin-top: 2rem; padding: 1.5rem; background: #ffffff; border-radius: 16px; border: 1px solid var(--border-glass); }
+
+/* PAGE 3: COLOR QUIZ STEP CARDS */
+.quiz-container { max-width: 800px; margin: 0 auto; padding: 2.5rem; }
+.quiz-progress-bar { height: 8px; background: rgba(0,0,0,0.05); border-radius: 4px; overflow: hidden; margin-bottom: 2rem; }
+.progress-fill { height: 100%; background: var(--text-main); transition: width 0.3s ease; }
+.quiz-step-tag { color: var(--text-main); font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem; }
+.quiz-question { font-size: 1.6rem; margin-bottom: 1.8rem; }
+
+.quiz-options-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-bottom: 2rem; }
+.quiz-option-card { cursor: pointer; }
+.quiz-option-card input { display: none; }
+.option-content { background: #ffffff; border: 1.5px solid var(--text-main); border-radius: 16px; padding: 1.5rem 1rem; text-align: center; height: 100%; transition: all 0.2s ease; }
+.quiz-option-card input:checked + .option-content { border-color: var(--text-main); background: rgba(0,0,0,0.05); transform: translateY(-4px); }
+.option-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem auto; color: #fff; font-size: 1.2rem; }
+.option-content h4 { font-size: 0.95rem; margin-bottom: 0.4rem; }
+.option-content p { font-size: 0.75rem; color: var(--text-muted); }
+.quiz-navigation { display: flex; justify-content: space-between; }
+
+/* PAGE 4: SLOT MACHINE REVEAL */
+.slot-machine-wrapper { max-width: 700px; margin: 0 auto; padding: 3rem 2rem; }
+.slot-machine-box { background: var(--text-main); border: 3px solid var(--text-main); border-radius: 16px; padding: 1.5rem; margin: 2rem 0; overflow: hidden; height: 90px; }
+.slot-reel { display: flex; flex-direction: column; align-items: center; transition: transform 3s cubic-bezier(0.1, 0.9, 0.2, 1); }
+.slot-item { font-size: 2.2rem; font-weight: 800; color: #fff; height: 90px; display: flex; align-items: center; }
+
+.result-details-box { margin-top: 2rem; padding: 2rem; background: #ffffff; border-radius: 16px; border: 1.5px solid var(--text-main); }
+.result-badge-season { font-size: 2.2rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem; }
+.swatches-list { display: flex; justify-content: center; gap: 0.8rem; margin: 1rem 0 1.5rem 0; }
+.swatch-circle { width: 36px; height: 36px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+
+/* PAGE 5: CATALOG & SIDEBAR FILTER */
+.catalog-layout { display: grid; grid-template-columns: 240px 1fr; gap: 2rem; }
+.sidebar-filters { padding: 1.5rem; }
+.sidebar-filters h3 { font-size: 1.1rem; margin-bottom: 1.2rem; }
+.filter-group { margin-bottom: 1.2rem; }
+.filter-group label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.4rem; font-weight: 600; }
+.filter-select { width: 100%; background: rgba(0,0,0,0.03); border: 1px solid var(--border-glass); color: var(--text-main); padding: 0.6rem 0.8rem; border-radius: 12px; outline: none; font-size: 0.85rem; }
+.season-filter-buttons { display: flex; flex-direction: column; gap: 0.4rem; }
+.season-filter-btn { background: rgba(0,0,0,0.03); border: 1px solid var(--border-glass); color: var(--text-muted); padding: 0.5rem; border-radius: 10px; font-size: 0.8rem; cursor: pointer; text-align: left; }
+.season-filter-btn.active { border-color: var(--text-main); color: #fff; background: var(--text-main); }
+
+.catalog-top-bar { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.search-box { position: relative; flex: 1; max-width: 400px; }
+.search-box input { width: 100%; background: #ffffff; border: 1px solid var(--border-glass); border-radius: 20px; padding: 0.6rem 1rem 0.6rem 2.5rem; color: var(--text-main); outline: none; }
+.search-icon { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+
+/* PRODUCT CARD & GRID */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.5rem; }
+.product-card { overflow: hidden; display: flex; flex-direction: column; position: relative; }
+.product-card:hover { transform: translateY(-5px); border-color: var(--text-main); }
+.product-image-box { position: relative; width: 100%; height: 260px; overflow: hidden; }
+.product-img { width: 100%; height: 100%; object-fit: cover; }
+.product-info { padding: 1.2rem; flex: 1; display: flex; flex-direction: column; }
+.product-name { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+.product-price { font-size: 1.2rem; font-weight: 800; color: var(--text-main); }
+.season-tag-badge { font-size: 0.7rem; font-weight: 800; background: rgba(255,255,255,0.9); padding: 3px 8px; border-radius: 6px; position: absolute; top: 10px; left: 10px; color: var(--text-main); border: 1px solid var(--border-glass); }
+
+/* PAGE 6: PDP & AI MATCH BADGE */
+.pdp-wrapper { padding: 2.5rem; }
+.back-link { display: inline-block; margin-bottom: 1.5rem; }
+.pdp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.pdp-img { width: 100%; height: 420px; object-fit: cover; border-radius: 16px; }
+
+.ai-match-badge { background: rgba(0,0,0,0.03); border: 1.5px solid var(--text-main); border-radius: 14px; padding: 1rem 1.2rem; margin: 1.2rem 0; display: flex; gap: 0.8rem; align-items: center; }
+.ai-badge-icon { font-size: 1.5rem; color: var(--text-main); }
+.ai-match-badge h4 { font-size: 0.85rem; color: var(--text-main); }
+.ai-match-badge p { font-size: 0.8rem; color: var(--text-main); }
+
+/* PAGE 7: CART & SUMMARY PAGE */
+.cart-page-grid { display: grid; grid-template-columns: 1fr 340px; gap: 2rem; }
+.cart-page-items { padding: 1.5rem; }
+.cart-page-summary { padding: 1.5rem; }
+
+/* PAGE 8: CHECKOUT PAGE */
+.checkout-wrapper { max-width: 650px; margin: 0 auto; padding: 2.5rem; }
+
+/* PAGE 9: BLOG GRID */
+.blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem; }
+.blog-card { overflow: hidden; }
+.blog-card img { width: 100%; height: 200px; object-fit: cover; }
+.blog-content { padding: 1.2rem; }
+
+/* PAGE 10: LOOKBOOK & SHOPPABLE PHOTOS */
+.lookbook-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; }
+.lookbook-card { position: relative; overflow: hidden; }
+.lookbook-card img { width: 100%; height: 360px; object-fit: cover; }
+.shoppable-tag { position: absolute; bottom: 15px; left: 15px; right: 15px; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); padding: 0.8rem; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border-glass); }
+
+/* PAGE 11: AUTH */
+.auth-card { max-width: 450px; margin: 0 auto; padding: 2.5rem; }
+.social-login-group { display: flex; flex-direction: column; gap: 0.8rem; margin: 1.5rem 0; }
+.auth-divider { border-bottom: 1px solid var(--border-glass); margin: 1.5rem 0; text-align: center; }
+.auth-divider span { background: var(--bg-card); padding: 0 10px; position: relative; top: 10px; font-size: 0.8rem; color: var(--text-muted); }
+
+/* PAGE 12: USER PROFILE & WALLET */
+.profile-grid { display: grid; grid-template-columns: 260px 1fr; gap: 2rem; }
+.profile-card { padding: 1.5rem; }
+.profile-avatar { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem; border: 2px solid var(--text-main); }
+.user-season-tag { font-size: 0.8rem; color: var(--text-main); font-weight: 700; margin-top: 0.4rem; }
+.profile-menu { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1.5rem; }
+.profile-menu-item { background: rgba(0,0,0,0.03); border: 1px solid var(--border-glass); color: var(--text-muted); padding: 0.7rem 1rem; border-radius: 12px; text-align: left; cursor: pointer; font-size: 0.9rem; font-weight: 600; }
+.profile-menu-item.active { border-color: var(--text-main); color: #fff; background: var(--text-main); }
+.profile-content { padding: 2rem; }
+
+/* MODALS & TOAST */
+.toast-container { position: fixed; bottom: 30px; right: 30px; z-index: 2000; display: flex; flex-direction: column; gap: 0.8rem; }
+.toast { background: var(--text-main); border: 1px solid var(--text-main); padding: 0.8rem 1.4rem; border-radius: 14px; color: #fff; display: flex; align-items: center; gap: 0.8rem; animation: slideIn 0.3s ease; }
+@keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .season-cards-grid-ascii { grid-template-columns: 1fr; }
+  .portal-main-title { font-size: 3rem; }
+  .catalog-layout, .profile-grid, .pdp-grid, .cart-page-grid { grid-template-columns: 1fr; }
+  .quiz-options-grid { grid-template-columns: 1fr; }
+  .main-nav { display: none; }
+}

@@ -1,0 +1,137 @@
+[
+  {
+    "id": "prod-1",
+    "name": "Neon Cyberpunk Oversized Jacket",
+    "category": "clothing",
+    "gender": "unisex",
+    "targetSeason": "winter",
+    "colorTone": "neon",
+    "colorHex": "#00f0ff",
+    "price": 3490,
+    "rating": 4.9,
+    "reviewsCount": 42,
+    "image": "./assets/jacket.png",
+    "description": "แจ็กเก็ตโอเวอร์ไซส์สไตล์ Cyberpunk ปักด้วยด้ายสะท้อนแสงนีออน ออกแบบด้วยผ้ากันน้ำเกรดพรีเมียม ระบายอากาศได้ดี ให้ลุคโดดเด่นในทุกสายตา",
+    "isNew": true,
+    "isBestSeller": true,
+    "sizes": ["S", "M", "L", "XL"],
+    "colors": [
+      { "name": "Neon Cyan", "hex": "#00f0ff" },
+      { "name": "Vivid Magenta", "hex": "#ff007f" },
+      { "name": "Deep Shadow", "hex": "#1a1a2e" }
+    ],
+    "aiMatchReason": "เหมาะที่สุดกับคนซีซั่น Winter ❄️ เพราะเฉดสี Neon Cyan สว่างคมตัดกับพื้นหลังเข้ม ช่วยขับสีผิวโทนเย็นให้สว่างโดดเด่นมีออร่า"
+  },
+  {
+    "id": "prod-2",
+    "name": "Vivid Pulse Colorblock Sneakers",
+    "category": "footwear",
+    "gender": "unisex",
+    "targetSeason": "spring",
+    "colorTone": "vivid",
+    "colorHex": "#ff007f",
+    "price": 4290,
+    "rating": 4.8,
+    "reviewsCount": 67,
+    "image": "./assets/sneakers.png",
+    "description": "รองเท้าสนีกเกอร์ตัดต่อสีสันสดใส ออกแบบตามหลักสรีรศาสตร์พร้อมพื้น Air Cushion ซับแรงกระแทก นุ่มสบายตลอดการเดิน",
+    "isNew": true,
+    "isBestSeller": true,
+    "sizes": ["38", "39", "40", "41", "42", "43"],
+    "colors": [
+      { "name": "Electric Pulse", "hex": "#ff007f" },
+      { "name": "Cyber Blue", "hex": "#00d4ff" },
+      { "name": "Solar Flare", "hex": "#ffaa00" }
+    ],
+    "aiMatchReason": "เข้ากันได้ดีเยี่ยมกับสาวก Spring 🌸 สีสันสดใสทรงพลังช่วยเสริมลุคให้ดูมีชีวิตชีวา อบอุ่น และเปี่ยมพลังงาน positive"
+  },
+  {
+    "id": "prod-3",
+    "name": "Prism Iridescent Leather Tote Bag",
+    "category": "accessories",
+    "gender": "women",
+    "targetSeason": "summer",
+    "colorTone": "pastel",
+    "colorHex": "#a855f7",
+    "price": 2890,
+    "rating": 5.0,
+    "reviewsCount": 29,
+    "image": "./assets/bag.png",
+    "description": "กระเป๋าโท้ทหนังแท้เคลือบผิวโฮโลแกรมสลับสีพาสเทล เล่นแสงทุกมิติความเคลื่อนไหว มีช่องใส่ของกว้างขวางพร้อมช่องกันกระแทกใส่ iPad/Laptop",
+    "isNew": false,
+    "isBestSeller": true,
+    "sizes": ["One Size"],
+    "colors": [
+      { "name": "Prism Pastel", "hex": "#a855f7" },
+      { "name": "Rose Gold Glow", "hex": "#f43f5e" },
+      { "name": "Mint Aurora", "hex": "#10b981" }
+    ],
+    "aiMatchReason": "ไอเทมลับของซีซั่น Summer ☀️ โทนสีพาสเทลละมุนตาช่วยเกื้อหนุนให้ผิวโทนซอฟต์ดูนุ่มนวล เรียบหรู และสะอาดตา"
+  },
+  {
+    "id": "prod-4",
+    "name": "Cyber Prism Spectrum Sunglasses",
+    "category": "accessories",
+    "gender": "unisex",
+    "targetSeason": "winter",
+    "colorTone": "neon",
+    "colorHex": "#3b82f6",
+    "price": 1890,
+    "rating": 4.7,
+    "reviewsCount": 53,
+    "image": "./assets/sunglasses.png",
+    "description": "แว่นตากันแดดเลนส์โพลาไรซ์เคลือบสีสเปกตรัม UV400 กรอบน้ำหนักเบาสบายพิเศษ ดีไซน์ Geometric อนาคตนิยม",
+    "isNew": true,
+    "isBestSeller": false,
+    "sizes": ["One Size"],
+    "colors": [
+      { "name": "Spectrum Blue", "hex": "#3b82f6" },
+      { "name": "Neon Amber", "hex": "#f59e0b" }
+    ],
+    "aiMatchReason": "เติมความคมเข้มให้ Winter Profile ❄️ เลนส์สะท้อนแสงโพลาไรซ์ช่วยเน้นโครงหน้าให้ดูเฉียบคม สะท้อนความมั่นใจ"
+  },
+  {
+    "id": "prod-5",
+    "name": "Amber Earth High Platform Boots",
+    "category": "footwear",
+    "gender": "women",
+    "targetSeason": "autumn",
+    "colorTone": "earthy",
+    "colorHex": "#d97706",
+    "price": 4990,
+    "rating": 4.9,
+    "reviewsCount": 38,
+    "image": "./assets/boots.png",
+    "description": "รองเท้าบูทเสริมส้นหนังนิ่มโทนสีเอิร์ธโทนแอมเบอร์ ดีไซน์เรียบหรู คล่องตัว พื้นกันมวนเดินได้มั่นใจทุกพื้นผิว",
+    "isNew": false,
+    "isBestSeller": true,
+    "sizes": ["36", "37", "38", "39", "40"],
+    "colors": [
+      { "name": "Amber Gold", "hex": "#d97706" },
+      { "name": "Earthy Espresso", "hex": "#78350f" }
+    ],
+    "aiMatchReason": "สมบูรณ์แบบสำหรับ Autumn Season 🍂 โทนสีแอมเบอร์และน้ำตาลอบอุ่น ขับเน้นผิว Under tone เหลืองให้ดูเปล่งประกายลุ่มลึก"
+  },
+  {
+    "id": "prod-6",
+    "name": "Holographic Pastel Dream Dress",
+    "category": "clothing",
+    "gender": "women",
+    "targetSeason": "summer",
+    "colorTone": "pastel",
+    "colorHex": "#ec4899",
+    "price": 3890,
+    "rating": 4.8,
+    "reviewsCount": 19,
+    "image": "./assets/hero.png",
+    "description": "เดรสยาวสายเดี่ยวผ้าไหมสังเคราะห์ทอเส้นใยโฮโลแกรม ให้สัมผัสพริ้วไหว พิมพ์ลายเกรเดียนท์พาสเทลสุดละมุน",
+    "isNew": true,
+    "isBestSeller": false,
+    "sizes": ["XS", "S", "M", "L"],
+    "colors": [
+      { "name": "Pastel Aurora", "hex": "#ec4899" },
+      { "name": "Sky Pearl", "hex": "#38bdf8" }
+    ],
+    "aiMatchReason": "ที่สุดของความหวานสไตล์ Summer ☀️ เส้นใยโฮโลแกรมพาสเทลช่วยสร้างออร่าละมุน สดใส นุ่มนวล"
+  }
+]
