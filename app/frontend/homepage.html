@@ -32,22 +32,21 @@
     <!-- 2. แถบหัวเว็บและเมนูหลัก (Main Navigation) -->
     <header class="site-header">
         <div class="header-container">
+            <div id="userAuthContainer">
+                <button class="btn-header-login" id="openAuthBtn"><i class="fa-regular fa-user"></i> เข้าสู่ระบบ / สมัครสมาชิก</button>
+            </div>
+
             <a href="homepage.html" class="logo">COLORIST<span>SHOP.</span></a>
             
             <nav class="nav-categories">
                 <a href="#hero" class="nav-link active">หน้าแรก</a>
                 <a href="#seasons" class="nav-link">4 ฤดูกาล</a>
-                <a href="#quiz" class="nav-link open-quiz-btn">Quiz สีผิว</a>
-                <a href="#shop" class="nav-link">ร้านค้า (40 ลุค)</a>
+                <a href="#shop" class="nav-link">สินค้า</a>
                 <a href="#journal" class="nav-link">บทความ</a>
             </nav>
 
             <div class="nav-utilities">
-                <div id="userAuthContainer">
-                    <button class="btn-header-login" id="openAuthBtn"><i class="fa-regular fa-user"></i> เข้าสู่ระบบ / สมัครสมาชิก</button>
-                </div>
                 <a href="#cart" class="nav-link"><i class="fa-solid fa-bag-shopping"></i> ตะกร้า (<span id="cart-count">0</span>)</a>
-                <button class="btn-header-quiz open-quiz-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> Quiz สีผิว</button>
                 <button class="mobile-menu-toggle" id="mobileMenuToggle">
                     <span></span><span></span><span></span>
                 </button>
