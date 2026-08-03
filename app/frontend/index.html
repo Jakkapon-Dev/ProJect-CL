@@ -304,20 +304,38 @@
             position: relative;
             width: 100%;
             height: 70vh;
-            border-radius: 20px;
+            max-height: 650px;
+            min-height: 420px;
+            border-radius: 28px;
             overflow: hidden;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.18), 0 10px 20px -5px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            background-color: rgba(0, 0, 0, 0.03);
+            backdrop-filter: blur(8px);
+        }
+
+        .season-visual-box::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0) 65%, rgba(0,0,0,0.15) 100%);
+            pointer-events: none;
+            border-radius: 28px;
         }
 
         .season-visual-box img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 1.2s var(--ease-smooth);
+            object-position: center 20%;
+            transition: transform 1.2s var(--ease-smooth), filter 0.6s ease, opacity 0.4s ease;
+            image-rendering: -webkit-optimize-contrast;
+            will-change: transform, opacity;
         }
 
         .season-section:hover .season-visual-box img {
-            transform: scale(1.05);
+            transform: scale(1.06);
+            filter: brightness(1.03) contrast(1.02);
         }
 
         /* 5. FOOTER & CTA SECTION */
@@ -417,7 +435,7 @@
 
     <!-- 🌸 SECTION 1: SPRING -->
     <section class="season-section spring-section" id="spring-section" 
-             data-bg="#e8f5e9" data-text="#1b4332">
+             data-bg="#fdf3e7" data-text="#7c2d12">
         <div class="season-container">
             <div class="season-content">
                 <span class="season-tag">01 • Seasonal Tone</span>
@@ -441,7 +459,7 @@
 
     <!-- ☀️ SECTION 2: SUMMER -->
     <section class="season-section summer-section" id="summer-section" 
-             data-bg="#fff9c4" data-text="#92400e">
+             data-bg="#f0f4fa" data-text="#1e293b">
         <div class="season-container">
             <div class="season-content">
                 <span class="season-tag">02 • Seasonal Tone</span>
@@ -474,15 +492,15 @@
                     Deep, rich, and earthy. Autumn envelops you in warm terracotta, espresso brown, and olive green shades that reflect timeless luxury and warmth.
                 </p>
                 <div class="season-palette-row">
-                    <span class="palette-swatch active" data-swatch-img="assets/boots.png" style="background: #d97706;" title="Rich Terracotta"></span>
-                    <span class="palette-swatch" data-swatch-img="assets/autumn_hero_fashion.png" style="background: #9a3412;" title="Burnt Orange"></span>
-                    <span class="palette-swatch" data-swatch-img="assets/autumn_hero.png" style="background: #3a5a40;" title="Forest Green"></span>
-                    <span class="palette-swatch" data-swatch-img="assets/showcase_boots.png" style="background: #78350f;" title="Espresso Brown"></span>
+                    <span class="palette-swatch active" data-swatch-img="assets/autumn_hero_fashion.png" style="background: #d97706;" title="Rich Terracotta"></span>
+                    <span class="palette-swatch" data-swatch-img="assets/autumn_hero.png" style="background: #9a3412;" title="Burnt Orange"></span>
+                    <span class="palette-swatch" data-swatch-img="assets/showcase_boots.png" style="background: #3a5a40;" title="Forest Green"></span>
+                    <span class="palette-swatch" data-swatch-img="assets/boots.png" style="background: #78350f;" title="Espresso Brown"></span>
                 </div>
                 <a href="homepage.html#shop" class="btn-season-cta">Shop Autumn Collection <i class="fa-solid fa-arrow-right"></i></a>
             </div>
             <div class="season-visual-box">
-                <img src="assets/boots.png" alt="Autumn Personal Color Fashion" class="season-target-img">
+                <img src="assets/autumn_hero_fashion.png" alt="Autumn Personal Color Fashion" class="season-target-img">
             </div>
         </div>
     </section>
@@ -498,15 +516,15 @@
                     Striking, vivid, and high-contrast. Winter highlights clear cool skin with intense royal blue, cyan neon, burgundy velvet, and crisp jet black.
                 </p>
                 <div class="season-palette-row">
-                    <span class="palette-swatch active" data-swatch-img="assets/jacket.png" style="background: #00b4d8;" title="Royal Cyan"></span>
-                    <span class="palette-swatch" data-swatch-img="assets/winter_hero_fashion.png" style="background: #03045e;" title="Midnight Navy"></span>
-                    <span class="palette-swatch" data-swatch-img="assets/winter_hero.png" style="background: #7209b7;" title="Fuchsia Purple"></span>
-                    <span class="palette-swatch" data-swatch-img="assets/showcase_jackets.png" style="background: #111111;" title="Jet Black"></span>
+                    <span class="palette-swatch active" data-swatch-img="assets/winter_hero_fashion.png" style="background: #00b4d8;" title="Royal Cyan"></span>
+                    <span class="palette-swatch" data-swatch-img="assets/winter_hero.png" style="background: #03045e;" title="Midnight Navy"></span>
+                    <span class="palette-swatch" data-swatch-img="assets/showcase_jackets.png" style="background: #7209b7;" title="Fuchsia Purple"></span>
+                    <span class="palette-swatch" data-swatch-img="assets/jacket.png" style="background: #111111;" title="Jet Black"></span>
                 </div>
                 <a href="homepage.html#shop" class="btn-season-cta">Shop Winter Collection <i class="fa-solid fa-arrow-right"></i></a>
             </div>
             <div class="season-visual-box">
-                <img src="assets/jacket.png" alt="Winter Personal Color Fashion" class="season-target-img">
+                <img src="assets/winter_hero_fashion.png" alt="Winter Personal Color Fashion" class="season-target-img">
             </div>
         </div>
     </section>
