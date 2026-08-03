@@ -2,7 +2,9 @@
 node_modules/
 
 # Excluded html & asset files (User Request)
+/assets/
 assets/
+!app/frontend/assets/
 index.html
 index เพิ่มตัวเลือก.html
 index อนิเมะชั่น.html
@@ -17,3 +19,9 @@ index อนิเมะชั่น.html
 .idea/
 .DS_Store
 Thumbs.db
+
+# Agent & Skill directories
+claude-skills/
+.claude/
+.agents/
+
