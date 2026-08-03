@@ -17,7 +17,7 @@ const MOCK_PRODUCTS = [
     price: 3490,
     rating: 4.9,
     reviewsCount: 42,
-    image: "./assets/jacket.png",
+    image: "./assets/Female_model_in_snowy_landscape_202608031917.jpeg",
     description: "แจ็กเก็ตโอเวอร์ไซส์สไตล์ Cyberpunk ปักด้วยด้ายสะท้อนแสงนีออน ออกแบบด้วยผ้ากันน้ำเกรดพรีเมียม ระบายอากาศได้ดี ให้ลุคโดดเด่นในทุกสายตา",
     isNew: true,
     isBestSeller: true,
@@ -40,7 +40,7 @@ const MOCK_PRODUCTS = [
     price: 4290,
     rating: 4.8,
     reviewsCount: 67,
-    image: "./assets/spring_hero_fashion.png",
+    image: "./assets/Model_in_cherry_blossom_garden_202608031808.jpeg",
     description: "รองเท้าสนีกเกอร์ตัดต่อสีสันสดใส ออกแบบตามหลักสรีรศาสตร์พร้อมพื้น Air Cushion ซับแรงกระแทก นุ่มสบายตลอดการเดิน",
     isNew: true,
     isBestSeller: true,
@@ -63,7 +63,7 @@ const MOCK_PRODUCTS = [
     price: 2890,
     rating: 5.0,
     reviewsCount: 29,
-    image: "./assets/summer_hero_fashion.png",
+    image: "./assets/Model_wearing_fuchsia_dress_beach_202608031908.jpeg",
     description: "กระเป๋าโท้ทหนังแท้เคลือบผิวโฮโลแกรมสลับสีพาสเทล เล่นแสงทุกมิติความเคลื่อนไหว มีช่องใส่ของกว้างขวางพร้อมช่องกันกระแทกใส่ iPad/Laptop",
     isNew: false,
     isBestSeller: true,
@@ -86,7 +86,7 @@ const MOCK_PRODUCTS = [
     price: 1890,
     rating: 4.7,
     reviewsCount: 53,
-    image: "./assets/winter_hero_fashion.png",
+    image: "./assets/Male_model_in_ice_cave_202608031919.jpeg",
     description: "แว่นตากันแดดเลนส์โพลาไรซ์เคลือบสีสเปกตรัม UV400 กรอบน้ำหนักเบาสบายพิเศษ ดีไซน์ Geometric อนาคตนิยม",
     isNew: true,
     isBestSeller: false,
@@ -108,7 +108,7 @@ const MOCK_PRODUCTS = [
     price: 4990,
     rating: 4.9,
     reviewsCount: 38,
-    image: "./assets/boots.png",
+    image: "./assets/Female_model_in_sweater_forest_202608031913.jpeg",
     description: "รองเท้าบูทเสริมส้นหนังนิ่มโทนสีเอิร์ธโทนแอมเบอร์ ดีไซน์เรียบหรู คล่องตัว พื้นกันมวนเดินได้มั่นใจทุกพื้นผิว",
     isNew: false,
     isBestSeller: true,
@@ -130,7 +130,7 @@ const MOCK_PRODUCTS = [
     price: 3890,
     rating: 4.8,
     reviewsCount: 19,
-    image: "./assets/hero_womens.png",
+    image: "./assets/Model_wearing_fuchsia_dress_beach_202608031908.jpeg",
     description: "เดรสยาวสายเดี่ยวผ้าไหมสังเคราะห์ทอเส้นใยโฮโลแกรม ให้สัมผัสพริ้วไหว พิมพ์ลายเกรเดียนท์พาสเทลสุดละมุน",
     isNew: true,
     isBestSeller: false,
@@ -755,12 +755,12 @@ function renderBlogPage() {
     {
       title: "วิธีค้นหา Personal Color ของตัวเองง่ายๆ ภายใน 3 นาที",
       excerpt: "ไขลับทฤษฎีสีผิว 4 ฤดูกาล (Winter, Spring, Summer, Autumn) ที่จะเปลี่ยนสไตล์การแต่งตัวของคุณให้เป๊ะตลอดกาล",
-      image: "./assets/hero_womens.png"
+      image: "./assets/Model_wearing_fuchsia_dress_beach_202608031908.jpeg"
     },
     {
       title: "Winter Color Season Palette: แต่งอย่างไรให้ดูหรูหราคมเข้ม",
       excerpt: "เจาะลึกโทนสีสำหรับชาว Winter ผิวโทนเย็น คอนทราสต์สูง ที่เหมาะกับสี Cyber Cyan และ Magenta",
-      image: "./assets/jacket.png"
+      image: "./assets/Female_model_in_snowy_landscape_202608031917.jpeg"
     }
   ];
 
@@ -787,14 +787,14 @@ function renderLookbookPage() {
   const lookbooks = state.lookbooks.length > 0 ? state.lookbooks : [
     {
       userName: "Nicha_Style",
-      caption: "จัดลุค Cyber Streetwear ชิคๆ ด้วยแจ็กเก็ต Neon Cyan ขับผิวสว่างวาบ ❄️✨",
-      image: "./assets/jacket.png",
+      caption: "จัดลุค Cyber Streetwear ชิคๆ ด้วยแจ็กเก็ต Cobalt Blue ขับผิวสว่างวาบ ❄️✨",
+      image: "./assets/Female_model_in_snowy_landscape_202608031917.jpeg",
       linkedProduct: { name: "Neon Cyberpunk Oversized Jacket", price: 3490 }
     },
     {
       userName: "Beam_Krit",
-      caption: "สเก็ตบอร์ดกับสนีกเกอร์ตัดต่อสี Vivid Pulse คู่นี้บอกเลยว่าดีงาม 🌸👟",
-      image: "./assets/spring_urban_streetwear.png",
+      caption: "สตรีทแฟชั่นกับโทนสี Coral ในสวนซากุระ คู่นี้บอกเลยว่าดีงาม 🌸👟",
+      image: "./assets/Model_in_cherry_blossom_garden_202608031808.jpeg",
       linkedProduct: { name: "Vivid Pulse Colorblock Sneakers", price: 4290 }
     }
   ];
