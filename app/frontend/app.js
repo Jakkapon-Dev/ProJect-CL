@@ -17,7 +17,7 @@ const MOCK_PRODUCTS = [
     price: 3490,
     rating: 4.9,
     reviewsCount: 42,
-    image: "./assets/winter_1.jpeg",
+    image: "./assets/winter/winter_1.jpeg",
     description: "แจ็กเก็ตโอเวอร์ไซส์สไตล์ Cyberpunk ปักด้วยด้ายสะท้อนแสงนีออน ออกแบบด้วยผ้ากันน้ำเกรดพรีเมียม ระบายอากาศได้ดี ให้ลุคโดดเด่นในทุกสายตา",
     isNew: true,
     isBestSeller: true,
@@ -40,7 +40,7 @@ const MOCK_PRODUCTS = [
     price: 4290,
     rating: 4.8,
     reviewsCount: 67,
-    image: "./assets/spring_1.jpeg",
+    image: "./assets/spring/spring_1.jpeg",
     description: "รองเท้าสนีกเกอร์ตัดต่อสีสันสดใส ออกแบบตามหลักสรีรศาสตร์พร้อมพื้น Air Cushion ซับแรงกระแทก นุ่มสบายตลอดการเดิน",
     isNew: true,
     isBestSeller: true,
@@ -63,7 +63,7 @@ const MOCK_PRODUCTS = [
     price: 2890,
     rating: 5.0,
     reviewsCount: 29,
-    image: "./assets/summer_1.jpeg",
+    image: "./assets/summer/summer_1.jpeg",
     description: "กระเป๋าโท้ทหนังแท้เคลือบผิวโฮโลแกรมสลับสีพาสเทล เล่นแสงทุกมิติความเคลื่อนไหว มีช่องใส่ของกว้างขวางพร้อมช่องกันกระแทกใส่ iPad/Laptop",
     isNew: false,
     isBestSeller: true,
@@ -86,7 +86,7 @@ const MOCK_PRODUCTS = [
     price: 1890,
     rating: 4.7,
     reviewsCount: 53,
-    image: "./assets/winter_2.jpeg",
+    image: "./assets/winter/winter_2.jpeg",
     description: "แว่นตากันแดดเลนส์โพลาไรซ์เคลือบสีสเปกตรัม UV400 กรอบน้ำหนักเบาสบายพิเศษ ดีไซน์ Geometric อนาคตนิยม",
     isNew: true,
     isBestSeller: false,
@@ -108,7 +108,7 @@ const MOCK_PRODUCTS = [
     price: 4990,
     rating: 4.9,
     reviewsCount: 38,
-    image: "./assets/autumn_1.jpeg",
+    image: "./assets/autumn/autumn_1.jpeg",
     description: "รองเท้าบูทเสริมส้นหนังนิ่มโทนสีเอิร์ธโทนแอมเบอร์ ดีไซน์เรียบหรู คล่องตัว พื้นกันมวนเดินได้มั่นใจทุกพื้นผิว",
     isNew: false,
     isBestSeller: true,
@@ -130,7 +130,7 @@ const MOCK_PRODUCTS = [
     price: 3890,
     rating: 4.8,
     reviewsCount: 19,
-    image: "./assets/summer_1.jpeg",
+    image: "./assets/summer/summer_1.jpeg",
     description: "เดรสยาวสายเดี่ยวผ้าไหมสังเคราะห์ทอเส้นใยโฮโลแกรม ให้สัมผัสพริ้วไหว พิมพ์ลายเกรเดียนท์พาสเทลสุดละมุน",
     isNew: true,
     isBestSeller: false,
@@ -586,7 +586,7 @@ function renderMainCatalog() {
     card.className = 'product-card glass-card';
     card.innerHTML = `
       <div class="product-image-box">
-        <img src="${p.image}" alt="${p.name}" class="product-img">
+        <img src="${p.image}" onerror="this.onerror=null; this.src='assets/${p.targetSeason || 'spring'}_1.jpeg';" alt="${p.name}" class="product-img">
         <span class="season-tag-badge">${p.targetSeason.toUpperCase()} MATCH</span>
       </div>
       <div class="product-info">
@@ -617,7 +617,7 @@ function openPDP(product) {
   const container = document.getElementById('pdp-content-container');
   container.innerHTML = `
     <div class="pdp-media">
-      <img src="${product.image}" alt="${product.name}" class="pdp-img">
+      <img src="${product.image}" onerror="this.onerror=null; this.src='assets/${product.targetSeason || 'spring'}_1.jpeg';" alt="${product.name}" class="pdp-img">
     </div>
     <div class="pdp-details">
       <h2>${product.name}</h2>
@@ -755,12 +755,12 @@ function renderBlogPage() {
     {
       title: "วิธีค้นหา Personal Color ของตัวเองง่ายๆ ภายใน 3 นาที",
       excerpt: "ไขลับทฤษฎีสีผิว 4 ฤดูกาล (Winter, Spring, Summer, Autumn) ที่จะเปลี่ยนสไตล์การแต่งตัวของคุณให้เป๊ะตลอดกาล",
-      image: "./assets/summer_1.jpeg"
+      image: "./assets/summer/summer_1.jpeg"
     },
     {
       title: "Winter Color Season Palette: แต่งอย่างไรให้ดูหรูหราคมเข้ม",
       excerpt: "เจาะลึกโทนสีสำหรับชาว Winter ผิวโทนเย็น คอนทราสต์สูง ที่เหมาะกับสี Cyber Cyan และ Magenta",
-      image: "./assets/winter_1.jpeg"
+      image: "./assets/winter/winter_1.jpeg"
     }
   ];
 
@@ -788,13 +788,13 @@ function renderLookbookPage() {
     {
       userName: "Nicha_Style",
       caption: "จัดลุค Cyber Streetwear ชิคๆ ด้วยแจ็กเก็ต Cobalt Blue ขับผิวสว่างวาบ ❄️✨",
-      image: "./assets/winter_1.jpeg",
+      image: "./assets/winter/winter_1.jpeg",
       linkedProduct: { name: "Neon Cyberpunk Oversized Jacket", price: 3490 }
     },
     {
       userName: "Beam_Krit",
       caption: "สตรีทแฟชั่นกับโทนสี Coral ในสวนซากุระ คู่นี้บอกเลยว่าดีงาม 🌸👟",
-      image: "./assets/spring_1.jpeg",
+      image: "./assets/spring/spring_1.jpeg",
       linkedProduct: { name: "Vivid Pulse Colorblock Sneakers", price: 4290 }
     }
   ];
@@ -1055,4 +1055,153 @@ function startSeasonalParticleEmitter(season) {
 // Initialize GSAP Hero Engine on Load
 document.addEventListener('DOMContentLoaded', () => {
   setTimeout(initGsapHeroAnimations, 400);
+
+  if (typeof gsap !== 'undefined') {
+    // Ensure title and subtitle are fully visible immediately
+    gsap.set('#brandTitle, #brandSub, .brand-title-wrapper', { opacity: 1, y: 0 });
+
+    // Safety Fallback: Guarantee intro overlay hides & elements visible
+    setTimeout(() => {
+      const overlay = document.getElementById('introOverlay');
+      if (overlay) overlay.style.display = 'none';
+      gsap.to('#brandTitle, #brandSub', { opacity: 1, y: 0, duration: 0.4 });
+      if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+    }, 1500);
+
+    if (typeof ScrollTrigger !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Fast, smooth Intro sequence
+      const introTL = gsap.timeline({
+        onComplete: () => {
+          const overlay = document.getElementById('introOverlay');
+          if (overlay) overlay.style.display = 'none';
+          if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+        }
+      });
+
+      introTL.to('#welcomeText', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' })
+        .to('#welcomeText', { opacity: 0, y: -15, duration: 0.5, ease: 'power2.in', delay: 0.2 })
+        .to('#introOverlay', { opacity: 0, duration: 0.4, ease: 'power2.out' }, '-=0.1')
+        .to('#brandTitle', { opacity: 1, scale: 1, duration: 0.8, ease: 'power3.out' }, '-=0.2')
+        .to('#brandSub', { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, '-=0.4');
+
+      // Hero Content Inertia Parallax
+      gsap.to('.brand-title-wrapper', {
+        scrollTrigger: { trigger: '#hero', start: 'top top', end: '75% top', scrub: 1.2 },
+        y: -140, opacity: 0, ease: 'none'
+      });
+
+      gsap.to('#scrollHint', {
+        scrollTrigger: { trigger: '#hero', start: 'top top', end: '40% top', scrub: 1.0 },
+        y: -50, opacity: 0, ease: 'none'
+      });
+
+      // Hero Reset on Scroll Back Up
+      ScrollTrigger.create({
+        trigger: '#hero',
+        start: 'top 60%',
+        onEnterBack: () => {
+          document.body.style.backgroundColor = '#faf8f5';
+          document.body.style.color = '#1a1a1a';
+          gsap.to('.brand-title-wrapper, #brandTitle, #brandSub', { opacity: 1, y: 0, duration: 0.4 });
+        }
+      });
+
+      // Seasonal Color & Typography Scroll Transitions (Option 1: Horizontal Lookbook Gallery)
+      const seasonSections = document.querySelectorAll('.season-section');
+      seasonSections.forEach(section => {
+        const bg = section.getAttribute('data-bg');
+        const text = section.getAttribute('data-text');
+
+        ScrollTrigger.create({
+          trigger: section, start: 'top 60%', end: 'bottom 40%',
+          onEnter: () => {
+            gsap.to(document.body, { backgroundColor: bg, color: text, duration: 0.8, ease: 'power2.out' });
+          },
+          onEnterBack: () => {
+            gsap.to(document.body, { backgroundColor: bg, color: text, duration: 0.8, ease: 'power2.out' });
+          }
+        });
+
+        const content = section.querySelector('.season-content');
+        const visualBox = section.querySelector('.season-visual-box');
+        const visualImg = section.querySelector('.season-target-img');
+
+        if (content) {
+          gsap.fromTo(content.children,
+            { opacity: 0, y: 40 },
+            {
+              scrollTrigger: { trigger: section, start: 'top 75%', toggleActions: 'play none none reverse' },
+              opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: 'power2.out'
+            }
+          );
+        }
+
+        if (visualBox) {
+          gsap.fromTo(visualBox,
+            { opacity: 0, scale: 0.94, y: 30 },
+            {
+              scrollTrigger: { trigger: section, start: 'top 75%', toggleActions: 'play none none reverse' },
+              opacity: 1, scale: 1, y: 0, duration: 1.0, ease: 'power2.out', delay: 0.1
+            }
+          );
+
+          // Option 1: Horizontal Lookbook Gallery Motion
+          if (visualImg) {
+            gsap.fromTo(visualImg,
+              { x: 30 },
+              {
+                scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 1.2 },
+                x: -30, ease: 'none'
+              }
+            );
+          }
+        }
+      });
+    }
+  }
+
+  // Apply initial data-object-pos on page load for all default active swatches
+  document.querySelectorAll('.season-section').forEach(section => {
+    const activeSwatch = section.querySelector('.palette-swatch.active');
+    const targetImg = section.querySelector('.season-target-img');
+    if (activeSwatch && targetImg) {
+      const initialPos = activeSwatch.getAttribute('data-object-pos') || 'center top';
+      targetImg.style.objectPosition = initialPos;
+    }
+  });
+
+  // Interactive Palette Swatch Click -> Smooth Opacity Crossfade & Custom Position
+  const swatches = document.querySelectorAll('.palette-swatch');
+  swatches.forEach(swatch => {
+    swatch.addEventListener('click', () => {
+      const parentSection = swatch.closest('.season-section');
+      if (!parentSection) return;
+
+      const siblingSwatches = parentSection.querySelectorAll('.palette-swatch');
+      siblingSwatches.forEach(s => s.classList.remove('active'));
+      swatch.classList.add('active');
+
+      const targetImg = parentSection.querySelector('.season-target-img');
+      let newImgSrc = swatch.getAttribute('data-swatch-img');
+
+      if (targetImg && newImgSrc) {
+        targetImg.style.opacity = '0';
+
+        setTimeout(() => {
+          const customPos = swatch.getAttribute('data-object-pos') || 'center top';
+          targetImg.style.objectPosition = customPos;
+          targetImg.src = newImgSrc;
+          targetImg.onerror = function () {
+            if (!this.dataset.triedFallback) {
+              this.dataset.triedFallback = 'true';
+              this.src = newImgSrc.replace('assets/', 'images/');
+            }
+          };
+          targetImg.style.opacity = '1';
+        }, 150);
+      }
+    });
+  });
 });

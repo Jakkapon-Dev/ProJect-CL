@@ -118,7 +118,9 @@ html[data-season="winter"] {
   margin: 0;
   padding: 0;
 }
-html { scroll-behavior: smooth; }
+html { 
+  scroll-behavior: smooth; 
+}
 body {
   font-family: var(--font-family);
   background-color: var(--bg-dark);
@@ -126,8 +128,7 @@ body {
   line-height: 1.6;
   min-height: 100vh;
   position: relative;
-  /* ⚡ สลับสีตัวหนังสือและพื้นหลังละมุน สอดคล้องกับวงกลมขยาย (2.5s) */
-  transition: color var(--theme-morph-duration) var(--theme-morph-ease), background-color var(--theme-morph-duration) var(--theme-morph-ease);
+  transition: background-color 0.8s cubic-bezier(0.16, 1, 0.3, 1), color 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .container {
@@ -616,4 +617,338 @@ body.landing-mode .main-footer {
     pointer-events: none;
     filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
     will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   GSAP LANDING HERO & 4-SEASONS SCROLL STYLES
+   ========================================================================== */
+.intro-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #111111;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    pointer-events: all;
+}
+
+.welcome-text {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+/* FIXED TOP NAVIGATION BAR (TOP-RIGHT LOGIN / REGISTER) */
+.brand-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.8rem 3rem;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    z-index: 1000;
+    mix-blend-mode: difference;
+    color: #ffffff;
+}
+
+.brand-nav-link {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.brand-nav-link:hover {
+    opacity: 0.75;
+    transform: translateY(-1px);
+}
+
+.hero-pin-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 2rem;
+    overflow: hidden;
+}
+
+.brand-title-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.brand-title {
+    font-family: var(--font-serif);
+    font-size: clamp(3.5rem, 12vw, 10rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    text-transform: uppercase;
+    opacity: 1;
+    will-change: transform, opacity;
+}
+
+.brand-subtitle {
+    font-size: clamp(1rem, 2vw, 1.35rem);
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 1.5rem;
+    opacity: 1;
+    max-width: 600px;
+}
+
+.hero-scroll-hint {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+
+.scroll-line {
+    width: 1px;
+    height: 40px;
+    background: currentColor;
+    animation: scrollPulse 2s infinite ease-in-out;
+}
+
+@keyframes scrollPulse {
+    0%, 100% { transform: scaleY(0.4); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+}
+
+.season-section {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem 4rem;
+    overflow: hidden;
+}
+
+.season-container {
+    max-width: 1300px;
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.season-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.season-tag {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+}
+
+.season-heading {
+    font-family: var(--font-serif);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+}
+
+.season-description {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    max-width: 520px;
+    opacity: 0.85;
+}
+
+.season-palette-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+.palette-swatch {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    border: 3px solid transparent;
+    position: relative;
+}
+
+.palette-swatch:hover {
+    transform: scale(1.18);
+}
+
+.palette-swatch.active {
+    transform: scale(1.22);
+    border-color: currentColor;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.7), 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.season-target-img {
+    transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-season-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 2.5rem;
+    border-radius: 40px;
+    border: 1.5px solid currentColor;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: all 0.4s var(--ease-smooth);
+    background: transparent;
+    cursor: pointer;
+}
+
+.btn-season-cta:hover {
+    background: #111111;
+    color: #ffffff;
+    border-color: #111111;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.season-visual-box {
+    position: relative;
+    width: 100%;
+    height: 68vh;
+    max-height: 620px;
+    min-height: 440px;
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: 0 25px 55px -12px rgba(0, 0, 0, 0.2), 0 10px 24px -6px rgba(0, 0, 0, 0.08);
+    border: none;
+    background-color: transparent;
+    transition: transform 0.6s var(--ease-smooth), box-shadow 0.6s ease;
+    will-change: transform;
+}
+
+.season-visual-box:hover {
+    transform: scale(0.98);
+    box-shadow: 0 30px 65px -10px rgba(0, 0, 0, 0.28);
+}
+
+.season-visual-box::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 65%, rgba(0, 0, 0, 0.15) 100%);
+    pointer-events: none;
+    border-radius: 32px;
+}
+
+.season-visual-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    transition: opacity 0.25s ease, filter 0.5s ease;
+    image-rendering: -webkit-optimize-contrast;
+    will-change: opacity;
+}
+
+.season-visual-box:hover img {
+    filter: brightness(1.03) contrast(1.02);
+}
+
+.catalog-cta-section {
+    min-height: 100vh;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    background-color: #111111;
+    color: #ffffff;
+    position: relative;
+    z-index: 1005;
+}
+
+.cta-heading {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.cta-desc {
+    font-size: 1.1rem;
+    color: #a1a1aa;
+    max-width: 550px;
+    margin-bottom: 3rem;
+}
+
+.btn-explore-shop {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: #ffffff;
+    color: #111111;
+    padding: 1.2rem 3rem;
+    border-radius: 40px;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: all 0.4s var(--ease-smooth);
+}
+
+.btn-explore-shop:hover {
+    background: #e4c590;
+    color: #111111;
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(228, 197, 144, 0.3);
 }

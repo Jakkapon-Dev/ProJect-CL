@@ -1,408 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>COLORISTSHOP | High-End Personal Color Aesthetic</title>
-    <meta name="description" content="COLORISTSHOP - Luxury Personal Color Fashion & Style Portal featuring 4 Seasons GSAP Scroll Interactions">
-    
+    <meta name="description"
+        content="COLORISTSHOP - Luxury Personal Color Fashion & Style Portal featuring 4 Seasons GSAP Scroll Interactions">
+
     <!-- Google Fonts: Playfair Display & Outfit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        /* ==========================================================================
-           COLORISTSHOP - GSAP HIGH-END LUXURY AESTHETIC STYLESHEET
-           ========================================================================== */
 
-        :root {
-            --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-serif: 'Playfair Display', Georgia, serif;
-            
-            /* Initial Neutral Canvas */
-            --bg-current: #faf8f5;
-            --text-current: #1a1a1a;
-            
-            /* Transition Tokens */
-            --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            font-size: 16px;
-        }
-
-        body {
-            font-family: var(--font-sans);
-            background-color: var(--bg-current);
-            color: var(--text-current);
-            line-height: 1.6;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-            transition: background-color 0.8s var(--ease-smooth), color 0.8s var(--ease-smooth);
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        /* 1. INTRO OVERLAY ("WELCOME" AUTO-PLAY) */
-        .intro-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background-color: #111111;
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            pointer-events: all;
-        }
-
-        .welcome-text {
-            font-family: var(--font-serif);
-            font-size: clamp(2.5rem, 8vw, 6rem);
-            font-weight: 500;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            opacity: 0;
-            transform: translateY(20px);
-        }
-
-        /* 2. FIXED BRAND HEADER & NAV */
-        .brand-nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            padding: 2rem 4rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            mix-blend-mode: difference;
-            color: #ffffff;
-        }
-
-        .brand-nav-link {
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            transition: opacity 0.3s ease;
-        }
-
-        .brand-nav-link:hover {
-            opacity: 0.7;
-        }
-
-        .nav-logo-placeholder {
-            font-family: var(--font-serif);
-            font-size: 1.4rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            opacity: 0;
-            pointer-events: none;
-            display: inline-block;
-            transition: opacity 0.3s ease;
-        }
-
-        /* 3. HERO PINNED SECTION */
-        .hero-pin-section {
-            position: relative;
-            width: 100%;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 0 2rem;
-            overflow: hidden;
-        }
-
-        .brand-title-wrapper {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            z-index: 10;
-        }
-
-        .brand-title {
-            font-family: var(--font-serif);
-            font-size: clamp(3.5rem, 12vw, 10rem);
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            line-height: 0.95;
-            text-transform: uppercase;
-            opacity: 0;
-            will-change: transform, opacity;
-        }
-
-        .brand-subtitle {
-            font-size: clamp(1rem, 2vw, 1.35rem);
-            font-weight: 400;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            margin-top: 1.5rem;
-            opacity: 0;
-            max-width: 600px;
-        }
-
-        .hero-scroll-hint {
-            position: absolute;
-            bottom: 3rem;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.75rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            opacity: 0.6;
-        }
-
-        .scroll-line {
-            width: 1px;
-            height: 40px;
-            background: currentColor;
-            animation: scrollPulse 2s infinite ease-in-out;
-        }
-
-        @keyframes scrollPulse {
-            0%, 100% { transform: scaleY(0.4); transform-origin: top; }
-            50% { transform: scaleY(1); transform-origin: top; }
-        }
-
-        /* 4. SEASON SECTIONS (4 FULL SCREEN SECTIONS) */
-        .season-section {
-            min-height: 100vh;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8rem 4rem;
-            position: relative;
-        }
-
-        .season-container {
-            max-width: 1200px;
-            width: 100%;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .season-content {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-        }
-
-        .season-tag {
-            font-size: 0.85rem;
-            font-weight: 700;
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-            margin-bottom: 1.5rem;
-            display: inline-block;
-        }
-
-        .season-heading {
-            font-family: var(--font-serif);
-            font-size: clamp(3rem, 7vw, 6rem);
-            font-weight: 700;
-            line-height: 1.05;
-            letter-spacing: -0.02em;
-            margin-bottom: 1.5rem;
-            text-transform: uppercase;
-        }
-
-        .season-description {
-            font-size: 1.15rem;
-            line-height: 1.7;
-            margin-bottom: 2.5rem;
-            max-width: 520px;
-            opacity: 0.85;
-        }
-
-        .season-palette-row {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 3rem;
-        }
-
-        .palette-swatch {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
-            cursor: pointer;
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
-            border: 3px solid transparent;
-            position: relative;
-        }
-
-        .palette-swatch:hover {
-            transform: scale(1.18);
-        }
-
-        .palette-swatch.active {
-            transform: scale(1.22);
-            border-color: currentColor;
-            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.7), 0 10px 25px rgba(0, 0, 0, 0.25);
-        }
-
-        .season-target-img {
-            transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .btn-season-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 1rem 2.5rem;
-            border-radius: 40px;
-            border: 1.5px solid currentColor;
-            font-size: 0.9rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            transition: all 0.4s var(--ease-smooth);
-            background: transparent;
-            cursor: pointer;
-        }
-
-        .btn-season-cta:hover {
-            background: currentColor;
-            color: #ffffff;
-            transform: translateY(-3px);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
-        }
-
-        .season-visual-box {
-            position: relative;
-            width: 100%;
-            height: 70vh;
-            max-height: 650px;
-            min-height: 420px;
-            border-radius: 28px;
-            overflow: hidden;
-            box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.18), 0 10px 20px -5px rgba(0, 0, 0, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            background-color: rgba(0, 0, 0, 0.03);
-            backdrop-filter: blur(8px);
-        }
-
-        .season-visual-box::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, rgba(0,0,0,0) 65%, rgba(0,0,0,0.15) 100%);
-            pointer-events: none;
-            border-radius: 28px;
-        }
-
-        .season-visual-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 20%;
-            transition: transform 1.2s var(--ease-smooth), filter 0.6s ease, opacity 0.4s ease;
-            image-rendering: -webkit-optimize-contrast;
-            will-change: transform, opacity;
-        }
-
-        .season-section:hover .season-visual-box img {
-            transform: scale(1.06);
-            filter: brightness(1.03) contrast(1.02);
-        }
-
-        /* 5. FOOTER & CTA SECTION */
-        .catalog-cta-section {
-            min-height: 70vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 6rem 2rem;
-            background-color: #111111;
-            color: #ffffff;
-        }
-
-        .cta-heading {
-            font-family: var(--font-serif);
-            font-size: clamp(2.5rem, 6vw, 4.5rem);
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-        }
-
-        .cta-desc {
-            font-size: 1.1rem;
-            color: #a1a1aa;
-            max-width: 550px;
-            margin-bottom: 3rem;
-        }
-
-        .btn-explore-shop {
-            display: inline-flex;
-            align-items: center;
-            gap: 1rem;
-            background: #ffffff;
-            color: #111111;
-            padding: 1.2rem 3rem;
-            border-radius: 40px;
-            font-size: 1rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            transition: all 0.4s var(--ease-smooth);
-        }
-
-        .btn-explore-shop:hover {
-            background: #e4c590;
-            color: #111111;
-            transform: translateY(-4px);
-            box-shadow: 0 15px 35px rgba(228, 197, 144, 0.3);
-        }
-
-        /* 6. RESPONSIVE BREAKPOINTS */
-        @media (max-width: 1024px) {
-            .brand-nav { padding: 1.5rem 2rem; }
-            .season-container { grid-template-columns: 1fr; gap: 3rem; }
-            .season-visual-box { height: 45vh; }
-            .season-section { padding: 6rem 2rem; }
-        }
-
-        @media (max-width: 640px) {
-            .brand-nav { padding: 1.2rem 1.5rem; }
-            .brand-nav-link span { display: none; }
-            .season-visual-box { height: 35vh; }
-            .btn-season-cta { width: 100%; justify-content: center; }
-        }
-    </style>
+    <!-- Custom Design System Stylesheet -->
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <!-- 1. INTRO OVERLAY ("WELCOME" AUTO-PLAY) -->
@@ -410,13 +29,7 @@
         <h1 class="welcome-text" id="welcomeText">WELCOME</h1>
     </div>
 
-    <!-- 2. FIXED BRAND NAVIGATION -->
-    <nav class="brand-nav">
-        <a href="#hero" class="brand-nav-logo-link" id="navLogoTarget">
-            <span class="nav-logo-placeholder">COLORISTSHOP</span>
-        </a>
-        <a href="homepage.html" class="brand-nav-link"><i class="fa-solid fa-store"></i> <span>Explore Shop</span></a>
-    </nav>
+
 
     <!-- 3. HERO PINNED SECTION ("COLORISTSHOP") -->
     <section class="hero-pin-section" id="hero">
@@ -434,22 +47,35 @@
     <!-- 4. SEASONAL COLOR TRANSITION SECTIONS -->
 
     <!-- 🌸 SECTION 1: SPRING -->
-    <section class="season-section spring-section" id="spring-section" 
-             data-bg="#fdf3e7" data-text="#7c2d12">
+    <section class="season-section spring-section" id="spring-section" data-bg="#fdf3e7" data-text="#7c2d12">
         <div class="season-container">
             <div class="season-content">
                 <span class="season-tag">01 • Seasonal Tone</span>
                 <h2 class="season-heading">SPRING</h2>
                 <p class="season-description">
-                    Soft, warm, and radiant. The Spring palette brings out golden porcelain skin with lively coral tones, peach warmth, and sunny yellow luminosity.
+                    Soft, warm, and radiant. The Spring palette brings out golden porcelain skin with lively coral
+                    tones, peach warmth, and sunny yellow luminosity.
                 </p>
+                <!-- 🎨 SPRING IMAGE PALETTE (ปรับตำแหน่งจัดวางรูปภาพของ Spring ได้ที่ data-object-pos) -->
                 <div class="season-palette-row">
-                    <span class="palette-swatch active" data-swatch-img="assets/spring_1.jpeg" style="background: #ff7f50;" title="Coral Pink"></span>
-                    <span class="palette-swatch" data-swatch-img="assets/spring_2.jpeg" style="background: #ffd700;" title="Sunny Gold"></span>
-                    <span class="palette-swatch" data-swatch-img="assets/spring_3.jpeg" style="background: #ffdab9;" title="Peach Orange"></span>
-                    <span class="palette-swatch" data-swatch-img="assets/spring_4.jpeg" style="background: #98ff98;" title="Mint Green"></span>
+                    <!-- รูปที่ 1: spring_1.jpeg -->
+                    <span class="palette-swatch active" data-swatch-img="assets/spring_1.jpeg" data-object-pos="center  60%"
+                        style="background: #ff7f50;" title="Coral Pink (spring_1)"></span>
+
+                    <!-- รูปที่ 2: spring_2.jpeg -->
+                    <span class="palette-swatch" data-swatch-img="assets/spring_2.jpeg" data-object-pos="center 35%"
+                        style="background: #ffd700;" title="Sunny Gold (spring_2)"></span>
+
+                    <!-- รูปที่ 3: spring_3.jpeg -->
+                    <span class="palette-swatch" data-swatch-img="assets/spring_3.jpeg" data-object-pos="center 47%"
+                        style="background: #ffdab9;" title="Peach Orange (spring_3)"></span>
+
+                    <!-- รูปที่ 4: spring_4.jpeg -->
+                    <span class="palette-swatch" data-swatch-img="assets/spring_4.jpeg" data-object-pos="center 20%"
+                        style="background: #98ff98;" title="Mint Green (spring_4)"></span>
                 </div>
-                <a href="homepage.html#shop" class="btn-season-cta">Shop Spring Collection <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="homepage.html#shop" class="btn-season-cta">Shop Spring Collection <i
+                        class="fa-solid fa-arrow-right"></i></a>
             </div>
             <div class="season-visual-box">
                 <img src="assets/spring_1.jpeg" alt="Spring Personal Color Fashion" class="season-target-img">
@@ -458,22 +84,36 @@
     </section>
 
     <!-- ☀️ SECTION 2: SUMMER -->
-    <section class="season-section summer-section" id="summer-section" 
-             data-bg="#f0f4fa" data-text="#1e293b">
+    <section class="season-section summer-section" id="summer-section" data-bg="#f0f4fa" data-text="#1e293b">
         <div class="season-container">
             <div class="season-content">
                 <span class="season-tag">02 • Seasonal Tone</span>
                 <h2 class="season-heading">SUMMER</h2>
                 <p class="season-description">
-                    High contrast & sun-kissed. Vibrant fuchsia pink, bright teal linen, canary yellow, and pure white created for glowing golden tan skin.
+                    High contrast & sun-kissed. Vibrant fuchsia pink, bright teal linen, canary yellow, and pure white
+                    created for glowing golden tan skin.
                 </p>
+
+                <!-- 🎨 SUMMER IMAGE PALETTE (ปรับตำแหน่งจัดวางรูปภาพของ Summer ได้ที่ data-object-pos) -->
                 <div class="season-palette-row">
-                    <span class="palette-swatch active" data-swatch-img="assets/summer_1.jpeg" style="background: #ff007f;" title="Fuchsia Pink"></span>
-                    <span class="palette-swatch" data-swatch-img="assets/summer_2.jpeg" style="background: #008080;" title="Bright Teal"></span>
-                    <span class="palette-swatch" data-swatch-img="assets/summer_3.jpeg" style="background: #ffeb3b;" title="Canary Yellow"></span>
-                    <span class="palette-swatch" data-swatch-img="assets/summer_4.jpeg" style="background: #ffffff;" title="Pure White"></span>
+                    <!-- รูปที่ 1: summer_1.jpeg -->
+                    <span class="palette-swatch active" data-swatch-img="assets/summer_1.jpeg" data-object-pos="center 30%"
+                        style="background: #ff007f;" title="Fuchsia Pink (summer_1)"></span>
+
+                    <!-- รูปที่ 2: summer_2.jpeg -->
+                    <span class="palette-swatch" data-swatch-img="assets/summer_2.jpeg" data-object-pos="center 30%"
+                        style="background: #008080;" title="Bright Teal (summer_2)"></span>
+
+                    <!-- รูปที่ 3: summer_3.jpeg -->
+                    <span class="palette-swatch" data-swatch-img="assets/summer_3.jpeg" data-object-pos="center 15%"
+                        style="background: #ffeb3b;" title="Canary Yellow (summer_3)"></span>
+
+                    <!-- รูปที่ 4: summer_4.jpeg -->
+                    <span class="palette-swatch" data-swatch-img="assets/summer_4.jpeg" data-object-pos="center 25%"
+                        style="background: #ffffff;" title="Pure White (summer_4)"></span>
                 </div>
-                <a href="homepage.html#shop" class="btn-season-cta">Shop Summer Collection <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="homepage.html#shop" class="btn-season-cta">Shop Summer Collection <i
+                        class="fa-solid fa-arrow-right"></i></a>
             </div>
             <div class="season-visual-box">
                 <img src="assets/summer_1.jpeg" alt="Summer Personal Color Fashion" class="season-target-img">
@@ -482,22 +122,36 @@
     </section>
 
     <!-- 🍂 SECTION 3: AUTUMN -->
-    <section class="season-section autumn-section" id="autumn-section" 
-             data-bg="#fbe9e7" data-text="#6b2d18">
+    <section class="season-section autumn-section" id="autumn-section" data-bg="#fbe9e7" data-text="#6b2d18">
         <div class="season-container">
             <div class="season-content">
                 <span class="season-tag">03 • Seasonal Tone</span>
                 <h2 class="season-heading">AUTUMN</h2>
                 <p class="season-description">
-                    Deep, rich earth tones. Burnt orange chunky knits, mustard suede, forest green corduroy, and terracotta trench coats for honey and cinnamon skin.
+                    Deep, rich earth tones. Burnt orange chunky knits, mustard suede, forest green corduroy, and
+                    terracotta trench coats for honey and cinnamon skin.
                 </p>
+
+                <!-- 🎨 AUTUMN IMAGE PALETTE (ปรับตำแหน่งจัดวางรูปภาพของ Autumn ได้ที่ data-object-pos) -->
                 <div class="season-palette-row">
-                    <span class="palette-swatch active" data-swatch-img="assets/autumn_1.jpeg" style="background: #cc5500;" title="Burnt Orange"></span>
-                    <span class="palette-swatch" data-swatch-img="assets/autumn_2.jpeg" style="background: #e1ad01;" title="Mustard Yellow"></span>
-                    <span class="palette-swatch" data-swatch-img="assets/autumn_3.jpeg" style="background: #1e4620;" title="Terracotta Trench"></span>
-                    <span class="palette-swatch" data-swatch-img="assets/autumn_4.jpeg" style="background: #8b4513;" title="Warm Brown"></span>
+                    <!-- รูปที่ 1: autumn_1.jpeg -->
+                    <span class="palette-swatch active" data-swatch-img="assets/autumn_1.jpeg" data-object-pos="center 65%"
+                        style="background: #cc5500;" title="Burnt Orange (autumn_1)"></span>
+
+                    <!-- รูปที่ 2: autumn_2.jpeg -->
+                    <span class="palette-swatch" data-swatch-img="assets/autumn_2.jpeg" data-object-pos="center 60%"
+                        style="background: #e1ad01;" title="Mustard Yellow (autumn_2)"></span>
+
+                    <!-- รูปที่ 3: autumn_3.jpeg -->
+                    <span class="palette-swatch" data-swatch-img="assets/autumn_3.jpeg" data-object-pos="center 55%"
+                        style="background: #1e4620;" title="Terracotta Trench (autumn_3)"></span>
+
+                    <!-- รูปที่ 4: autumn_4.jpeg -->
+                    <span class="palette-swatch" data-swatch-img="assets/autumn_4.jpeg" data-object-pos="center 65%"
+                        style="background: #8b4513;" title="Warm Brown (autumn_4)"></span>
                 </div>
-                <a href="homepage.html#shop" class="btn-season-cta">Shop Autumn Collection <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="homepage.html#shop" class="btn-season-cta">Shop Autumn Collection <i
+                        class="fa-solid fa-arrow-right"></i></a>
             </div>
             <div class="season-visual-box">
                 <img src="assets/autumn_1.jpeg" alt="Autumn Personal Color Fashion" class="season-target-img">
@@ -506,22 +160,36 @@
     </section>
 
     <!-- ❄️ SECTION 4: WINTER -->
-    <section class="season-section winter-section" id="winter-section" 
-             data-bg="#e0f7fa" data-text="#03045e">
+    <section class="season-section winter-section" id="winter-section" data-bg="#e0f7fa" data-text="#03045e">
         <div class="season-container">
             <div class="season-content">
                 <span class="season-tag">04 • Seasonal Tone</span>
                 <h2 class="season-heading">WINTER</h2>
                 <p class="season-description">
-                    Stark, sharp cool contrast. Cobalt blue wool coats, crimson velvet turtlenecks, black leather puffer, and pure white snow suit for cool skin tones.
+                    Stark, sharp cool contrast. Cobalt blue wool coats, crimson velvet turtlenecks, black leather
+                    puffer, and pure white snow suit for cool skin tones.
                 </p>
+
+                <!-- 🎨 WINTER IMAGE PALETTE (ปรับตำแหน่งจัดวางรูปภาพของ Winter ได้ที่ data-object-pos) -->
                 <div class="season-palette-row">
-                    <span class="palette-swatch active" data-swatch-img="assets/winter_1.jpeg" style="background: #0047ab;" title="Cobalt Blue"></span>
-                    <span class="palette-swatch" data-swatch-img="assets/winter_2.jpeg" style="background: #dc143c;" title="Crimson Red"></span>
-                    <span class="palette-swatch" data-swatch-img="assets/winter_3.jpeg" style="background: #000000;" title="Metallic Silver/Black"></span>
-                    <span class="palette-swatch" data-swatch-img="assets/winter_4.jpeg" style="background: #ffffff;" title="Pure White Snow"></span>
+                    <!-- รูปที่ 1: winter_1.jpeg -->
+                    <span class="palette-swatch active" data-swatch-img="assets/winter_1.jpeg" data-object-pos="center 40%"
+                        style="background: #0047ab;" title="Cobalt Blue (winter_1)"></span>
+
+                    <!-- รูปที่ 2: winter_2.jpeg -->
+                    <span class="palette-swatch" data-swatch-img="assets/winter_2.jpeg" data-object-pos="center 40%"
+                        style="background: #dc143c;" title="Crimson Red (winter_2)"></span>
+
+                    <!-- รูปที่ 3: winter_3.jpeg -->
+                    <span class="palette-swatch" data-swatch-img="assets/winter_3.jpeg" data-object-pos="center 35%"
+                        style="background: #000000;" title="Metallic Silver/Black (winter_3)"></span>
+
+                    <!-- รูปที่ 4: winter_4.jpeg -->
+                    <span class="palette-swatch" data-swatch-img="assets/winter_4.jpeg" data-object-pos="center 25%"
+                        style="background: #ffffff;" title="Pure White Snow (winter_4)"></span>
                 </div>
-                <a href="homepage.html#shop" class="btn-season-cta">Shop Winter Collection <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="homepage.html#shop" class="btn-season-cta">Shop Winter Collection <i
+                        class="fa-solid fa-arrow-right"></i></a>
             </div>
             <div class="season-visual-box">
                 <img src="assets/winter_1.jpeg" alt="Winter Personal Color Fashion" class="season-target-img">
@@ -531,208 +199,18 @@
 
     <!-- 5. FOOTER & ENTER WEBSITE CTA -->
     <footer class="catalog-cta-section">
-        <h2 class="cta-heading">พร้อมค้นหา Personal Color ประจำตัวของคุณแล้วหรือยัง?</h2>
-        <p class="cta-desc">เข้าสู่เว็บไซต์ COLORISTSHOP เพื่อสำรวจเสื้อผ้า 40 ลุคประจำฤดูกาล และทำแบบทดสอบวิเคราะห์สีผิวระบบ AI</p>
-        <a href="homepage.html" class="btn-explore-shop">เข้าสู่เว็บไซต์ (Enter Website) <i class="fa-solid fa-arrow-right"></i></a>
+        <h2 class="cta-heading">พร้อมค้นหา Personal Color<br>ประจำตัวของคุณแล้วหรือยัง?</h2>
+        <p class="cta-desc">เข้าสู่เว็บไซต์ COLORISTSHOP เพื่อสำรวจเสื้อผ้า 40 ลุคประจำฤดูกาล
+            และทำแบบทดสอบวิเคราะห์สีผิวระบบ AI</p>
+        <a href="homepage.html" class="btn-explore-shop">เข้าสู่เว็บไซต์ (Enter Website) <i
+                class="fa-solid fa-arrow-right"></i></a>
     </footer>
 
     <!-- GSAP CORE & SCROLLTRIGGER CDN SCRIPTS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
-    <!-- GSAP INTERACTIVE SCROLL ANIMATION SCRIPT -->
-    <script>
-        // Force browser to always start at the very top (0, 0) on load or refresh
-        if ('scrollRestoration' in history) {
-            history.scrollRestoration = 'manual';
-        }
-        window.scrollTo(0, 0);
-
-        document.addEventListener('DOMContentLoaded', () => {
-            window.scrollTo(0, 0);
-            
-            // Register GSAP ScrollTrigger Plugin
-            gsap.registerPlugin(ScrollTrigger);
-
-            // ==================================================================
-            // 1. INTRO SEQUENCE (AUTO PLAY ON LOAD)
-            // ==================================================================
-            const introTL = gsap.timeline({
-                onComplete: () => {
-                    // Remove pointer events on intro overlay once finished
-                    document.getElementById('introOverlay').style.display = 'none';
-                    initScrollInteractions();
-                }
-            });
-
-            // Step 1: "WELCOME" Fade In -> Fade Out
-            introTL.to('#welcomeText', {
-                opacity: 1,
-                y: 0,
-                duration: 1.2,
-                ease: 'power3.out'
-            })
-            .to('#welcomeText', {
-                opacity: 0,
-                y: -20,
-                duration: 0.8,
-                ease: 'power2.in',
-                delay: 0.4
-            })
-            .to('#introOverlay', {
-                opacity: 0,
-                duration: 0.6,
-                ease: 'power2.out'
-            }, '-=0.2')
-
-            // Step 2: "COLORISTSHOP" Scale-Up & Fade-In Effect
-            .to('#brandTitle', {
-                opacity: 1,
-                scale: 1,
-                duration: 1.4,
-                ease: 'power3.out'
-            }, '-=0.4')
-            .to('#brandSub', {
-                opacity: 1,
-                y: 0,
-                duration: 1.0,
-                ease: 'power2.out'
-            }, '-=0.8');
-
-
-            // ==================================================================
-            // 2. SCROLL-DRIVEN ANIMATION & SEASONAL COLOR TRANSITIONS
-            // ==================================================================
-            function initScrollInteractions() {
-
-                // 2.1 Hero Content Inertia Parallax (Title & Subtitle float up with 60fps smooth momentum)
-                gsap.to('.brand-title-wrapper', {
-                    scrollTrigger: {
-                        trigger: '#hero',
-                        start: 'top top',
-                        end: '75% top',
-                        scrub: 1.2
-                    },
-                    y: -160,
-                    opacity: 0,
-                    ease: 'none'
-                });
-
-                gsap.to('#scrollHint', {
-                    scrollTrigger: {
-                        trigger: '#hero',
-                        start: 'top top',
-                        end: '40% top',
-                        scrub: 1.0
-                    },
-                    y: -60,
-                    opacity: 0,
-                    ease: 'none'
-                });
-
-                // 2.2 Synchronized Navbar Logo Crossfade (Continuous smooth scrub transition, no sudden jumps)
-                gsap.to('#navLogoTarget .nav-logo-placeholder', {
-                    scrollTrigger: {
-                        trigger: '#hero',
-                        start: '45% top',
-                        end: '80% top',
-                        scrub: 1.0
-                    },
-                    opacity: 1,
-                    ease: 'none'
-                });
-
-                // 2.2 Seasonal Color & Typography Scroll Transitions
-                const seasonSections = document.querySelectorAll('.season-section');
-
-                seasonSections.forEach(section => {
-                    const bg = section.getAttribute('data-bg');
-                    const text = section.getAttribute('data-text');
-
-                    // Background & Text Color Shift per Season Section
-                    ScrollTrigger.create({
-                        trigger: section,
-                        start: 'top 50%',
-                        end: 'bottom 50%',
-                        onEnter: () => updatePageColors(bg, text),
-                        onEnterBack: () => updatePageColors(bg, text)
-                    });
-
-                    // Gentle Slide Up (translateY + opacity) for Titles & Content
-                    const content = section.querySelector('.season-content');
-                    const visualBox = section.querySelector('.season-visual-box');
-
-                    if (content) {
-                        gsap.from(content.children, {
-                            scrollTrigger: {
-                                trigger: section,
-                                start: 'top 65%',
-                                toggleActions: 'play none none reverse'
-                            },
-                            y: 50,
-                            opacity: 0,
-                            duration: 1.0,
-                            stagger: 0.15,
-                            ease: 'power3.out'
-                        });
-                    }
-
-                    if (visualBox) {
-                        gsap.from(visualBox, {
-                            scrollTrigger: {
-                                trigger: section,
-                                start: 'top 65%',
-                                toggleActions: 'play none none reverse'
-                            },
-                            y: 80,
-                            opacity: 0,
-                            duration: 1.2,
-                            ease: 'power3.out'
-                        });
-                    }
-                });
-            }
-
-            // 3. Interactive Palette Swatch Click -> Image Crossfade & Active Glow
-            const swatches = document.querySelectorAll('.palette-swatch');
-            swatches.forEach(swatch => {
-                swatch.addEventListener('click', () => {
-                    const parentSection = swatch.closest('.season-section');
-                    if (!parentSection) return;
-
-                    // Toggle Active Swatch Ring
-                    const siblingSwatches = parentSection.querySelectorAll('.palette-swatch');
-                    siblingSwatches.forEach(s => s.classList.remove('active'));
-                    swatch.classList.add('active');
-
-                    // Smooth Image Crossfade & Micro-Scale
-                    const targetImg = parentSection.querySelector('.season-target-img');
-                    let newImgSrc = swatch.getAttribute('data-swatch-img');
-
-                    if (targetImg && newImgSrc) {
-                        targetImg.style.opacity = '0.2';
-                        targetImg.style.transform = 'scale(0.96)';
-
-                        setTimeout(() => {
-                            targetImg.src = newImgSrc;
-                            targetImg.onerror = function() {
-                                if (!this.dataset.triedFallback) {
-                                    this.dataset.triedFallback = 'true';
-                                    this.src = newImgSrc.replace('assets/', 'images/');
-                                }
-                            };
-                            targetImg.style.opacity = '1';
-                            targetImg.style.transform = 'scale(1.0)';
-                        }, 200);
-                    }
-                });
-            });
-
-            function updatePageColors(bgColor, textColor) {
-                document.body.style.backgroundColor = bgColor;
-                document.body.style.color = textColor;
-            }
-        });
-    </script>
+    <!-- CUSTOM EXTERNAL APPLICATION ENGINE JS -->
+    <script src="app.js" defer></script>
 </body>
 </html>

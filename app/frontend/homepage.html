@@ -32,10 +32,6 @@
     <!-- 2. แถบหัวเว็บและเมนูหลัก (Main Navigation) -->
     <header class="site-header">
         <div class="header-container">
-            <div id="userAuthContainer">
-                <button class="btn-header-login" id="openAuthBtn"><i class="fa-regular fa-user"></i> เข้าสู่ระบบ / สมัครสมาชิก</button>
-            </div>
-
             <a href="homepage.html" class="logo">COLORIST<span>SHOP.</span></a>
             
             <nav class="nav-categories">
@@ -47,6 +43,9 @@
 
             <div class="nav-utilities">
                 <a href="#cart" class="nav-link"><i class="fa-solid fa-bag-shopping"></i> ตะกร้า (<span id="cart-count">0</span>)</a>
+                <div id="userAuthContainer">
+                    <button class="btn-header-login" id="openAuthBtn"><i class="fa-regular fa-user"></i> เข้าสู่ระบบ / สมัครสมาชิก</button>
+                </div>
                 <button class="mobile-menu-toggle" id="mobileMenuToggle">
                     <span></span><span></span><span></span>
                 </button>
@@ -60,15 +59,34 @@
         <div class="hero-slide active" data-slide-season="spring">
             <div class="hero-slide-content">
                 <span class="hero-season-tag spring">🌸 Spring • สดใส ผิวพอร์ซเลนสีทอง</span>
-                <h1 class="hero-title">อบอุ่น สดใส<br>Radiant Glow</h1>
-                <p class="hero-desc"><strong>[Palette: Coral, Gold, Peach, Mint Green]</strong> ขับเน้นผิวพอร์ซเลนโทนอุ่นด้วยแสง Soft Warm Golden Light เลือกเน้นสีชุดหลัก Coral (ส้มอมชมพู) และ Gold (ทอง/เหลืองสว่าง)</p>
+                <h1 class="hero-title">อบอุ่น สดใส<br><span class="title-sub">Radiant Glow</span></h1>
+                <p class="hero-desc">ขับเน้นผิวพอร์ซเลนโทนอุ่นด้วยแสง Soft Warm Golden Light เลือกเน้นสีชุดหลัก Coral (ส้มอมชมพู) และ Gold (ทอง/เหลืองสว่าง)</p>
+                
+                <div class="hero-palette-row">
+                    <span class="palette-swatch-sm" style="background: #ff7f50;" title="Coral Pink"></span>
+                    <span class="palette-swatch-sm" style="background: #ffd700;" title="Sunny Gold"></span>
+                    <span class="palette-swatch-sm" style="background: #ffdab9;" title="Peach Orange"></span>
+                    <span class="palette-swatch-sm" style="background: #98ff98;" title="Mint Green"></span>
+                    <span class="palette-label">Spring Palette</span>
+                </div>
+
                 <div class="hero-actions">
-                    <a href="#shop" class="btn-hero-primary filter-season-trigger" data-season="spring">ช้อป Spring Collection</a>
-                    <button class="btn-hero-secondary open-quiz-btn">ทดสอบสีผิวของคุณ</button>
+                    <a href="#shop" class="btn-hero-primary filter-season-trigger" data-season="spring">ช้อป Spring Collection <i class="fa-solid fa-arrow-right"></i></a>
+                    <button class="btn-hero-secondary open-quiz-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> ทดสอบสีผิวของคุณ</button>
                 </div>
             </div>
-            <div class="hero-slide-image">
-                <img src="assets/spring_1.jpeg" alt="Spring Personal Color Fashion Collection">
+
+            <div class="hero-slide-visual-column">
+                <div class="hero-slide-image">
+                    <!-- 🌸 SPRING IMAGE POSITIONING: ปรับตำแหน่งรูป Spring ได้ที่ style="object-position: center 60%;" -->
+                    <img src="assets/spring/spring_1.jpeg" data-object-pos="center 60%" style="object-position: center 60%;" onerror="this.onerror=null; this.src='assets/spring_1.jpeg';" alt="Spring Personal Color Fashion Collection">
+                </div>
+                <div class="hero-slider-nav">
+                    <button class="slider-tab-btn active" data-tab-season="spring">🌸 Spring</button>
+                    <button class="slider-tab-btn" data-tab-season="summer">☀️ Summer</button>
+                    <button class="slider-tab-btn" data-tab-season="autumn">🍂 Autumn</button>
+                    <button class="slider-tab-btn" data-tab-season="winter">❄️ Winter</button>
+                </div>
             </div>
         </div>
 
@@ -76,15 +94,34 @@
         <div class="hero-slide" data-slide-season="summer">
             <div class="hero-slide-content">
                 <span class="hero-season-tag summer">☀️ Summer • ร้อนแรง ผิวแทนทอง</span>
-                <h1 class="hero-title">สีสดจัดจ้าน<br>High Contrast Tan</h1>
-                <p class="hero-desc"><strong>[Palette: Bright Yellow, Teal, Fuchsia Pink, Pure White]</strong> เติมความสะดุดตาท้าแสงแดด Harsh Bright Sunlight บนผิวแทนทอง (Golden Tan Skin) อย่างมั่นใจ</p>
+                <h1 class="hero-title">สีสดจัดจ้าน<br><span class="title-sub">High Contrast Tan</span></h1>
+                <p class="hero-desc">เติมความสะดุดตาท้าแสงแดด Harsh Bright Sunlight บนผิวแทนทอง (Golden Tan Skin) อย่างมั่นใจ</p>
+
+                <div class="hero-palette-row">
+                    <span class="palette-swatch-sm" style="background: #ff007f;" title="Fuchsia Pink"></span>
+                    <span class="palette-swatch-sm" style="background: #008080;" title="Bright Teal"></span>
+                    <span class="palette-swatch-sm" style="background: #ffeb3b;" title="Canary Yellow"></span>
+                    <span class="palette-swatch-sm" style="background: #ffffff; border: 1px solid rgba(0,0,0,0.15);" title="Pure White"></span>
+                    <span class="palette-label">Summer Palette</span>
+                </div>
+
                 <div class="hero-actions">
-                    <a href="#shop" class="btn-hero-primary filter-season-trigger" data-season="summer">ช้อป Summer Collection</a>
-                    <button class="btn-hero-secondary open-quiz-btn">ทดสอบสีผิวของคุณ</button>
+                    <a href="#shop" class="btn-hero-primary filter-season-trigger" data-season="summer">ช้อป Summer Collection <i class="fa-solid fa-arrow-right"></i></a>
+                    <button class="btn-hero-secondary open-quiz-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> ทดสอบสีผิวของคุณ</button>
                 </div>
             </div>
-            <div class="hero-slide-image">
-                <img src="assets/summer_1.jpeg" alt="Summer Personal Color Fashion Collection">
+
+            <div class="hero-slide-visual-column">
+                <div class="hero-slide-image">
+                    <!-- ☀️ SUMMER IMAGE POSITIONING: ปรับตำแหน่งรูป Summer ได้ที่ style="object-position: center 38%;" -->
+                    <img src="assets/summer/summer_1.jpeg" data-object-pos="center 38%" style="object-position: center 38%;" onerror="this.onerror=null; this.src='assets/summer_1.jpeg';" alt="Summer Personal Color Fashion Collection">
+                </div>
+                <div class="hero-slider-nav">
+                    <button class="slider-tab-btn" data-tab-season="spring">🌸 Spring</button>
+                    <button class="slider-tab-btn active" data-tab-season="summer">☀️ Summer</button>
+                    <button class="slider-tab-btn" data-tab-season="autumn">🍂 Autumn</button>
+                    <button class="slider-tab-btn" data-tab-season="winter">❄️ Winter</button>
+                </div>
             </div>
         </div>
 
@@ -92,15 +129,34 @@
         <div class="hero-slide" data-slide-season="autumn">
             <div class="hero-slide-content">
                 <span class="hero-season-tag autumn">🍂 Autumn • อบอุ่น ผิวสีน้ำผึ้ง/อบเชย</span>
-                <h1 class="hero-title">เอิร์ธโทนลุ่มลึก<br>Rich Golden Hour</h1>
-                <p class="hero-desc"><strong>[Palette: Burnt Orange, Mustard Yellow, Deep Forest Green, Warm Brown]</strong> ขับเน้นผิวสีน้ำผึ้งและอบเชย (Honey/Cinnamon Skin) ด้วยชุดโทนเอิร์ธโทนเข้มและลึก</p>
+                <h1 class="hero-title">เอิร์ธโทนลุ่มลึก<br><span class="title-sub">Rich Golden Hour</span></h1>
+                <p class="hero-desc">ขับเน้นผิวสีน้ำผึ้งและอบเชย (Honey/Cinnamon Skin) ด้วยชุดโทนเอิร์ธโทนเข้มและลึก</p>
+
+                <div class="hero-palette-row">
+                    <span class="palette-swatch-sm" style="background: #cc5500;" title="Burnt Orange"></span>
+                    <span class="palette-swatch-sm" style="background: #e1ad01;" title="Mustard Yellow"></span>
+                    <span class="palette-swatch-sm" style="background: #1e4620;" title="Forest Green"></span>
+                    <span class="palette-swatch-sm" style="background: #8b4513;" title="Warm Brown"></span>
+                    <span class="palette-label">Autumn Palette</span>
+                </div>
+
                 <div class="hero-actions">
-                    <a href="#shop" class="btn-hero-primary filter-season-trigger" data-season="autumn">ช้อป Autumn Collection</a>
-                    <button class="btn-hero-secondary open-quiz-btn">ทดสอบสีผิวของคุณ</button>
+                    <a href="#shop" class="btn-hero-primary filter-season-trigger" data-season="autumn">ช้อป Autumn Collection <i class="fa-solid fa-arrow-right"></i></a>
+                    <button class="btn-hero-secondary open-quiz-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> ทดสอบสีผิวของคุณ</button>
                 </div>
             </div>
-            <div class="hero-slide-image">
-                <img src="assets/autumn_1.jpeg" alt="Autumn Personal Color Fashion Collection">
+
+            <div class="hero-slide-visual-column">
+                <div class="hero-slide-image">
+                    <!-- 🍂 AUTUMN IMAGE POSITIONING: ปรับตำแหน่งรูป Autumn ได้ที่ style="object-position: center 70%;" -->
+                    <img src="assets/autumn/autumn_1.jpeg" data-object-pos="center 70%" style="object-position: center 70%;" onerror="this.onerror=null; this.src='assets/autumn_1.jpeg';" alt="Autumn Personal Color Fashion Collection">
+                </div>
+                <div class="hero-slider-nav">
+                    <button class="slider-tab-btn" data-tab-season="spring">🌸 Spring</button>
+                    <button class="slider-tab-btn" data-tab-season="summer">☀️ Summer</button>
+                    <button class="slider-tab-btn active" data-tab-season="autumn">🍂 Autumn</button>
+                    <button class="slider-tab-btn" data-tab-season="winter">❄️ Winter</button>
+                </div>
             </div>
         </div>
 
@@ -108,24 +164,35 @@
         <div class="hero-slide" data-slide-season="winter">
             <div class="hero-slide-content">
                 <span class="hero-season-tag winter">❄️ Winter • คมชัด ผิวโทนเย็น</span>
-                <h1 class="hero-title">คมจัด ชัดเจน<br>Stark Cold Light</h1>
-                <p class="hero-desc"><strong>[Palette: Cobalt Blue, Deep Red Crimson, Black, Silver/White]</strong> ขับเน้นผิว Porcelain Cool & Deep Cool Skin ด้วยเฉดสีตัดกันอย่างทรงพลัง</p>
+                <h1 class="hero-title">คมจัด ชัดเจน<br><span class="title-sub">Stark Cold Light</span></h1>
+                <p class="hero-desc">ขับเน้นผิว Porcelain Cool & Deep Cool Skin ด้วยเฉดสีตัดกันอย่างทรงพลัง</p>
+
+                <div class="hero-palette-row">
+                    <span class="palette-swatch-sm" style="background: #0047ab;" title="Cobalt Blue"></span>
+                    <span class="palette-swatch-sm" style="background: #dc143c;" title="Crimson Red"></span>
+                    <span class="palette-swatch-sm" style="background: #111111;" title="Black"></span>
+                    <span class="palette-swatch-sm" style="background: #ffffff; border: 1px solid rgba(0,0,0,0.15);" title="Pure White"></span>
+                    <span class="palette-label">Winter Palette</span>
+                </div>
+
                 <div class="hero-actions">
-                    <a href="#shop" class="btn-hero-primary filter-season-trigger" data-season="winter">ช้อป Winter Collection</a>
-                    <button class="btn-hero-secondary open-quiz-btn">ทดสอบสีผิวของคุณ</button>
+                    <a href="#shop" class="btn-hero-primary filter-season-trigger" data-season="winter">ช้อป Winter Collection <i class="fa-solid fa-arrow-right"></i></a>
+                    <button class="btn-hero-secondary open-quiz-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> ทดสอบสีผิวของคุณ</button>
                 </div>
             </div>
-            <div class="hero-slide-image">
-                <img src="assets/winter_1.jpeg" alt="Winter Personal Color Fashion Collection">
-            </div>
-        </div>
 
-        <!-- Slider Navigation Controls -->
-        <div class="hero-slider-nav">
-            <button class="slider-tab-btn active" data-tab-season="spring">🌸 Spring</button>
-            <button class="slider-tab-btn" data-tab-season="summer">☀️ Summer</button>
-            <button class="slider-tab-btn" data-tab-season="autumn">🍂 Autumn</button>
-            <button class="slider-tab-btn" data-tab-season="winter">❄️ Winter</button>
+            <div class="hero-slide-visual-column">
+                <div class="hero-slide-image">
+                    <!-- ❄️ WINTER IMAGE POSITIONING: ปรับตำแหน่งรูป Winter ได้ที่ style="object-position: center 45%;" -->
+                    <img src="assets/winter/winter_1.jpeg" data-object-pos="center 45%" style="object-position: center 45%;" onerror="this.onerror=null; this.src='assets/winter_1.jpeg';" alt="Winter Personal Color Fashion Collection">
+                </div>
+                <div class="hero-slider-nav">
+                    <button class="slider-tab-btn" data-tab-season="spring">🌸 Spring</button>
+                    <button class="slider-tab-btn" data-tab-season="summer">☀️ Summer</button>
+                    <button class="slider-tab-btn" data-tab-season="autumn">🍂 Autumn</button>
+                    <button class="slider-tab-btn active" data-tab-season="winter">❄️ Winter</button>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -254,7 +321,7 @@
     <!-- 7. PERSONAL COLOR JOURNAL & ARTICLES SECTION (AS COLOUR / STYLIST STYLE) -->
     <section class="journal-banner-section" id="journal">
         <div class="journal-banner-card">
-            <div class="journal-bg" style="background-image: url('assets/autumn_1.jpeg');"></div>
+            <div class="journal-bg" style="background-image: url('assets/autumn/autumn_1.jpeg');"></div>
             <div class="journal-overlay"></div>
             <div class="journal-content">
                 <span class="journal-sub">PERSONAL COLOR EXPRESSION</span>
@@ -268,7 +335,7 @@
         <div class="journal-articles-grid" id="journal-articles">
             <article class="article-card">
                 <div class="article-img-box">
-                    <img src="assets/spring_1.jpeg" alt="Spring Personal Color Guide">
+                    <img src="assets/spring/spring_1.jpeg" onerror="this.onerror=null; this.src='assets/spring_1.jpeg';" alt="Spring Personal Color Guide">
                     <span class="article-tag spring">🌸 Spring Guide</span>
                 </div>
                 <div class="article-info">
@@ -280,7 +347,7 @@
 
             <article class="article-card">
                 <div class="article-img-box">
-                    <img src="assets/summer_1.jpeg" alt="Summer Personal Color Guide">
+                    <img src="assets/summer/summer_1.jpeg" onerror="this.onerror=null; this.src='assets/summer_1.jpeg';" alt="Summer Personal Color Guide">
                     <span class="article-tag summer">☀️ Summer Guide</span>
                 </div>
                 <div class="article-info">
@@ -292,7 +359,7 @@
 
             <article class="article-card">
                 <div class="article-img-box">
-                    <img src="assets/autumn_1.jpeg" alt="Autumn & Winter Style Guide">
+                    <img src="assets/autumn/autumn_1.jpeg" onerror="this.onerror=null; this.src='assets/autumn_1.jpeg';" alt="Autumn & Winter Style Guide">
                     <span class="article-tag autumn">🍂 Autumn & Winter</span>
                 </div>
                 <div class="article-info">
@@ -515,8 +582,15 @@
                 productsGrid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 4rem;"><i class="fa-solid fa-circle-notch fa-spin"></i> กำลังโหลดคอลเลกชันสินค้า...</div>`;
 
                 try {
-                    const res = await fetch('../backend/data/products.json');
-                    const products = await res.json();
+                    let products = [];
+                    try {
+                        const resApi = await fetch('http://localhost:5000/api/products');
+                        const data = await resApi.json();
+                        if (data && data.success) products = data.data;
+                    } catch(errApi) {
+                        const res = await fetch('../backend/data/products.json');
+                        products = await res.json();
+                    }
                     let filtered = products;
                     if (seasonFilter !== 'all') {
                         filtered = products.filter(p => p.targetSeason === seasonFilter);

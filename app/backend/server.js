@@ -9,8 +9,9 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
-// Serve static images from frontend assets
+// Serve static images from frontend assets and images folders
 app.use('/assets', express.static(path.join(__dirname, '../frontend/assets')));
+app.use('/images', express.static(path.join(__dirname, '../frontend/images')));
 
 // Helper to load products from JSON data
 const getProductsData = () => {
@@ -250,9 +251,10 @@ app.get('/api/products', (req, res) => {
 });
 
 // POST /api/personal-color/analyze - Advanced 12 Sub-Seasons Quiz Matcher
-app.post('/api/personal-color/analyze', (req, res) => {
+const handleQuizAnalyze = (req, res) => {
   try {
-    const { veinColor, sunReaction, jewelryPref, contrastLevel } = req.body;
+    const { veinColor, sunReaction, jewelryPref, metalTone, contrastLevel } = req.body;
+    const pref = jewelryPref || metalTone;
 
     let scores = {
       spring: 0, summer: 0, autumn: 0, winter: 0,
@@ -285,10 +287,10 @@ app.post('/api/personal-color/analyze', (req, res) => {
     }
 
     // 3. Jewelry Preference Analysis
-    if (jewelryPref === 'gold') {
+    if (pref === 'gold') {
       scores.spring += 3; scores.autumn += 3;
       scores.warm_spring += 3; scores.warm_autumn += 3;
-    } else if (jewelryPref === 'silver') {
+    } else if (pref === 'silver') {
       scores.summer += 3; scores.winter += 3;
       scores.cool_summer += 3; scores.cool_winter += 3;
     } else {
@@ -318,6 +320,7 @@ app.post('/api/personal-color/analyze', (req, res) => {
 
     res.json({
       success: true,
+      season: resultSub.season,
       analyzedSeason: resultSub.season,
       subSeason: resultSub,
       confidenceScore: "98.5%",
@@ -326,7 +329,10 @@ app.post('/api/personal-color/analyze', (req, res) => {
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
-});
+};
+
+app.post('/api/personal-color/analyze', handleQuizAnalyze);
+app.post('/api/quiz/analyze', handleQuizAnalyze);
 
 // GET /api/blogs
 app.get('/api/blogs', (req, res) => {

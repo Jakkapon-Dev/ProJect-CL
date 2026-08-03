@@ -11,11 +11,20 @@
     "price": 2890,
     "rating": 4.9,
     "reviewsCount": 42,
-    "image": "assets/spring_urban_streetwear.png",
+    "image": "assets/spring/spring_1.jpeg",
     "description": "สูทเบลเซอร์ผ้าไหมสีส้มพีชละมุน ออกแบบสไตล์ Light Spring ช่วยขับเน้นผิวพรรณโทนอุ่นให้สว่างใสเปล่งประกาย",
     "isNew": true,
     "isBestSeller": true,
-    "colors": [{ "name": "Soft Peach", "hex": "#FFB703" }, { "name": "Warm Cream", "hex": "#FFF8E7" }]
+    "colors": [
+      {
+        "name": "Soft Peach",
+        "hex": "#FFB703"
+      },
+      {
+        "name": "Warm Cream",
+        "hex": "#FFF8E7"
+      }
+    ]
   },
   {
     "id": "prod-sp-f2",
@@ -29,11 +38,20 @@
     "price": 3290,
     "rating": 4.8,
     "reviewsCount": 35,
-    "image": "assets/hero_womens.png",
+    "image": "assets/spring/spring_1.jpeg",
     "description": "เดรสผ้าไหมพริ้วไหวสีส้มคอรัลสดใส เพิ่มความมั่นใจและชีวิตชีวาแมตช์คู่เครื่องประดับทองได้อย่างสมบูรณ์แบบ",
     "isNew": true,
     "isBestSeller": true,
-    "colors": [{ "name": "Coral Orange", "hex": "#FF6B4A" }, { "name": "Apricot Glow", "hex": "#FB8500" }]
+    "colors": [
+      {
+        "name": "Coral Orange",
+        "hex": "#FF6B4A"
+      },
+      {
+        "name": "Apricot Glow",
+        "hex": "#FB8500"
+      }
+    ]
   },
   {
     "id": "prod-sp-f3",
@@ -45,13 +63,22 @@
     "colorTone": "vivid",
     "colorHex": "#FB8500",
     "price": 3590,
-    "rating": 5.0,
+    "rating": 5,
     "reviewsCount": 28,
-    "image": "assets/jacket.png",
+    "image": "assets/spring/spring_1.jpeg",
     "description": "พาวเวอร์สูทสีเหลืองแดฟโฟดิลสดจัด คอนทราสต์สว่างคม ขับเน้นลุคสาวเปรี้ยวทรงเสน่ห์ประทับใจทุกสายตา",
     "isNew": true,
     "isBestSeller": false,
-    "colors": [{ "name": "Daffodil Yellow", "hex": "#FB8500" }, { "name": "Warm Ivory", "hex": "#FFF3E0" }]
+    "colors": [
+      {
+        "name": "Daffodil Yellow",
+        "hex": "#FB8500"
+      },
+      {
+        "name": "Warm Ivory",
+        "hex": "#FFF3E0"
+      }
+    ]
   },
   {
     "id": "prod-sp-f4",
@@ -65,11 +92,20 @@
     "price": 4190,
     "rating": 4.7,
     "reviewsCount": 19,
-    "image": "assets/showcase_tshirt.png",
+    "image": "assets/spring/spring_1.jpeg",
     "description": "ทรานช์โค้ทสีเขียวมิ้นต์อุ่นพรีเมียม สไตล์เรียบหรู คัทติ้งเนี้ยบ เหมาะสำหรับวันสบายๆ หรือออกงานทางการ",
     "isNew": false,
     "isBestSeller": false,
-    "colors": [{ "name": "Warm Aqua", "hex": "#81C784" }, { "name": "Silk Cream", "hex": "#F5F5DC" }]
+    "colors": [
+      {
+        "name": "Warm Aqua",
+        "hex": "#81C784"
+      },
+      {
+        "name": "Silk Cream",
+        "hex": "#F5F5DC"
+      }
+    ]
   },
   {
     "id": "prod-sp-f5",
@@ -83,11 +119,20 @@
     "price": 2490,
     "rating": 4.9,
     "reviewsCount": 51,
-    "image": "assets/showcase_jackets.png",
+    "image": "assets/spring/spring_1.jpeg",
     "description": "สเวตเตอร์ถักผ้าแคชเมียร์สีอูฐคาเมล สัมผัสนุ่มนวล ให้ความอบอุ่นพร้อมโทนสีพีชโกลว์ตามธรรมชาติ",
     "isNew": false,
     "isBestSeller": true,
-    "colors": [{ "name": "Camel Brown", "hex": "#D4A373" }, { "name": "Warm Ivory", "hex": "#FEFAE0" }]
+    "colors": [
+      {
+        "name": "Camel Brown",
+        "hex": "#D4A373"
+      },
+      {
+        "name": "Warm Ivory",
+        "hex": "#FEFAE0"
+      }
+    ]
   },
   {
     "id": "prod-sp-m1",
@@ -101,11 +146,20 @@
     "price": 4590,
     "rating": 4.9,
     "reviewsCount": 63,
-    "image": "assets/hero_mens.png",
+    "image": "assets/spring/spring_1.jpeg",
     "description": "สูทลินินทรงเข้ารูปสีน้ำตาลคาเมล สไตล์ GQ Menswear สวมใส่สบาย เสริมบุคลิก อบอุ่น ภูมิฐาน",
     "isNew": true,
     "isBestSeller": true,
-    "colors": [{ "name": "Camel Brown", "hex": "#D4A373" }, { "name": "Linen Cream", "hex": "#F5F5DC" }]
+    "colors": [
+      {
+        "name": "Camel Brown",
+        "hex": "#D4A373"
+      },
+      {
+        "name": "Linen Cream",
+        "hex": "#F5F5DC"
+      }
+    ]
   },
   {
     "id": "prod-sp-m2",
@@ -119,11 +173,20 @@
     "price": 2190,
     "rating": 4.8,
     "reviewsCount": 44,
-    "image": "assets/showcase_tshirt.png",
+    "image": "assets/spring/spring_1.jpeg",
     "description": "เสื้อไหมพรมถักสีส้มคอรัลสดใส ทรงโมเดิร์น ชิก สไตล์สตรีทแฟชั่น อบอุ่นเปี่ยมพลังงาน Positive",
     "isNew": true,
     "isBestSeller": false,
-    "colors": [{ "name": "Bright Coral", "hex": "#FF6B4A" }, { "name": "Warm Beige", "hex": "#F4A261" }]
+    "colors": [
+      {
+        "name": "Bright Coral",
+        "hex": "#FF6B4A"
+      },
+      {
+        "name": "Warm Beige",
+        "hex": "#F4A261"
+      }
+    ]
   },
   {
     "id": "prod-sp-m3",
@@ -137,11 +200,20 @@
     "price": 1790,
     "rating": 4.7,
     "reviewsCount": 39,
-    "image": "assets/showcase_headwear.png",
+    "image": "assets/spring/spring_1.jpeg",
     "description": "เสื้อเชิ้ตอ๊อกฟอร์ดสีส้มพีชอ่อน คอตตอน 100% ให้ลุคคุณชายสบายๆ รับแสงแดดธรรมชาติอย่างลงตัว",
     "isNew": false,
     "isBestSeller": true,
-    "colors": [{ "name": "Light Peach", "hex": "#FFB703" }, { "name": "Ivory White", "hex": "#FFF8E7" }]
+    "colors": [
+      {
+        "name": "Light Peach",
+        "hex": "#FFB703"
+      },
+      {
+        "name": "Ivory White",
+        "hex": "#FFF8E7"
+      }
+    ]
   },
   {
     "id": "prod-sp-m4",
@@ -155,11 +227,20 @@
     "price": 3890,
     "rating": 4.9,
     "reviewsCount": 31,
-    "image": "assets/showcase_jackets.png",
+    "image": "assets/spring/spring_1.jpeg",
     "description": "เบลเซอร์ไร้โครงสีเขียวมะกอกอุ่น สไตล์สมาร์ทแคชชวล สวมทับเสื้อเชิ้ตหรือเสื้อยืดก็ดูแพงมีสไตล์",
     "isNew": false,
     "isBestSeller": false,
-    "colors": [{ "name": "Warm Olive", "hex": "#65A30D" }, { "name": "Golden Yellow", "hex": "#FFB703" }]
+    "colors": [
+      {
+        "name": "Warm Olive",
+        "hex": "#65A30D"
+      },
+      {
+        "name": "Golden Yellow",
+        "hex": "#FFB703"
+      }
+    ]
   },
   {
     "id": "prod-sp-m5",
@@ -173,11 +254,20 @@
     "price": 2990,
     "rating": 4.8,
     "reviewsCount": 27,
-    "image": "assets/sneakers.png",
+    "image": "assets/spring/spring_1.jpeg",
     "description": "แจ็กเก็ตแคชชวลสีฟ้าเทอร์คอยซ์สดจัด คอนทราสต์สว่าง ขับผิวแทนโทนอุ่นให้ดูเฉียบคมโดดเด่น",
     "isNew": true,
     "isBestSeller": false,
-    "colors": [{ "name": "Turquoise Blue", "hex": "#00D4FF" }, { "name": "Warm Tan", "hex": "#C59B27" }]
+    "colors": [
+      {
+        "name": "Turquoise Blue",
+        "hex": "#00D4FF"
+      },
+      {
+        "name": "Warm Tan",
+        "hex": "#C59B27"
+      }
+    ]
   },
   {
     "id": "prod-sm-f1",
@@ -189,13 +279,22 @@
     "colorTone": "pastel",
     "colorHex": "#A2D2FF",
     "price": 3190,
-    "rating": 5.0,
+    "rating": 5,
     "reviewsCount": 58,
-    "image": "assets/bag.png",
+    "image": "assets/summer/summer_1.jpeg",
     "description": "เดรสสายเดี่ยวผ้าไหมสีลาเวนเดอร์พาสเทล ละมุน เรียบหรู สไตล์ Elle Magazine ขับผิวโทนเย็นให้ดูนุ่มนวลน่าถนอม",
     "isNew": true,
     "isBestSeller": true,
-    "colors": [{ "name": "Soft Lavender", "hex": "#A2D2FF" }, { "name": "Dusty Rose", "hex": "#CDB4DB" }]
+    "colors": [
+      {
+        "name": "Soft Lavender",
+        "hex": "#A2D2FF"
+      },
+      {
+        "name": "Dusty Rose",
+        "hex": "#CDB4DB"
+      }
+    ]
   },
   {
     "id": "prod-sm-f2",
@@ -209,11 +308,20 @@
     "price": 4490,
     "rating": 4.9,
     "reviewsCount": 41,
-    "image": "assets/hero_womens.png",
+    "image": "assets/summer/summer_1.jpeg",
     "description": "ทรานช์โค้ทสีชมพูกุหลาบหม่น คัตติ้งเนี้ยบระดับสั่งตัด สไตล์ Vogue ปกป้องและขับผิว Cool Summer ให้เรียบเย็นมีออร่า",
     "isNew": true,
     "isBestSeller": true,
-    "colors": [{ "name": "Dusty Rose", "hex": "#CDB4DB" }, { "name": "Cool Grey", "hex": "#B0BEC5" }]
+    "colors": [
+      {
+        "name": "Dusty Rose",
+        "hex": "#CDB4DB"
+      },
+      {
+        "name": "Cool Grey",
+        "hex": "#B0BEC5"
+      }
+    ]
   },
   {
     "id": "prod-sm-f3",
@@ -227,11 +335,20 @@
     "price": 3690,
     "rating": 4.8,
     "reviewsCount": 33,
-    "image": "assets/showcase_headwear.png",
+    "image": "assets/summer/summer_1.jpeg",
     "description": "เซ็ตสเวตเตอร์ถักสีฟ้าสกายบลูแมตช์กระโปรงไหมสีเทาหินชนวน สไตล์ Soft Summer เรียบสงบ ดูแพงแบบไม่ต้องพยายาม",
     "isNew": false,
     "isBestSeller": false,
-    "colors": [{ "name": "Muted Sky Blue", "hex": "#A2D2FF" }, { "name": "Slate Grey", "hex": "#708090" }]
+    "colors": [
+      {
+        "name": "Muted Sky Blue",
+        "hex": "#A2D2FF"
+      },
+      {
+        "name": "Slate Grey",
+        "hex": "#708090"
+      }
+    ]
   },
   {
     "id": "prod-sm-f4",
@@ -245,11 +362,20 @@
     "price": 2290,
     "rating": 4.9,
     "reviewsCount": 49,
-    "image": "assets/bag.png",
+    "image": "assets/summer/summer_1.jpeg",
     "description": "เสื้อบลูส์ผ้าไหมสีมิ้นต์เย็นสบาย แมตช์คู่เครื่องประดับเงินได้อย่างไร้ที่ติ ให้ความละมุนและสง่างาม",
     "isNew": false,
     "isBestSeller": true,
-    "colors": [{ "name": "Cool Mint", "hex": "#B39DDB" }, { "name": "Silver Glow", "hex": "#E0E0E0" }]
+    "colors": [
+      {
+        "name": "Cool Mint",
+        "hex": "#B39DDB"
+      },
+      {
+        "name": "Silver Glow",
+        "hex": "#E0E0E0"
+      }
+    ]
   },
   {
     "id": "prod-sm-f5",
@@ -263,11 +389,20 @@
     "price": 3990,
     "rating": 4.7,
     "reviewsCount": 26,
-    "image": "assets/showcase_tshirt.png",
+    "image": "assets/summer/summer_1.jpeg",
     "description": "ชุดสูทกางเกงสีชมพูมอฟซอฟต์ลุค มินิมอล คลีน ให้ความน่าเชื่อถือและความอ่อนโยนในเวลาเดียวกัน",
     "isNew": true,
     "isBestSeller": false,
-    "colors": [{ "name": "Soft Mauve", "hex": "#CDB4DB" }, { "name": "Powder Pink", "hex": "#F48FB1" }]
+    "colors": [
+      {
+        "name": "Soft Mauve",
+        "hex": "#CDB4DB"
+      },
+      {
+        "name": "Powder Pink",
+        "hex": "#F48FB1"
+      }
+    ]
   },
   {
     "id": "prod-sm-m1",
@@ -281,11 +416,20 @@
     "price": 4990,
     "rating": 4.9,
     "reviewsCount": 57,
-    "image": "assets/hero_mens.png",
+    "image": "assets/summer/summer_1.jpeg",
     "description": "สูทสั่งตัดสีฟ้าสเลทบลู สไตล์ GQ Menswear แมตช์เชิ้ตขาวสะอาด เพิ่มความเรียบหรูเย็นสบายอย่างมีชั้นเชิง",
     "isNew": true,
     "isBestSeller": true,
-    "colors": [{ "name": "Slate Blue", "hex": "#7C5AC2" }, { "name": "Cool White", "hex": "#FFFFFF" }]
+    "colors": [
+      {
+        "name": "Slate Blue",
+        "hex": "#7C5AC2"
+      },
+      {
+        "name": "Cool White",
+        "hex": "#FFFFFF"
+      }
+    ]
   },
   {
     "id": "prod-sm-m2",
@@ -299,11 +443,20 @@
     "price": 1890,
     "rating": 4.8,
     "reviewsCount": 38,
-    "image": "assets/showcase_headwear.png",
+    "image": "assets/summer/summer_1.jpeg",
     "description": "เชิ้ตลินินสีเขียวเซจหม่น สบายๆ สไตล์รีสอร์ท คัตติ้งหลวมเล็กน้อย เหมาะกับหนุ่ม Soft Summer ละมุนตา",
     "isNew": false,
     "isBestSeller": true,
-    "colors": [{ "name": "Soft Sage", "hex": "#A5D6A7" }, { "name": "Dusty Grey", "hex": "#B0BEC5" }]
+    "colors": [
+      {
+        "name": "Soft Sage",
+        "hex": "#A5D6A7"
+      },
+      {
+        "name": "Dusty Grey",
+        "hex": "#B0BEC5"
+      }
+    ]
   },
   {
     "id": "prod-sm-m3",
@@ -317,11 +470,20 @@
     "price": 3490,
     "rating": 4.7,
     "reviewsCount": 29,
-    "image": "assets/showcase_jackets.png",
+    "image": "assets/summer/summer_1.jpeg",
     "description": "เบลเซอร์แคชชวลสีฟ้าพาวเดอร์บลูแมตช์กางเกงสแล็คสีเทาอ่อน สไตล์ L'Officiel Hommes คลีน ชิค สะอาดตา",
     "isNew": true,
     "isBestSeller": false,
-    "colors": [{ "name": "Powder Blue", "hex": "#A2D2FF" }, { "name": "Light Grey", "hex": "#D6DBDF" }]
+    "colors": [
+      {
+        "name": "Powder Blue",
+        "hex": "#A2D2FF"
+      },
+      {
+        "name": "Light Grey",
+        "hex": "#D6DBDF"
+      }
+    ]
   },
   {
     "id": "prod-sm-m4",
@@ -335,11 +497,20 @@
     "price": 2390,
     "rating": 4.9,
     "reviewsCount": 42,
-    "image": "assets/boots.png",
+    "image": "assets/summer/summer_1.jpeg",
     "description": "สเวตเตอร์คอเต่าสีม่วงพลัมหม่น เนื้อผ้าถักละเอียด สไตล์หนุ่มอบอุ่นแต่คงความเย็นสงบเปี่ยมสไตล์",
     "isNew": false,
     "isBestSeller": false,
-    "colors": [{ "name": "Muted Plum", "hex": "#7C5AC2" }, { "name": "Charcoal Grey", "hex": "#37474F" }]
+    "colors": [
+      {
+        "name": "Muted Plum",
+        "hex": "#7C5AC2"
+      },
+      {
+        "name": "Charcoal Grey",
+        "hex": "#37474F"
+      }
+    ]
   },
   {
     "id": "prod-sm-m5",
@@ -353,11 +524,20 @@
     "price": 4290,
     "rating": 4.8,
     "reviewsCount": 21,
-    "image": "assets/hero_mens.png",
+    "image": "assets/summer/summer_1.jpeg",
     "description": "เสื้อโค้ทผ้าวูลสีเทาชาโคลสวมทับไหมพรมชมพูซอฟต์โรส คอนทราสต์ละมุน สมดุล สไตล์ไฮแฟชั่น",
     "isNew": true,
     "isBestSeller": false,
-    "colors": [{ "name": "Charcoal Grey", "hex": "#37474F" }, { "name": "Soft Rose", "hex": "#F48FB1" }]
+    "colors": [
+      {
+        "name": "Charcoal Grey",
+        "hex": "#37474F"
+      },
+      {
+        "name": "Soft Rose",
+        "hex": "#F48FB1"
+      }
+    ]
   },
   {
     "id": "prod-au-f1",
@@ -369,13 +549,22 @@
     "colorTone": "earthy",
     "colorHex": "#D97706",
     "price": 5290,
-    "rating": 5.0,
+    "rating": 5,
     "reviewsCount": 64,
-    "image": "assets/boots.png",
+    "image": "assets/autumn/autumn_1.jpeg",
     "description": "ชุดราตรีผ้าไหมสีส้มอิฐเทอราคอตตา สไตล์ Vogue Editorial สดใส ลุ่มลึก อบอุ่น สะท้อนความหรูหราทรงพลัง",
     "isNew": true,
     "isBestSeller": true,
-    "colors": [{ "name": "Rich Terracotta", "hex": "#D97706" }, { "name": "Amber Gold", "hex": "#C59B27" }]
+    "colors": [
+      {
+        "name": "Rich Terracotta",
+        "hex": "#D97706"
+      },
+      {
+        "name": "Amber Gold",
+        "hex": "#C59B27"
+      }
+    ]
   },
   {
     "id": "prod-au-f2",
@@ -389,11 +578,20 @@
     "price": 4890,
     "rating": 4.9,
     "reviewsCount": 47,
-    "image": "assets/showcase_jackets.png",
+    "image": "assets/autumn/autumn_1.jpeg",
     "description": "เสื้อโค้ทหนังแท้สีเหลืองมัสตาร์ดเข้มแมตช์กางเกงเขียวมะกอกอุ่น สไตล์ Harper's Bazaar เท่ ลุ่มลึก มีคลาส",
     "isNew": true,
     "isBestSeller": true,
-    "colors": [{ "name": "Dark Mustard", "hex": "#9A3412" }, { "name": "Deep Olive", "hex": "#3A5A40" }]
+    "colors": [
+      {
+        "name": "Dark Mustard",
+        "hex": "#9A3412"
+      },
+      {
+        "name": "Deep Olive",
+        "hex": "#3A5A40"
+      }
+    ]
   },
   {
     "id": "prod-au-f3",
@@ -407,11 +605,20 @@
     "price": 4190,
     "rating": 4.8,
     "reviewsCount": 36,
-    "image": "assets/showcase_tshirt.png",
+    "image": "assets/autumn/autumn_1.jpeg",
     "description": "โค้ทผ้าวูลสีทープอุ่นโอเวอร์ไซส์ พร้อมผ้าพันคอสีส้มฟักทอง ให้ความอบอุ่นและลุคสตรีทลักชัวรีอย่างลงตัว",
     "isNew": false,
     "isBestSeller": false,
-    "colors": [{ "name": "Warm Taupe", "hex": "#A3B18A" }, { "name": "Pumpkin Orange", "hex": "#D97706" }]
+    "colors": [
+      {
+        "name": "Warm Taupe",
+        "hex": "#A3B18A"
+      },
+      {
+        "name": "Pumpkin Orange",
+        "hex": "#D97706"
+      }
+    ]
   },
   {
     "id": "prod-au-f4",
@@ -425,11 +632,20 @@
     "price": 2590,
     "rating": 4.9,
     "reviewsCount": 53,
-    "image": "assets/hero_womens.png",
+    "image": "assets/autumn/autumn_1.jpeg",
     "description": "เสื้อบลูส์ผ้าไหมสีส้มไหม้ ขับผิวสีน้ำผึ้งและ Undertone อุ่นให้สว่างคมลุ่มลึก น่าค้นหา",
     "isNew": false,
     "isBestSeller": true,
-    "colors": [{ "name": "Burnt Orange", "hex": "#9A3412" }, { "name": "Bronze Gold", "hex": "#C59B27" }]
+    "colors": [
+      {
+        "name": "Burnt Orange",
+        "hex": "#9A3412"
+      },
+      {
+        "name": "Bronze Gold",
+        "hex": "#C59B27"
+      }
+    ]
   },
   {
     "id": "prod-au-f5",
@@ -443,11 +659,20 @@
     "price": 3890,
     "rating": 4.7,
     "reviewsCount": 25,
-    "image": "assets/jacket.png",
+    "image": "assets/autumn/autumn_1.jpeg",
     "description": "ชุดสูทสั่งตัดสีแดงสนิมอุ่น สไตล์ Power Dressing เสริมความมั่นใจ สดใส สง่างาม",
     "isNew": true,
     "isBestSeller": false,
-    "colors": [{ "name": "Warm Rust", "hex": "#D97706" }, { "name": "Earthy Brown", "hex": "#78350F" }]
+    "colors": [
+      {
+        "name": "Warm Rust",
+        "hex": "#D97706"
+      },
+      {
+        "name": "Earthy Brown",
+        "hex": "#78350F"
+      }
+    ]
   },
   {
     "id": "prod-au-m1",
@@ -459,13 +684,22 @@
     "colorTone": "earthy",
     "colorHex": "#3A5A40",
     "price": 5490,
-    "rating": 5.0,
+    "rating": 5,
     "reviewsCount": 71,
-    "image": "assets/hero_mens.png",
+    "image": "assets/autumn/autumn_1.jpeg",
     "description": "สูทผ้าวูลกระดุมคู่สีเขียวฟอเรสต์เข้ม สไตล์ GQ Cover สุขุม ลุ่มลึก ทรงพลัง สไตล์หนุ่มใหญ่ระดับผู้บริหาร",
     "isNew": true,
     "isBestSeller": true,
-    "colors": [{ "name": "Forest Green", "hex": "#3A5A40" }, { "name": "Deep Leather", "hex": "#78350F" }]
+    "colors": [
+      {
+        "name": "Forest Green",
+        "hex": "#3A5A40"
+      },
+      {
+        "name": "Deep Leather",
+        "hex": "#78350F"
+      }
+    ]
   },
   {
     "id": "prod-au-m2",
@@ -479,11 +713,20 @@
     "price": 4590,
     "rating": 4.9,
     "reviewsCount": 48,
-    "image": "assets/showcase_jackets.png",
+    "image": "assets/autumn/autumn_1.jpeg",
     "description": "แจ็กเก็ตหนังแท้สีน้ำตาลคาเมลเข้ม สวมทับไหมพรมสีครีมอุ่น ให้ลุคคลาสสิก วินเทจ อบอุ่นสุดชิค",
     "isNew": false,
     "isBestSeller": true,
-    "colors": [{ "name": "Dark Camel", "hex": "#D97706" }, { "name": "Cream Wool", "hex": "#F5F5DC" }]
+    "colors": [
+      {
+        "name": "Dark Camel",
+        "hex": "#D97706"
+      },
+      {
+        "name": "Cream Wool",
+        "hex": "#F5F5DC"
+      }
+    ]
   },
   {
     "id": "prod-au-m3",
@@ -497,11 +740,20 @@
     "price": 2290,
     "rating": 4.8,
     "reviewsCount": 34,
-    "image": "assets/showcase_tshirt.png",
+    "image": "assets/autumn/autumn_1.jpeg",
     "description": "คาร์ดิแกนสีเขียวมะกอกสวมทับเสื้อยืดสีส้มอิฐ เอิร์ธโทนลงตัว อบอุ่น ผ่อนคลาย ดูดีมีเทสต์",
     "isNew": true,
     "isBestSeller": false,
-    "colors": [{ "name": "Olive Green", "hex": "#A3B18A" }, { "name": "Terracotta", "hex": "#9A3412" }]
+    "colors": [
+      {
+        "name": "Olive Green",
+        "hex": "#A3B18A"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#9A3412"
+      }
+    ]
   },
   {
     "id": "prod-au-m4",
@@ -515,11 +767,20 @@
     "price": 4890,
     "rating": 4.9,
     "reviewsCount": 39,
-    "image": "assets/boots.png",
+    "image": "assets/autumn/autumn_1.jpeg",
     "description": "ทรานช์โค้ทสีน้ำตาลเอสเพรสโซ่เข้ม สไตล์ L'Officiel Hommes ลุ่มลึก อบอุ่น ทรงเสน่ห์น่าค้นหา",
     "isNew": false,
     "isBestSeller": false,
-    "colors": [{ "name": "Espresso Brown", "hex": "#78350F" }, { "name": "Warm Olive", "hex": "#3A5A40" }]
+    "colors": [
+      {
+        "name": "Espresso Brown",
+        "hex": "#78350F"
+      },
+      {
+        "name": "Warm Olive",
+        "hex": "#3A5A40"
+      }
+    ]
   },
   {
     "id": "prod-au-m5",
@@ -533,11 +794,20 @@
     "price": 4290,
     "rating": 4.8,
     "reviewsCount": 26,
-    "image": "assets/hero_mens.png",
+    "image": "assets/autumn/autumn_1.jpeg",
     "description": "เบลเซอร์ผ้ากำมะหยี่สีทองแดงบรอนซ์อุ่น สวมทับคอเต่าสีดำ ลักชัวรี โดดเด่นในงานปาร์ตี้กลางคืน",
     "isNew": true,
     "isBestSeller": false,
-    "colors": [{ "name": "Copper Bronze", "hex": "#D97706" }, { "name": "Jet Black", "hex": "#111111" }]
+    "colors": [
+      {
+        "name": "Copper Bronze",
+        "hex": "#D97706"
+      },
+      {
+        "name": "Jet Black",
+        "hex": "#111111"
+      }
+    ]
   },
   {
     "id": "prod-wi-f1",
@@ -549,13 +819,22 @@
     "colorTone": "neon",
     "colorHex": "#00B4D8",
     "price": 4990,
-    "rating": 5.0,
+    "rating": 5,
     "reviewsCount": 82,
-    "image": "assets/hero_womens.png",
+    "image": "assets/winter/winter_1.jpeg",
     "description": "เดรสราตรีผ้าซาตินสีรอยัลบลูสดจัด สไตล์ Vogue Cover คอนทราสต์คมวาบ ขับเน้นผิว Cool Winter ให้สว่างจ้า",
     "isNew": true,
     "isBestSeller": true,
-    "colors": [{ "name": "Royal Blue", "hex": "#00B4D8" }, { "name": "Pure White", "hex": "#FFFFFF" }]
+    "colors": [
+      {
+        "name": "Royal Blue",
+        "hex": "#00B4D8"
+      },
+      {
+        "name": "Pure White",
+        "hex": "#FFFFFF"
+      }
+    ]
   },
   {
     "id": "prod-wi-f2",
@@ -569,11 +848,20 @@
     "price": 4190,
     "rating": 4.9,
     "reviewsCount": 54,
-    "image": "assets/jacket.png",
+    "image": "assets/winter/winter_1.jpeg",
     "description": "ชุดสูทสีเขียวมรกตเย็นสดแมตช์เชิ้ตไหมพรีเมียมสีขาวบริสุทธิ์ เฉียบคม มั่นใจ สไตล์ผู้บริหารหญิงยุคใหม่",
     "isNew": true,
     "isBestSeller": true,
-    "colors": [{ "name": "Emerald Green", "hex": "#00B4D8" }, { "name": "Pure White", "hex": "#FFFFFF" }]
+    "colors": [
+      {
+        "name": "Emerald Green",
+        "hex": "#00B4D8"
+      },
+      {
+        "name": "Pure White",
+        "hex": "#FFFFFF"
+      }
+    ]
   },
   {
     "id": "prod-wi-f3",
@@ -587,11 +875,20 @@
     "price": 4690,
     "rating": 4.8,
     "reviewsCount": 37,
-    "image": "assets/bag.png",
+    "image": "assets/winter/winter_1.jpeg",
     "description": "เสื้อโค้ทสีขาวบริสุทธิ์สวมทับเดรสสีชมพูฟูเชียสดจัด สไตล์ Harper's Bazaar โดดเด่น ออร่าพุ่งกระจาย",
     "isNew": false,
     "isBestSeller": false,
-    "colors": [{ "name": "Fuchsia Pink", "hex": "#7209B7" }, { "name": "Pure White", "hex": "#FFFFFF" }]
+    "colors": [
+      {
+        "name": "Fuchsia Pink",
+        "hex": "#7209B7"
+      },
+      {
+        "name": "Pure White",
+        "hex": "#FFFFFF"
+      }
+    ]
   },
   {
     "id": "prod-wi-f4",
@@ -605,11 +902,20 @@
     "price": 5590,
     "rating": 4.9,
     "reviewsCount": 45,
-    "image": "assets/hero_womens.png",
+    "image": "assets/winter/winter_1.jpeg",
     "description": "ชุดราตรีผ้ากำมะหยี่สีแดงเบอร์กันดีเย็นลุ่มลึก แมตช์เครื่องประดับเพชร เพิ่มเสน่ห์ลึกลับหรูหราสง่างาม",
     "isNew": false,
     "isBestSeller": true,
-    "colors": [{ "name": "Cool Burgundy", "hex": "#03045E" }, { "name": "Diamond Silver", "hex": "#E0E0E0" }]
+    "colors": [
+      {
+        "name": "Cool Burgundy",
+        "hex": "#03045E"
+      },
+      {
+        "name": "Diamond Silver",
+        "hex": "#E0E0E0"
+      }
+    ]
   },
   {
     "id": "prod-wi-f5",
@@ -623,11 +929,20 @@
     "price": 3690,
     "rating": 4.8,
     "reviewsCount": 29,
-    "image": "assets/sneakers.png",
+    "image": "assets/winter/winter_1.jpeg",
     "description": "แจ็กเก็ตหนังสีดำสนิทแมตช์ผ้าพันคอไหมสีฟ้าไอซีบลู สตรีทลุคชิค คมเข้ม คอนทราสต์จัดจ้าน",
     "isNew": true,
     "isBestSeller": false,
-    "colors": [{ "name": "Pure Black", "hex": "#111111" }, { "name": "Icy Blue", "hex": "#00B4D8" }]
+    "colors": [
+      {
+        "name": "Pure Black",
+        "hex": "#111111"
+      },
+      {
+        "name": "Icy Blue",
+        "hex": "#00B4D8"
+      }
+    ]
   },
   {
     "id": "prod-wi-m1",
@@ -639,13 +954,22 @@
     "colorTone": "neon",
     "colorHex": "#111111",
     "price": 5990,
-    "rating": 5.0,
+    "rating": 5,
     "reviewsCount": 89,
-    "image": "assets/hero_mens.png",
+    "image": "assets/winter/winter_1.jpeg",
     "description": "ชุดทักซิโด้สีดำสนิทสั่งตัดพิเศษคู่เชิ้ตขาวบริสุทธิ์ สไตล์ GQ Cover หล่อ คมเข้ม คลาสสิกไร้ที่ติ",
     "isNew": true,
     "isBestSeller": true,
-    "colors": [{ "name": "Pure Black", "hex": "#111111" }, { "name": "Pure White", "hex": "#FFFFFF" }]
+    "colors": [
+      {
+        "name": "Pure Black",
+        "hex": "#111111"
+      },
+      {
+        "name": "Pure White",
+        "hex": "#FFFFFF"
+      }
+    ]
   },
   {
     "id": "prod-wi-m2",
@@ -659,11 +983,20 @@
     "price": 4890,
     "rating": 4.9,
     "reviewsCount": 61,
-    "image": "assets/showcase_jackets.png",
+    "image": "assets/winter/winter_1.jpeg",
     "description": "สูททรงสลิมสีมิดไนท์บลูเข้มแมตช์เนกไทเงิน คมเข้ม อนาคตนิยม เสริมโครงหน้าให้ดูโดดเด่น",
     "isNew": true,
     "isBestSeller": true,
-    "colors": [{ "name": "Midnight Blue", "hex": "#03045E" }, { "name": "Cool Silver", "hex": "#C0C0C0" }]
+    "colors": [
+      {
+        "name": "Midnight Blue",
+        "hex": "#03045E"
+      },
+      {
+        "name": "Cool Silver",
+        "hex": "#C0C0C0"
+      }
+    ]
   },
   {
     "id": "prod-wi-m3",
@@ -677,11 +1010,20 @@
     "price": 2390,
     "rating": 4.8,
     "reviewsCount": 42,
-    "image": "assets/showcase_tshirt.png",
+    "image": "assets/winter/winter_1.jpeg",
     "description": "สเวตเตอร์ถักสีแดงคริมสันเข้ม สไตล์ L'Officiel Hommes โทนสีสดชัด ขับเน้นสันกรามและผิวโทนเย็น",
     "isNew": false,
     "isBestSeller": false,
-    "colors": [{ "name": "Deep Crimson", "hex": "#7209B7" }, { "name": "Jet Black", "hex": "#111111" }]
+    "colors": [
+      {
+        "name": "Deep Crimson",
+        "hex": "#7209B7"
+      },
+      {
+        "name": "Jet Black",
+        "hex": "#111111"
+      }
+    ]
   },
   {
     "id": "prod-wi-m4",
@@ -695,11 +1037,20 @@
     "price": 4690,
     "rating": 4.7,
     "reviewsCount": 33,
-    "image": "assets/boots.png",
+    "image": "assets/winter/winter_1.jpeg",
     "description": "เสื้อโค้ทผ้าวูลสีเทาไอซีสวมทับคอเต่าดำสนิท สไตล์มินิมอล ฟิวเจอร์ริสติก หล่อ เท่ เย็นยะเยือก",
     "isNew": true,
     "isBestSeller": false,
-    "colors": [{ "name": "Icy Grey", "hex": "#D6DBDF" }, { "name": "Pure Black", "hex": "#111111" }]
+    "colors": [
+      {
+        "name": "Icy Grey",
+        "hex": "#D6DBDF"
+      },
+      {
+        "name": "Pure Black",
+        "hex": "#111111"
+      }
+    ]
   },
   {
     "id": "prod-wi-m5",
@@ -713,10 +1064,19 @@
     "price": 3990,
     "rating": 4.9,
     "reviewsCount": 55,
-    "image": "assets/sneakers.png",
+    "image": "assets/winter/winter_1.jpeg",
     "description": "แจ็กเก็ตหนังสีแดงสดทรูเรดแมตช์เสื้อยืดขาวบริสุทธิ์ สตรีทลุคสุดมั่น คอนทราสต์จัดจ้านสะกดทุกสายตา",
     "isNew": true,
     "isBestSeller": true,
-    "colors": [{ "name": "Vivid True Red", "hex": "#FF007F" }, { "name": "Pure White", "hex": "#FFFFFF" }]
+    "colors": [
+      {
+        "name": "Vivid True Red",
+        "hex": "#FF007F"
+      },
+      {
+        "name": "Pure White",
+        "hex": "#FFFFFF"
+      }
+    ]
   }
 ]
