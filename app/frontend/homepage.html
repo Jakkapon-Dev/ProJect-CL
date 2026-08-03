@@ -548,38 +548,44 @@
                 y: -30,
                 opacity: 0,
                 duration: 0.8,
-                ease: 'power3.out'
+                ease: 'power3.out',
+                clearProps: 'all'
             })
             .from('.hero-slide.active .hero-season-tag', {
                 scale: 0.8,
                 opacity: 0,
                 duration: 0.6,
-                ease: 'back.out(1.7)'
+                ease: 'back.out(1.7)',
+                clearProps: 'all'
             }, '-=0.4')
             .from('.hero-slide.active .hero-title', {
                 y: 35,
                 opacity: 0,
                 duration: 0.9,
-                ease: 'power3.out'
+                ease: 'power3.out',
+                clearProps: 'all'
             }, '-=0.3')
             .from('.hero-slide.active .hero-desc', {
                 y: 25,
                 opacity: 0,
                 duration: 0.7,
-                ease: 'power2.out'
+                ease: 'power2.out',
+                clearProps: 'all'
             }, '-=0.5')
             .from('.hero-slide.active .hero-actions > *', {
                 scale: 0.9,
                 opacity: 0,
                 stagger: 0.1,
                 duration: 0.6,
-                ease: 'back.out(1.5)'
+                ease: 'back.out(1.5)',
+                clearProps: 'all'
             }, '-=0.4')
             .from('.hero-slide.active .hero-slide-image', {
                 scale: 0.92,
                 opacity: 0,
                 duration: 1.1,
-                ease: 'power3.out'
+                ease: 'power3.out',
+                clearProps: 'all'
             }, '-=0.8');
 
             // 2. ScrollTrigger Staggered Pop-Ups as User Scrolls
