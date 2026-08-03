@@ -1,194 +1,301 @@
 -- ============================================================
 -- ColoristShop E-Commerce Database Schema (PostgreSQL)
 -- Personal Color E-Commerce & Style Portal
+-- 4 Seasons & 12 Sub-Seasons Personal Color Database Design
 -- ============================================================
 
--- Note: ใน PostgreSQL คำสั่งสร้าง Database ต้องรันแยก หรือสร้าง Database ชื่อ coloristshop_db ก่อน
--- CREATE DATABASE coloristshop_db;
+CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+
+-- Enum Types
+DO $$ BEGIN
+    CREATE TYPE undertone_type AS ENUM ('warm', 'cool', 'neutral');
+EXCEPTION
+    WHEN duplicate_object THEN null;
+END $$;
+
+DO $$ BEGIN
+    CREATE TYPE user_role_type AS ENUM ('customer', 'admin', 'stylist');
+EXCEPTION
+    WHEN duplicate_object THEN null;
+END $$;
+
+DO $$ BEGIN
+    CREATE TYPE gender_type AS ENUM ('men', 'women', 'unisex');
+EXCEPTION
+    WHEN duplicate_object THEN null;
+END $$;
+
+DO $$ BEGIN
+    CREATE TYPE order_status_type AS ENUM ('pending', 'processing', 'shipped', 'delivered', 'cancelled');
+EXCEPTION
+    WHEN duplicate_object THEN null;
+END $$;
+
+DO $$ BEGIN
+    CREATE TYPE payment_status_type AS ENUM ('unpaid', 'paid', 'refunded', 'failed');
+EXCEPTION
+    WHEN duplicate_object THEN null;
+END $$;
 
 -- ------------------------------------------------------------
--- 1. Table: seasons (Personal Color 4 ฤดูกาล)
+-- 1. Table: seasons (4 ฤดูกาลหลัก)
 -- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS seasons (
-    id SERIAL PRIMARY KEY,
-    code VARCHAR(20) NOT NULL UNIQUE,
+    season_id SERIAL PRIMARY KEY,
+    code VARCHAR(20) NOT NULL UNIQUE, -- 'spring', 'summer', 'autumn', 'winter'
     name_th VARCHAR(50) NOT NULL,
     name_en VARCHAR(50) NOT NULL,
-    undertone VARCHAR(10) NOT NULL CHECK (undertone IN ('warm', 'cool', 'neutral')),
-    primary_hex VARCHAR(10) NOT NULL,
+    undertone undertone_type NOT NULL,
+    primary_hex VARCHAR(7) NOT NULL CHECK (primary_hex ~* '^#([A-Fa-f0-9]{6})$'),
     description TEXT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
 
 -- ------------------------------------------------------------
--- 2. Table: categories (หมวดหมู่สินค้า)
+-- 2. Table: sub_seasons (12 ฤดูกาลย่อย Sub-Seasons)
+-- ------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS sub_seasons (
+    sub_season_id SERIAL PRIMARY KEY,
+    season_id INT NOT NULL REFERENCES seasons(season_id) ON DELETE CASCADE,
+    code VARCHAR(30) NOT NULL UNIQUE, -- 'light_spring', 'warm_spring', etc.
+    name_th VARCHAR(100) NOT NULL,
+    name_en VARCHAR(100) NOT NULL,
+    contrast_level VARCHAR(30) NOT NULL DEFAULT 'medium',
+    primary_hex VARCHAR(7) NOT NULL CHECK (primary_hex ~* '^#([A-Fa-f0-9]{6})$'),
+    description TEXT,
+    style_tips TEXT,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+-- ------------------------------------------------------------
+-- 3. Table: color_palettes (จานสีอ้างอิง Hex Code Swatches)
+-- ------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS color_palettes (
+    palette_id SERIAL PRIMARY KEY,
+    sub_season_id INT NOT NULL REFERENCES sub_seasons(sub_season_id) ON DELETE CASCADE,
+    color_name VARCHAR(50) NOT NULL,
+    hex_code VARCHAR(7) NOT NULL CHECK (hex_code ~* '^#([A-Fa-f0-9]{6})$'),
+    is_hero_color BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+-- ------------------------------------------------------------
+-- 4. Table: categories (หมวดหมู่สินค้า)
 -- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS categories (
-    id SERIAL PRIMARY KEY,
+    category_id SERIAL PRIMARY KEY,
+    parent_id INT REFERENCES categories(category_id) ON DELETE SET NULL,
     name_th VARCHAR(100) NOT NULL,
     name_en VARCHAR(100) NOT NULL,
     slug VARCHAR(100) NOT NULL UNIQUE,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
 
 -- ------------------------------------------------------------
--- 3. Table: users (ผู้ใช้งานและสมาชิก)
+-- 5. Table: users (ผู้ใช้งานและสมาชิก)
 -- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS users (
-    id SERIAL PRIMARY KEY,
-    full_name VARCHAR(100) NOT NULL,
-    email VARCHAR(100) NOT NULL UNIQUE,
+    user_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    email VARCHAR(150) NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
-    role VARCHAR(20) DEFAULT 'customer' CHECK (role IN ('customer', 'admin')),
-    personal_season_id INT REFERENCES seasons(id) ON DELETE SET NULL,
-    profile_img VARCHAR(255) DEFAULT './assets/default-avatar.png',
-    phone VARCHAR(20),
-    address TEXT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    full_name VARCHAR(100) NOT NULL,
+    role user_role_type DEFAULT 'customer',
+    matched_sub_season_id INT REFERENCES sub_seasons(sub_season_id) ON DELETE SET NULL,
+    profile_image_url TEXT DEFAULT './assets/default-avatar.png',
+    phone_number VARCHAR(20),
+    shipping_address TEXT,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
 
 -- ------------------------------------------------------------
--- 4. Table: products (คลังสินค้าหลัก)
+-- 6. Table: user_quiz_results (ประวัติการทำแบบทดสอบ Personal Color)
+-- ------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS user_quiz_results (
+    quiz_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID REFERENCES users(user_id) ON DELETE CASCADE,
+    vein_color VARCHAR(30) NOT NULL,
+    sun_reaction VARCHAR(30) NOT NULL,
+    natural_hair_eye VARCHAR(50) NOT NULL,
+    jewelry_preference VARCHAR(20) NOT NULL,
+    result_sub_season_id INT NOT NULL REFERENCES sub_seasons(sub_season_id),
+    ai_analysis_score NUMERIC(5,2) DEFAULT 95.00,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+-- ------------------------------------------------------------
+-- 7. Table: products (คลังสินค้าหลัก)
 -- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS products (
-    id VARCHAR(50) PRIMARY KEY,
-    name VARCHAR(150) NOT NULL,
-    category_id INT NOT NULL REFERENCES categories(id),
-    season_id INT NOT NULL REFERENCES seasons(id),
-    gender VARCHAR(10) DEFAULT 'unisex' CHECK (gender IN ('men', 'women', 'unisex')),
-    color_tone VARCHAR(50) NOT NULL,
-    color_hex VARCHAR(10) NOT NULL,
-    price NUMERIC(10, 2) NOT NULL,
-    rating NUMERIC(3, 2) DEFAULT 5.00,
-    reviews_count INT DEFAULT 0,
-    image VARCHAR(255) NOT NULL,
+    product_id VARCHAR(50) PRIMARY KEY,
+    category_id INT NOT NULL REFERENCES categories(category_id) ON DELETE RESTRICT,
+    sku_code VARCHAR(50) NOT NULL UNIQUE,
+    name VARCHAR(200) NOT NULL,
+    gender gender_type DEFAULT 'unisex',
+    base_price NUMERIC(12, 2) NOT NULL CHECK (base_price >= 0),
+    main_image_url TEXT NOT NULL,
     description TEXT,
+    material_composition VARCHAR(150),
+    rating NUMERIC(3, 2) DEFAULT 5.00 CHECK (rating BETWEEN 0 AND 5),
+    reviews_count INT DEFAULT 0 CHECK (reviews_count >= 0),
+    is_active BOOLEAN DEFAULT TRUE,
     is_new BOOLEAN DEFAULT TRUE,
     is_bestseller BOOLEAN DEFAULT FALSE,
-    ai_match_reason TEXT,
-    stock_quantity INT DEFAULT 100,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
 
 -- ------------------------------------------------------------
--- 5. Table: product_variants (ตัวเลือกขนาดและสีของสินค้า)
+-- 8. Table: product_season_mappings (ผูกสินค้าเข้ากับ Sub-Seasons)
+-- ------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS product_season_mappings (
+    mapping_id SERIAL PRIMARY KEY,
+    product_id VARCHAR(50) NOT NULL REFERENCES products(product_id) ON DELETE CASCADE,
+    sub_season_id INT NOT NULL REFERENCES sub_seasons(sub_season_id) ON DELETE CASCADE,
+    match_score NUMERIC(3,2) DEFAULT 1.00 CHECK (match_score BETWEEN 0 AND 1),
+    ai_match_reason TEXT,
+    UNIQUE(product_id, sub_season_id)
+);
+
+-- ------------------------------------------------------------
+-- 9. Table: product_variants (ตัวเลือกไซส์และสีสินค้า)
 -- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS product_variants (
-    id SERIAL PRIMARY KEY,
-    product_id VARCHAR(50) NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+    variant_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    product_id VARCHAR(50) NOT NULL REFERENCES products(product_id) ON DELETE CASCADE,
     size VARCHAR(20) NOT NULL,
     color_name VARCHAR(50) NOT NULL,
-    color_hex VARCHAR(10) NOT NULL,
-    stock INT DEFAULT 50
+    color_hex VARCHAR(7) NOT NULL CHECK (color_hex ~* '^#([A-Fa-f0-9]{6})$'),
+    additional_price NUMERIC(12, 2) DEFAULT 0.00,
+    stock_quantity INT DEFAULT 50 CHECK (stock_quantity >= 0),
+    variant_image_url TEXT,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(product_id, size, color_name)
 );
 
 -- ------------------------------------------------------------
--- 6. Table: orders (รายการสั่งซื้อ)
+-- 10. Table: carts & cart_items (ตะกร้าสินค้า)
+-- ------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS carts (
+    cart_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID UNIQUE REFERENCES users(user_id) ON DELETE CASCADE,
+    updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS cart_items (
+    cart_item_id SERIAL PRIMARY KEY,
+    cart_id UUID NOT NULL REFERENCES carts(cart_id) ON DELETE CASCADE,
+    variant_id UUID NOT NULL REFERENCES product_variants(variant_id) ON DELETE CASCADE,
+    quantity INT NOT NULL DEFAULT 1 CHECK (quantity > 0),
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(cart_id, variant_id)
+);
+
+-- ------------------------------------------------------------
+-- 11. Table: orders & order_items (คำสั่งซื้อ)
 -- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS orders (
-    id SERIAL PRIMARY KEY,
+    order_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     order_number VARCHAR(50) NOT NULL UNIQUE,
-    user_id INT REFERENCES users(id) ON DELETE SET NULL,
+    user_id UUID REFERENCES users(user_id) ON DELETE SET NULL,
     customer_name VARCHAR(100) NOT NULL,
     customer_email VARCHAR(100) NOT NULL,
     customer_phone VARCHAR(20) NOT NULL,
-    shipping_address TEXT NOT NULL,
-    payment_method VARCHAR(20) NOT NULL CHECK (payment_method IN ('promptpay', 'credit_card', 'cod')),
-    payment_status VARCHAR(20) DEFAULT 'pending' CHECK (payment_status IN ('pending', 'paid', 'failed')),
-    shipping_status VARCHAR(20) DEFAULT 'processing' CHECK (shipping_status IN ('processing', 'shipped', 'delivered', 'cancelled')),
-    subtotal NUMERIC(10, 2) NOT NULL,
-    discount NUMERIC(10, 2) DEFAULT 0.00,
-    total_amount NUMERIC(10, 2) NOT NULL,
-    season_tag VARCHAR(20),
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    shipping_address JSONB NOT NULL,
+    payment_method VARCHAR(30) NOT NULL DEFAULT 'promptpay',
+    order_status order_status_type DEFAULT 'pending',
+    payment_status payment_status_type DEFAULT 'unpaid',
+    subtotal NUMERIC(12, 2) NOT NULL CHECK (subtotal >= 0),
+    discount_amount NUMERIC(12, 2) DEFAULT 0.00,
+    total_amount NUMERIC(12, 2) NOT NULL CHECK (total_amount >= 0),
+    season_tag VARCHAR(30),
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
 
--- ------------------------------------------------------------
--- 7. Table: order_items (รายการสินค้าในออเดอร์)
--- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS order_items (
-    id SERIAL PRIMARY KEY,
-    order_id INT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
-    product_id VARCHAR(50) NOT NULL REFERENCES products(id),
-    product_name VARCHAR(150) NOT NULL,
-    selected_size VARCHAR(20),
-    selected_color VARCHAR(50),
-    price NUMERIC(10, 2) NOT NULL,
-    quantity INT NOT NULL DEFAULT 1,
-    total_price NUMERIC(10, 2) NOT NULL
+    order_item_id SERIAL PRIMARY KEY,
+    order_id UUID NOT NULL REFERENCES orders(order_id) ON DELETE CASCADE,
+    variant_id UUID REFERENCES product_variants(variant_id) ON DELETE SET NULL,
+    product_name VARCHAR(200) NOT NULL,
+    selected_size VARCHAR(20) NOT NULL,
+    selected_color VARCHAR(50) NOT NULL,
+    unit_price NUMERIC(12, 2) NOT NULL CHECK (unit_price >= 0),
+    quantity INT NOT NULL CHECK (quantity > 0),
+    total_price NUMERIC(12, 2) NOT NULL CHECK (total_price >= 0)
 );
 
 -- ------------------------------------------------------------
--- 8. Table: blogs (บทความ Color Guide)
+-- 12. Table: blogs & lookbooks
 -- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS blogs (
-    id VARCHAR(50) PRIMARY KEY,
+    blog_id VARCHAR(50) PRIMARY KEY,
     title VARCHAR(255) NOT NULL,
     category VARCHAR(100) NOT NULL,
-    season_id INT REFERENCES seasons(id) ON DELETE SET NULL,
+    season_id INT REFERENCES seasons(season_id) ON DELETE SET NULL,
     date DATE NOT NULL,
-    image VARCHAR(255) NOT NULL,
+    image_url TEXT NOT NULL,
     excerpt TEXT NOT NULL,
     content TEXT NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
 
--- ------------------------------------------------------------
--- 9. Table: lookbooks (รูปภาพสไตล์แต่งตัวจากชุมชน)
--- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS lookbooks (
-    id VARCHAR(50) PRIMARY KEY,
+    lookbook_id VARCHAR(50) PRIMARY KEY,
     user_name VARCHAR(100) NOT NULL,
-    user_avatar VARCHAR(255),
-    season_id INT NOT NULL REFERENCES seasons(id),
+    user_avatar TEXT,
+    season_id INT NOT NULL REFERENCES seasons(season_id),
     caption TEXT NOT NULL,
-    image VARCHAR(255) NOT NULL,
+    image_url TEXT NOT NULL,
     likes INT DEFAULT 0,
-    linked_product_id VARCHAR(50) REFERENCES products(id) ON DELETE SET NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
--- ------------------------------------------------------------
--- 10. Table: quiz_logs (ประวัติการทำแบบทดสอบ Personal Color)
--- ------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS quiz_logs (
-    id SERIAL PRIMARY KEY,
-    user_id INT REFERENCES users(id) ON DELETE SET NULL,
-    vein_color VARCHAR(50) NOT NULL,
-    sun_reaction VARCHAR(50) NOT NULL,
-    jewelry_pref VARCHAR(50) NOT NULL,
-    result_season_id INT NOT NULL REFERENCES seasons(id),
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    linked_product_id VARCHAR(50) REFERENCES products(product_id) ON DELETE SET NULL,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
 
 -- ============================================================
--- INITIAL DATA INSERTION
+-- INDEXES OPTIMIZATION FOR FAST FILTERING & QUERYING
+-- ============================================================
+CREATE INDEX IF NOT EXISTS idx_product_season_mapping_lookup 
+ON product_season_mappings(sub_season_id, match_score DESC, product_id);
+
+CREATE INDEX IF NOT EXISTS idx_products_category_active_price 
+ON products(category_id, is_active, base_price);
+
+CREATE INDEX IF NOT EXISTS idx_users_matched_sub_season ON users(matched_sub_season_id);
+CREATE INDEX IF NOT EXISTS idx_product_variants_product_id ON product_variants(product_id);
+CREATE INDEX IF NOT EXISTS idx_order_items_order_id ON order_items(order_id);
+
+-- ============================================================
+-- INITIAL SEED DATA (ข้อมูลเริ่มต้นระบบ)
 -- ============================================================
 
-INSERT INTO seasons (id, code, name_th, name_en, undertone, primary_hex, description) VALUES
-(1, 'spring', 'สปริง (ฤดูใบไม้ผลิ)', 'Spring', 'warm', '#ffaa00', 'โทนสีสดใส สดชื่น อบอุ่น เหมาะกับผู้มี Undertone สีทองหรือพีช'),
-(2, 'summer', 'ซัมเมอร์ (ฤดูร้อน)', 'Summer', 'cool', '#a855f7', 'โทนสีพาสเทล ละมุน เย็นสบาย ตาดูอ่อนโยน สว่างใส'),
-(3, 'autumn', 'ออทัมน์ (ฤดูใบไม้ร่วง)', 'Autumn', 'warm', '#d97706', 'โทนสีเอิร์ธโทน อบอุ่น ลุ่มลึก คลาสสิก หรูหรา'),
-(4, 'winter', 'วินเทอร์ (ฤดูหนาว)', 'Winter', 'cool', '#00f0ff', 'โทนสีคมชัด นีออน เข้มสด ตัดกันจัดจ้าน ชวนมอง')
-ON CONFLICT (id) DO NOTHING;
+-- 1. Seasons Seed
+INSERT INTO seasons (season_id, code, name_th, name_en, undertone, primary_hex, description) VALUES
+(1, 'spring', 'สปริง (ฤดูใบไม้ผลิ)', 'Spring', 'warm', '#FF6B4A', 'โทนสีสดใส สดชื่น อบอุ่น เหมาะกับผู้มี Undertone สีทองหรือพีช'),
+(2, 'summer', 'ซัมเมอร์ (ฤดูร้อน)', 'Summer', 'cool', '#7C5AC2', 'โทนสีพาสเทล ละมุน เย็นสบาย ตาดูอ่อนโยน สว่างใส'),
+(3, 'autumn', 'ออทัมน์ (ฤดูใบไม้ร่วง)', 'Autumn', 'warm', '#D97706', 'โทนสีเอิร์ธโทน อบอุ่น ลุ่มลึก คลาสสิก หรูหรา'),
+(4, 'winter', 'วินเทอร์ (ฤดูหนาว)', 'Winter', 'cool', '#00B4D8', 'โทนสีคมชัด นีออน เข้มสด ตัดกันจัดจ้าน ชวนมอง')
+ON CONFLICT (season_id) DO NOTHING;
 
-INSERT INTO categories (id, name_th, name_en, slug) VALUES
+-- 2. Sub-Seasons Seed (12 ฤดูกาลย่อย)
+INSERT INTO sub_seasons (sub_season_id, season_id, code, name_th, name_en, contrast_level, primary_hex, description) VALUES
+(1, 1, 'light_spring', 'ไลท์สปริง', 'Light Spring', 'soft', '#FFB703', 'สว่าง อบอุ่น ละมุน โทนพีชและพาสเทลอุ่น'),
+(2, 1, 'warm_spring', 'วอร์มสปริง', 'Warm Spring', 'medium', '#FF6B4A', 'อบอุ่น สดใส ชัดเจน โทนส้มทองและคอรัล'),
+(3, 1, 'clear_spring', 'เคลียร์สปริง', 'Clear Spring', 'high', '#FB8500', 'สดใส สว่าง คอนทราสต์สูง'),
+(4, 2, 'light_summer', 'ไลท์ซัมเมอร์', 'Light Summer', 'soft', '#A2D2FF', 'พาสเทลเย็น ละมุน โทนซอฟต์บลู'),
+(5, 2, 'cool_summer', 'คูลซัมเมอร์', 'Cool Summer', 'medium', '#7C5AC2', 'เย็นสบาย ละมุน โทนลาเวนเดอร์'),
+(6, 2, 'muted_summer', 'มิวเต็ดซัมเมอร์', 'Muted Summer', 'soft', '#CDB4DB', 'นุ่มนวล หม่นละมุน สไตล์ซอฟต์โรส'),
+(7, 3, 'soft_autumn', 'ซอฟต์ออทัมน์', 'Soft Autumn', 'soft', '#A3B18A', 'นุ่มนวล อบอุ่น โทนเขียวพิสตาชิโอ'),
+(8, 3, 'warm_autumn', 'วอร์มออทัมน์', 'Warm Autumn', 'medium', '#D97706', 'เอิร์ธโทนอบอุ่น โทนเทอราคอตตา'),
+(9, 3, 'deep_autumn', 'ดีปออทัมน์', 'Deep Autumn', 'high', '#9A3412', 'ลุ่มลึก อบอุ่น โทนน้ำตาลอิฐเข้ม'),
+(10, 4, 'cool_winter', 'คูลวินเทอร์', 'Cool Winter', 'high', '#00B4D8', 'คมชัด เย็นสดใส โทนไซแอน'),
+(11, 4, 'deep_winter', 'ดีปวินเทอร์', 'Deep Winter', 'high', '#03045E', 'ลุ่มลึก คมเข้ม โทนกรมท่าและดำ'),
+(12, 4, 'clear_winter', 'เคลียร์วินเทอร์', 'Clear Winter', 'high', '#7209B7', 'สดจัด คอนทราสต์สูงสุด โทนม่วงรอยัล')
+ON CONFLICT (sub_season_id) DO NOTHING;
+
+-- 3. Categories Seed
+INSERT INTO categories (category_id, name_th, name_en, slug) VALUES
 (1, 'เสื้อผ้าแฟชั่น', 'Clothing', 'clothing'),
 (2, 'รองเท้า', 'Footwear', 'footwear'),
 (3, 'เครื่องประดับ & แอคเซสเซอรี', 'Accessories', 'accessories')
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO users (id, full_name, email, password_hash, role, personal_season_id) VALUES
-(1, 'Admin Colorist', 'admin@coloristshop.com', '$2b$10$e8wYg...hash', 'admin', 4),
-(2, 'Customer Test', 'user@example.com', '$2b$10$e8wYg...hash', 'customer', 1)
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO products (id, name, category_id, season_id, gender, color_tone, color_hex, price, rating, reviews_count, image, description, is_new, is_bestseller, ai_match_reason, stock_quantity) VALUES
-('prod-1', 'Neon Cyberpunk Oversized Jacket', 1, 4, 'unisex', 'neon', '#00f0ff', 3490.00, 4.90, 42, './assets/jacket.png', 'แจ็กเก็ตโอเวอร์ไซส์สไตล์ Cyberpunk ปักด้วยด้ายสะท้อนแสงนีออน ออกแบบด้วยผ้ากันน้ำเกรดพรีเมียม', TRUE, TRUE, 'เหมาะที่สุดกับคนซีซั่น Winter ❄️ เพราะเฉดสี Neon Cyan สว่างคมตัดกับพื้นหลังเข้ม', 50),
-('prod-2', 'Vivid Pulse Colorblock Sneakers', 2, 1, 'unisex', 'vivid', '#ff007f', 4290.00, 4.80, 67, './assets/sneakers.png', 'รองเท้าสนีกเกอร์ตัดต่อสีสันสดใส ออกแบบตามหลักสรีรศาสตร์พร้อมพื้น Air Cushion', TRUE, TRUE, 'เข้ากันได้ดีเยี่ยมกับสาวก Spring 🌸 สีสันสดใสทรงพลังช่วยเสริมลุคให้ดูมีชีวิตชีวา', 35),
-('prod-3', 'Prism Iridescent Leather Tote Bag', 3, 2, 'women', 'pastel', '#a855f7', 2890.00, 5.00, 29, './assets/bag.png', 'กระเป๋าโท้ทหนังแท้เคลือบผิวโฮโลแกรมสลับสีพาสเทล เล่นแสงทุกมิติความเคลื่อนไหว', FALSE, TRUE, 'ไอเทมลับของซีซั่น Summer ☀️ โทนสีพาสเทลละมุนตาช่วยเกื้อหนุนให้ผิวโทนซอฟต์ดูนุ่มนวล', 40),
-('prod-4', 'Cyber Prism Spectrum Sunglasses', 3, 4, 'unisex', 'neon', '#3b82f6', 1890.00, 4.70, 53, './assets/sunglasses.png', 'แว่นตากันแดดเลนส์โพลาไรซ์เคลือบสีสเปกตรัม UV400 กรอบน้ำหนักเบาสบายพิเศษ', TRUE, FALSE, 'เติมความคมเข้มให้ Winter Profile ❄️ เลนส์สะท้อนแสงโพลาไรซ์ช่วยเน้นโครงหน้าให้ดูเฉียบคม', 60),
-('prod-5', 'Amber Earth High Platform Boots', 2, 3, 'women', 'earthy', '#d97706', 3890.00, 4.90, 38, './assets/boots.png', 'รองเท้าบูทส้นสูงหนังแท้โทนสีแอมเบอร์น้ำตาลอุ่น ทรงคลาสสิกใส่สบายตลอดวัน', TRUE, TRUE, 'ออกแบบมาเพื่อ Autumn Season 🍂 โทนสีน้ำตาลแอมเบอร์ช่วยขับผิวโทนอุ่นให้ลุ่มลึกมีเสน่ห์', 25)
-ON CONFLICT (id) DO NOTHING;
+ON CONFLICT (category_id) DO NOTHING;

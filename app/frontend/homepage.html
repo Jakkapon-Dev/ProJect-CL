@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="th" data-season="default">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ColoristShop | ค้นหาเฉดสีที่ใช่ ส่องประกายความเป็นคุณ</title>
+    <meta name="description" content="ColoristShop - แพลตฟอร์มแฟชั่น Personal Color 4 ฤดูกาล ค้นหาเฉดสีเสื้อผ้าที่ขับผิวพรรณของคุณอย่างลงตัว">
+    
+    <!-- Google Fonts: Outfit, Inter, Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="homepage.css">
+
+    <!-- GSAP 3 & ScrollTrigger CDN Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body class="season-theme-default">
+
+    <!-- 1. แถบโปรโมชันบนสุด -->
+    <div class="promo-bar" id="promoBar">
+        <span>✨ ค้นหา Personal Color 4 ฤดูกาลของคุณ | ทำ Quiz สีผิวรับโค้ดส่วนลด 15% ทันที | จัดส่งฟรีเมื่อช้อปครบ ฿1,500</span>
+        <button class="promo-close" onclick="document.getElementById('promoBar').style.display='none'">&times;</button>
+    </div>
+
+    <!-- 2. แถบหัวเว็บและเมนูหลัก (Main Navigation) -->
+    <header class="site-header">
+        <div class="header-container">
+            <a href="homepage.html" class="logo">COLORIST<span>SHOP.</span></a>
+            
+            <nav class="nav-categories">
+                <a href="#hero" class="nav-link active">หน้าแรก</a>
+                <a href="#seasons" class="nav-link">4 ฤดูกาล</a>
+                <a href="#quiz" class="nav-link open-quiz-btn">Quiz สีผิว</a>
+                <a href="#shop" class="nav-link">ร้านค้า (40 ลุค)</a>
+                <a href="#journal" class="nav-link">บทความ</a>
+            </nav>
+
+            <div class="nav-utilities">
+                <a href="#cart" class="nav-link"><i class="fa-solid fa-bag-shopping"></i> ตะกร้า (<span id="cart-count">0</span>)</a>
+                <button class="btn-header-quiz open-quiz-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> Quiz สีผิว</button>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. MAIN HERO SLIDER SECTION (4 Seasons Interactive Banner) -->
+    <section class="hero-slider-section" id="hero">
+        <!-- Slide 1: 🌸 Spring -->
+        <div class="hero-slide active" data-slide-season="spring">
+            <div class="hero-slide-content">
+                <span class="hero-season-tag spring">🌸 Spring Palette • Warm & Bright</span>
+                <h1 class="hero-title">อบอุ่น สดใส<br>สดชื่นเปี่ยมพลังงาน</h1>
+                <p class="hero-desc">เติมความสดใสให้ผิวพรรณด้วยเฉดสีส้มพีช ทองสดใส และคอรัลพาสเทลอุ่น คัดสรรเสื้อผ้าสไตล์ Light & Warm Spring</p>
+                <div class="hero-actions">
+                    <a href="#shop" class="btn-hero-primary filter-season-trigger" data-season="spring">ช้อป Spring Collection</a>
+                    <button class="btn-hero-secondary open-quiz-btn">ทดสอบสีผิวของคุณ</button>
+                </div>
+            </div>
+            <div class="hero-slide-image">
+                <img src="assets/spring_urban_streetwear.png" alt="Spring Personal Color Fashion Collection">
+            </div>
+        </div>
+
+        <!-- Slide 2: ☀️ Summer -->
+        <div class="hero-slide" data-slide-season="summer">
+            <div class="hero-slide-content">
+                <span class="hero-season-tag summer">☀️ Summer Palette • Cool & Soft</span>
+                <h1 class="hero-title">พาสเทลละมุน<br>เย็นสบาย อ่อนหวานเรียบหรู</h1>
+                <p class="hero-desc">ขับเน้นผิวพรรณโทนเย็นให้ดูนุ่มนวล เรียบหรู ด้วยเฉดสีลาเวนเดอร์ สกายบลู พาวเดอร์พิงค์ และมิวเต็ดซัมเมอร์</p>
+                <div class="hero-actions">
+                    <a href="#shop" class="btn-hero-primary filter-season-trigger" data-season="summer">ช้อป Summer Collection</a>
+                    <button class="btn-hero-secondary open-quiz-btn">ทดสอบสีผิวของคุณ</button>
+                </div>
+            </div>
+            <div class="hero-slide-image">
+                <img src="assets/hero_womens.png" alt="Summer Personal Color Fashion Collection">
+            </div>
+        </div>
+
+        <!-- Slide 3: 🍂 Autumn -->
+        <div class="hero-slide" data-slide-season="autumn">
+            <div class="hero-slide-content">
+                <span class="hero-season-tag autumn">🍂 Autumn Palette • Warm & Deep</span>
+                <h1 class="hero-title">เอิร์ธโทนลุ่มลึก<br>อบอุ่น คลาสสิก หรูหรา</h1>
+                <p class="hero-desc">เพิ่มความหรูหรามีสไตล์ด้วยโทนสีส้มอิฐ เทอราคอตตา เขียวมะกอก และเอสเพรสโซน้ำตาลเข้มลุ่มลึก</p>
+                <div class="hero-actions">
+                    <a href="#shop" class="btn-hero-primary filter-season-trigger" data-season="autumn">ช้อป Autumn Collection</a>
+                    <button class="btn-hero-secondary open-quiz-btn">ทดสอบสีผิวของคุณ</button>
+                </div>
+            </div>
+            <div class="hero-slide-image">
+                <img src="assets/boots.png" alt="Autumn Personal Color Fashion Collection">
+            </div>
+        </div>
+
+        <!-- Slide 4: ❄️ Winter -->
+        <div class="hero-slide" data-slide-season="winter">
+            <div class="hero-slide-content">
+                <span class="hero-season-tag winter">❄️ Winter Palette • Cool & Vivid</span>
+                <h1 class="hero-title">คมจัด ชัดเจน<br>ลึกลับ โดดเด่น มีเสน่ห์</h1>
+                <p class="hero-desc">ขับผิวสว่างวาบด้วยเฉดสีรอยัลบลู ไซแอนนีออน ขาวบริสุทธิ์ และดำสนิทคอนทราสต์จัดจ้าน</p>
+                <div class="hero-actions">
+                    <a href="#shop" class="btn-hero-primary filter-season-trigger" data-season="winter">ช้อป Winter Collection</a>
+                    <button class="btn-hero-secondary open-quiz-btn">ทดสอบสีผิวของคุณ</button>
+                </div>
+            </div>
+            <div class="hero-slide-image">
+                <img src="assets/jacket.png" alt="Winter Personal Color Fashion Collection">
+            </div>
+        </div>
+
+        <!-- Slider Navigation Controls -->
+        <div class="hero-slider-nav">
+            <button class="slider-tab-btn active" data-tab-season="spring">🌸 Spring</button>
+            <button class="slider-tab-btn" data-tab-season="summer">☀️ Summer</button>
+            <button class="slider-tab-btn" data-tab-season="autumn">🍂 Autumn</button>
+            <button class="slider-tab-btn" data-tab-season="winter">❄️ Winter</button>
+        </div>
+    </section>
+
+    <!-- 4. 4 SEASONS INTERACTIVE SHOWCASE SECTION -->
+    <section class="seasons-showcase-section" id="seasons">
+        <div class="section-header-center">
+            <span class="section-sub">Personal Color Palette Guide</span>
+            <h2 class="section-title">4 ฤดูกาลแห่งความลงตัว</h2>
+        </div>
+
+        <div class="seasons-grid">
+            <!-- Spring Card -->
+            <div class="season-card">
+                <div>
+                    <span class="season-card-badge spring">🌸 Spring</span>
+                    <h3 class="season-card-title">Warm & Bright</h3>
+                    <p class="season-card-desc">โทนสีอบอุ่น สดใส สดชื่น เหมาะกับผู้มี Undertone สีทองหรือพีชสว่าง</p>
+                    <div class="season-swatches">
+                        <span class="swatch-circle" style="background: #e07a5f;"></span>
+                        <span class="swatch-circle" style="background: #ffb703;"></span>
+                        <span class="swatch-circle" style="background: #fb8500;"></span>
+                    </div>
+                </div>
+                <a href="#shop" class="btn-season-explore filter-season-trigger" data-season="spring">ดูสินค้า Spring <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <!-- Summer Card -->
+            <div class="season-card">
+                <div>
+                    <span class="season-card-badge summer">☀️ Summer</span>
+                    <h3 class="season-card-title">Cool & Soft</h3>
+                    <p class="season-card-desc">โทนสีพาสเทล ละมุน เย็นสบาย ตาดูอ่อนโยน สว่างนุ่มนวล</p>
+                    <div class="season-swatches">
+                        <span class="swatch-circle" style="background: #7b9acc;"></span>
+                        <span class="swatch-circle" style="background: #a2d2ff;"></span>
+                        <span class="swatch-circle" style="background: #cdb4db;"></span>
+                    </div>
+                </div>
+                <a href="#shop" class="btn-season-explore filter-season-trigger" data-season="summer">ดูสินค้า Summer <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <!-- Autumn Card -->
+            <div class="season-card">
+                <div>
+                    <span class="season-card-badge autumn">🍂 Autumn</span>
+                    <h3 class="season-card-title">Warm & Deep</h3>
+                    <p class="season-card-desc">โทนสีเอิร์ธโทน อบอุ่น ลุ่มลึก คลาสสิก เสริมลุคหรูหราทรงพลัง</p>
+                    <div class="season-swatches">
+                        <span class="swatch-circle" style="background: #d4a373;"></span>
+                        <span class="swatch-circle" style="background: #9a3412;"></span>
+                        <span class="swatch-circle" style="background: #3a5a40;"></span>
+                    </div>
+                </div>
+                <a href="#shop" class="btn-season-explore filter-season-trigger" data-season="autumn">ดูสินค้า Autumn <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <!-- Winter Card -->
+            <div class="season-card">
+                <div>
+                    <span class="season-card-badge winter">❄️ Winter</span>
+                    <h3 class="season-card-title">Cool & Vivid</h3>
+                    <p class="season-card-desc">โทนสีคมจัด ชัดเจน นีออน และดำสนิทคอนทราสต์จัดจ้าน</p>
+                    <div class="season-swatches">
+                        <span class="swatch-circle" style="background: #00b4d8;"></span>
+                        <span class="swatch-circle" style="background: #03045e;"></span>
+                        <span class="swatch-circle" style="background: #111111;"></span>
+                    </div>
+                </div>
+                <a href="#shop" class="btn-season-explore filter-season-trigger" data-season="winter">ดูสินค้า Winter <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. HIGH IMPACT AI QUIZ BANNER -->
+    <section class="quiz-banner-section" id="quiz">
+        <div class="quiz-banner-card">
+            <div>
+                <span class="section-sub"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Skin Test Algorithm</span>
+                <h2 class="quiz-banner-title">ไม่แน่ใจว่าคุณเหมาะกับ Personal Color ฤดูกาลไหน?</h2>
+                <p class="quiz-banner-desc">ตอบคำถาม 3 ข้อสั้นๆ เกี่ยวกับเส้นเลือด ปฏิกิริยาแดด และเครื่องประดับ ระบบ AI จะประมวลผลแมตช์พาเลทสีเสื้อผ้าที่ขับออร่าของคุณที่สุดทันที</p>
+                <button class="btn-start-quiz-lg open-quiz-btn"><i class="fa-solid fa-sparkles"></i> เริ่มวิเคราะห์สีผิวของคุณ</button>
+            </div>
+            <div class="quiz-banner-visual">
+                <div class="quiz-circle-graphic">
+                    <i class="fa-solid fa-palette quiz-circle-icon"></i>
+                    <strong style="font-size: 0.9rem;">98.5% Accuracy</strong>
+                    <span style="font-size: 0.75rem; color: var(--color-text-muted);">AI Color Analysis</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CURATED 40 LOOKS CATALOG SECTION -->
+    <section class="catalog-section" id="shop">
+        <div class="catalog-filters-bar">
+            <div>
+                <span class="section-sub">Curated Personal Color Collection</span>
+                <h2 class="section-title">คอลเลกชัน 40 ลุคประจำฤดูกาล</h2>
+            </div>
+            <div class="filter-pills">
+                <button class="filter-pill active" data-filter="all">ทั้งหมด (40)</button>
+                <button class="filter-pill" data-filter="spring">🌸 Spring (10)</button>
+                <button class="filter-pill" data-filter="summer">☀️ Summer (10)</button>
+                <button class="filter-pill" data-filter="autumn">🍂 Autumn (10)</button>
+                <button class="filter-pill" data-filter="winter">❄️ Winter (10)</button>
+            </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <!-- Dynamic Product Cards Output (Limited to 4 cards) -->
+        </div>
+
+        <div class="view-all-container">
+            <a href="index.html#shop" class="btn-view-all-products">
+                ดูสินค้าทั้งหมด 40 ลุค (View All Collections) <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 7. PERSONAL COLOR JOURNAL & ARTICLES SECTION (AS COLOUR / STYLIST STYLE) -->
+    <section class="journal-banner-section" id="journal">
+        <div class="journal-banner-card">
+            <div class="journal-bg" style="background-image: url('assets/journal_banner_warm.png');"></div>
+            <div class="journal-overlay"></div>
+            <div class="journal-content">
+                <span class="journal-sub">PERSONAL COLOR EXPRESSION</span>
+                <h2 class="journal-title">Made for print. Built for your unique glow.</h2>
+                <p class="journal-desc">ค้นพบไอเดียการแต่งตัวและคู่มือวิเคราะห์ Personal Color 4 ฤดูกาล ที่จะช่วยเสริมออร่าและขับสีผิวของคุณให้สว่างใสในทุกโอกาส</p>
+                <a href="#journal-articles" class="btn-read-journal">READ THE JOURNAL</a>
+            </div>
+        </div>
+
+        <!-- 3 Featured Articles Grid -->
+        <div class="journal-articles-grid" id="journal-articles">
+            <article class="article-card">
+                <div class="article-img-box">
+                    <img src="assets/spring_urban_streetwear.png" alt="Spring Personal Color Guide">
+                    <span class="article-tag spring">🌸 Spring Guide</span>
+                </div>
+                <div class="article-info">
+                    <span class="article-date">28 กรกฎาคม 2026</span>
+                    <h3 class="article-title"><a href="#">วิธีเลือกเสื้อผ้าโทนส้มพีชและทอง ขับผิวสาวก Spring ให้สว่างใส</a></h3>
+                    <p class="article-excerpt">ไขลับทฤษฎีสีผิวโทนอุ่นและเทคนิคการเลือกเนื้อผ้าที่ช่วยเสริมออร่าให้สดใสมีพลังงาน Positive...</p>
+                </div>
+            </article>
+
+            <article class="article-card">
+                <div class="article-img-box">
+                    <img src="assets/hero_womens.png" alt="Summer Personal Color Guide">
+                    <span class="article-tag summer">☀️ Summer Guide</span>
+                </div>
+                <div class="article-info">
+                    <span class="article-date">20 กรกฎาคม 2026</span>
+                    <h3 class="article-title"><a href="#">แมตช์ชุดโทนพาสเทลและลาเวนเดอร์ สร้างลุคคุณหนูเรียบหรูสไตล์ Summer</a></h3>
+                    <p class="article-excerpt">เคล็ดลับการแต่งตัวด้วยโทนสีซอฟต์ละมุนและเครื่องประดับเงินที่เกื้อหนุนผิว Cool Undertone...</p>
+                </div>
+            </article>
+
+            <article class="article-card">
+                <div class="article-img-box">
+                    <img src="assets/boots.png" alt="Autumn & Winter Style Guide">
+                    <span class="article-tag autumn">🍂 Autumn & Winter</span>
+                </div>
+                <div class="article-info">
+                    <span class="article-date">15 กรกฎาคม 2026</span>
+                    <h3 class="article-title"><a href="#">ลุคเอิร์ธโทนลุ่มลึก vs คอนทราสต์คมชัด สีไหนที่ใช่สำหรับคุณ?</a></h3>
+                    <p class="article-excerpt">เจาะลึกความแตกต่างระหว่างสาวก Autumn เอิร์ธโทน และสาวก Winter สีสดจัดจ้านอย่างมืออาชีพ...</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE QUIZ MODAL -->
+    <div class="quiz-modal" id="quizModal">
+        <div class="quiz-modal-content">
+            <button class="quiz-close" id="quizClose">&times;</button>
+            <div class="quiz-header" style="margin-bottom: 1.5rem;">
+                <span class="hero-season-tag spring"><i class="fa-solid fa-sparkles"></i> AI Color Quiz</span>
+                <h3 style="font-family: var(--font-serif); font-size: 1.4rem;">วิเคราะห์ Personal Color ของคุณ (3 ข้อ)</h3>
+            </div>
+            
+            <form id="quizForm">
+                <div class="quiz-question-group">
+                    <label class="q-label">1. สีของเส้นเลือดบริเวณข้อมือใต้แสงธรรมชาติเป็นสีอะไร?</label>
+                    <div class="quiz-options">
+                        <label class="quiz-option">
+                            <input type="radio" name="veinColor" value="green" checked>
+                            <span class="option-box">🟢 สีเขียว / เขียวขี้ม้า (Warm Tone)</span>
+                        </label>
+                        <label class="quiz-option">
+                            <input type="radio" name="veinColor" value="blue_purple">
+                            <span class="option-box">🔵 สีน้ำเงิน / สีม่วง (Cool Tone)</span>
+                        </label>
+                        <label class="quiz-option">
+                            <input type="radio" name="veinColor" value="mixed">
+                            <span class="option-box">🟣 ก้ำกึ่ง / ดูยาก (Neutral Tone)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="quiz-question-group">
+                    <label class="q-label">2. เมื่อตากแดดจัดเป็นเวลานาน ผิวของคุณมักมีอาการอย่างไร?</label>
+                    <div class="quiz-options">
+                        <label class="quiz-option">
+                            <input type="radio" name="sunReaction" value="burns">
+                            <span class="option-box">🥵 แสบแดงง่าย ไม่ค่อยคล้ำลง</span>
+                        </label>
+                        <label class="quiz-option">
+                            <input type="radio" name="sunReaction" value="tans" checked>
+                            <span class="option-box">🏽 ผิวเปลี่ยนเป็นสีแทน/คล้ำลงง่าย</span>
+                        </label>
+                        <label class="quiz-option">
+                            <input type="radio" name="sunReaction" value="mixed">
+                            <span class="option-box">🌤️ แดงนิดหน่อยแล้วเปลี่ยนเป็นสีแทน</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="quiz-question-group">
+                    <label class="q-label">3. เครื่องประดับชนิดใดสวมใส่แล้วช่วยขับผิวให้ดูสว่างที่สุด?</label>
+                    <div class="quiz-options">
+                        <label class="quiz-option">
+                            <input type="radio" name="jewelryPref" value="gold" checked>
+                            <span class="option-box">🥇 เครื่องประดับทองคำ (Gold)</span>
+                        </label>
+                        <label class="quiz-option">
+                            <input type="radio" name="jewelryPref" value="silver">
+                            <span class="option-box">🥈 เครื่องประดับเงิน (Silver)</span>
+                        </label>
+                        <label class="quiz-option">
+                            <input type="radio" name="jewelryPref" value="rose_gold">
+                            <span class="option-box">🌸 เครื่องประดับโรสโกลด์ (Rose Gold)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit-quiz"><i class="fa-solid fa-sparkles"></i> ประมวลผลวิเคราะห์ Personal Color</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div>
+                <a href="#" class="footer-logo">COLORIST<span>SHOP.</span></a>
+                <p class="footer-desc">แพลตฟอร์มแฟชั่น E-Commerce ด้าน Personal Color 4 ฤดูกาล คัดสรรเฉดสีเสื้อผ้าที่ขับออร่าของคุณมากที่สุด</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 1rem; font-size: 0.95rem;">4 Seasons</h4>
+                <p style="font-size: 0.85rem; color: #b0a49c; margin-bottom: 0.4rem;">🌸 Spring Collection</p>
+                <p style="font-size: 0.85rem; color: #b0a49c; margin-bottom: 0.4rem;">☀️ Summer Collection</p>
+                <p style="font-size: 0.85rem; color: #b0a49c; margin-bottom: 0.4rem;">🍂 Autumn Collection</p>
+                <p style="font-size: 0.85rem; color: #b0a49c;">❄️ Winter Collection</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 1rem; font-size: 0.95rem;">Support</h4>
+                <p style="font-size: 0.85rem; color: #b0a49c; margin-bottom: 0.4rem;">คู่มือ Personal Color</p>
+                <p style="font-size: 0.85rem; color: #b0a49c; margin-bottom: 0.4rem;">บริการจัดส่งทั่วประเทศ</p>
+                <p style="font-size: 0.85rem; color: #b0a49c;">เงื่อนไขการคืนสินค้า</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 1rem; font-size: 0.95rem;">Contact</h4>
+                <p style="font-size: 0.85rem; color: #b0a49c;">support@coloristshop.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ColoristShop. Warm Natural Personal Color E-Commerce Platform.</p>
+        </div>
+    </footer>
+
+    <!-- CLIENT JAVASCRIPT -->
+    <script>
+        const API_BASE_URL = 'http://localhost:5000/api';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const rootHtml = document.documentElement;
+            const productsGrid = document.getElementById('productsGrid');
+
+            // 1. Interactive Hero Banner Slider Switcher
+            const heroSlides = document.querySelectorAll('.hero-slide');
+            const sliderTabBtns = document.querySelectorAll('.slider-tab-btn');
+
+            function activateSeasonSlide(season) {
+                heroSlides.forEach(slide => {
+                    if (slide.getAttribute('data-slide-season') === season) {
+                        slide.classList.add('active');
+                    } else {
+                        slide.classList.remove('active');
+                    }
+                });
+
+                sliderTabBtns.forEach(btn => {
+                    if (btn.getAttribute('data-tab-season') === season) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+
+                rootHtml.setAttribute('data-season', season);
+            }
+
+            sliderTabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const season = btn.getAttribute('data-tab-season');
+                    activateSeasonSlide(season);
+                });
+            });
+
+            // 2. Fetch & Render Products Catalog
+            async function loadCatalogProducts(seasonFilter = 'all') {
+                productsGrid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 4rem;"><i class="fa-solid fa-circle-notch fa-spin"></i> กำลังโหลดคอลเลกชันสินค้า...</div>`;
+
+                try {
+                    const res = await fetch('../backend/data/products.json');
+                    const products = await res.json();
+                    let filtered = products;
+                    if (seasonFilter !== 'all') {
+                        filtered = products.filter(p => p.targetSeason === seasonFilter);
+                    }
+                    renderProductGrid(filtered);
+                } catch(e) {
+                    productsGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center;">ไม่สามารถโหลดรายการสินค้าได้</p>`;
+                }
+            }
+
+            function renderProductGrid(items) {
+                if (!items || items.length === 0) {
+                    productsGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center;">ไม่พบสินค้าในหมวดหมู่นี้</p>`;
+                    return;
+                }
+
+                // Show top 4 curated cards only on homepage
+                const displayItems = items.slice(0, 4);
+
+                productsGrid.innerHTML = displayItems.map(p => `
+                    <div class="product-item">
+                        <div class="product-img-box">
+                            <img src="${p.image}" alt="${p.name}">
+                            <span class="product-tag">${(p.targetSeason || 'spring').toUpperCase()}</span>
+                            <div class="quick-add-overlay">
+                                <button class="btn-quick-add">Quick Add</button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <div class="product-meta">
+                                <span>${p.gender === 'women' ? '👩 ผู้หญิง' : '👨 ผู้ชาย'}</span>
+                                <span>★ ${p.rating} (${p.reviewsCount})</span>
+                            </div>
+                            <h3 class="product-name">${p.name}</h3>
+                            <div class="product-price">฿${p.price.toLocaleString()}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            loadCatalogProducts('all');
+
+            // 3. Catalog Filter Pills
+            const filterPills = document.querySelectorAll('.filter-pill');
+            filterPills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    filterPills.forEach(p => p.classList.remove('active'));
+                    pill.classList.add('active');
+                    const season = pill.getAttribute('data-filter');
+                    loadCatalogProducts(season);
+                });
+            });
+
+            // 4. Trigger Filters from Season Cards
+            const filterSeasonTriggers = document.querySelectorAll('.filter-season-trigger');
+            filterSeasonTriggers.forEach(trig => {
+                trig.addEventListener('click', (e) => {
+                    const season = trig.getAttribute('data-season');
+                    activateSeasonSlide(season);
+                    filterPills.forEach(p => {
+                        if (p.getAttribute('data-filter') === season) p.classList.add('active');
+                        else p.classList.remove('active');
+                    });
+                    loadCatalogProducts(season);
+                });
+            });
+
+            // 5. Quiz Modal Controls
+            const quizModal = document.getElementById('quizModal');
+            const openQuizBtns = document.querySelectorAll('.open-quiz-btn');
+            const quizClose = document.getElementById('quizClose');
+
+            openQuizBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    quizModal.classList.add('active');
+                });
+            });
+
+            if (quizClose) {
+                quizClose.addEventListener('click', () => {
+                    quizModal.classList.remove('active');
+                });
+            }
+
+            // Initialize GSAP 3 Pop-Up Entrance Animations
+            setTimeout(initHomepageGsapAnimations, 300);
+        });
+
+        /* ==========================================================================
+           HOMEPAGE GSAP 3 STAGGERED POP-UP ENTRANCE & SCROLL REVEAL ENGINE
+           ========================================================================== */
+        function initHomepageGsapAnimations() {
+            if (typeof gsap === 'undefined') return;
+
+            // 1. Initial Hero Page Load Animations (Auto Play on Load)
+            const heroTL = gsap.timeline();
+
+            heroTL.from('.site-header', {
+                y: -30,
+                opacity: 0,
+                duration: 0.8,
+                ease: 'power3.out'
+            })
+            .from('.hero-slide.active .hero-season-tag', {
+                scale: 0.8,
+                opacity: 0,
+                duration: 0.6,
+                ease: 'back.out(1.7)'
+            }, '-=0.4')
+            .from('.hero-slide.active .hero-title', {
+                y: 35,
+                opacity: 0,
+                duration: 0.9,
+                ease: 'power3.out'
+            }, '-=0.3')
+            .from('.hero-slide.active .hero-desc', {
+                y: 25,
+                opacity: 0,
+                duration: 0.7,
+                ease: 'power2.out'
+            }, '-=0.5')
+            .from('.hero-slide.active .hero-actions > *', {
+                scale: 0.9,
+                opacity: 0,
+                stagger: 0.1,
+                duration: 0.6,
+                ease: 'back.out(1.5)'
+            }, '-=0.4')
+            .from('.hero-slide.active .hero-slide-image', {
+                scale: 0.92,
+                opacity: 0,
+                duration: 1.1,
+                ease: 'power3.out'
+            }, '-=0.8');
+
+            // 2. ScrollTrigger Staggered Pop-Ups as User Scrolls
+            if (typeof ScrollTrigger !== 'undefined') {
+                gsap.registerPlugin(ScrollTrigger);
+
+                // 2.1 4 Seasons Showcase Section Cards
+                gsap.from('.section-header-center > *', {
+                    scrollTrigger: {
+                        trigger: '#seasons',
+                        start: 'top 82%',
+                        toggleActions: 'play none none reverse'
+                    },
+                    y: 30,
+                    opacity: 0,
+                    stagger: 0.15,
+                    duration: 0.8,
+                    ease: 'power3.out'
+                });
+
+                gsap.from('.seasons-grid .season-card', {
+                    scrollTrigger: {
+                        trigger: '.seasons-grid',
+                        start: 'top 84%',
+                        toggleActions: 'play none none reverse'
+                    },
+                    scale: 0.88,
+                    y: 40,
+                    opacity: 0,
+                    stagger: 0.12,
+                    duration: 0.8,
+                    ease: 'back.out(1.4)'
+                });
+
+                // 2.2 AI Color Quiz Banner
+                gsap.from('.quiz-banner-card', {
+                    scrollTrigger: {
+                        trigger: '#quiz',
+                        start: 'top 82%',
+                        toggleActions: 'play none none reverse'
+                    },
+                    scale: 0.93,
+                    y: 45,
+                    opacity: 0,
+                    duration: 1.0,
+                    ease: 'power3.out'
+                });
+
+                // 2.3 Shop Section Header & Filter Pills
+                gsap.from('.shop-catalog-section .section-header', {
+                    scrollTrigger: {
+                        trigger: '#shop',
+                        start: 'top 82%',
+                        toggleActions: 'play none none reverse'
+                    },
+                    y: 30,
+                    opacity: 0,
+                    duration: 0.8,
+                    ease: 'power3.out'
+                });
+
+                gsap.from('.filter-pills .filter-pill', {
+                    scrollTrigger: {
+                        trigger: '.filter-pills',
+                        start: 'top 88%',
+                        toggleActions: 'play none none reverse'
+                    },
+                    scale: 0.85,
+                    opacity: 0,
+                    stagger: 0.08,
+                    duration: 0.6,
+                    ease: 'back.out(1.5)'
+                });
+
+                // 2.4 Journal Section & Article Cards
+                gsap.from('.journal-banner-card', {
+                    scrollTrigger: {
+                        trigger: '#journal',
+                        start: 'top 82%',
+                        toggleActions: 'play none none reverse'
+                    },
+                    scale: 0.94,
+                    y: 40,
+                    opacity: 0,
+                    duration: 1.0,
+                    ease: 'power3.out'
+                });
+
+                gsap.from('.journal-articles-grid .article-card', {
+                    scrollTrigger: {
+                        trigger: '.journal-articles-grid',
+                        start: 'top 84%',
+                        toggleActions: 'play none none reverse'
+                    },
+                    y: 50,
+                    opacity: 0,
+                    stagger: 0.15,
+                    duration: 0.9,
+                    ease: 'power3.out'
+                });
+            }
+        }
+    </script>
+</body>
+</html>

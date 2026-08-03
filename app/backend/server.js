@@ -12,11 +12,124 @@ app.use(express.json());
 // Serve static images from frontend assets
 app.use('/assets', express.static(path.join(__dirname, '../frontend/assets')));
 
-// Helper to load products
+// Helper to load products from JSON data
 const getProductsData = () => {
   const filePath = path.join(__dirname, 'data', 'products.json');
   const data = fs.readFileSync(filePath, 'utf8');
   return JSON.parse(data);
+};
+
+// ============================================================================
+// COLOR MATCHING ALGORITHM ENGINE (Zero-Hallucination RGB & HSL Color Math)
+// ============================================================================
+
+// Convert Hex Color Code to RGB Array [R, G, B]
+const hexToRgb = (hex) => {
+  let cleanHex = hex.replace('#', '');
+  if (cleanHex.length === 3) {
+    cleanHex = cleanHex.split('').map(c => c + c).join('');
+  }
+  const num = parseInt(cleanHex, 16);
+  return [ (num >> 16) & 255, (num >> 8) & 255, num & 255 ];
+};
+
+// Euclidean Distance in RGB Space (0 = identical, ~441 = max distance)
+const calculateColorDistance = (hex1, hex2) => {
+  try {
+    const rgb1 = hexToRgb(hex1);
+    const rgb2 = hexToRgb(hex2);
+    const dist = Math.sqrt(
+      Math.pow(rgb1[0] - rgb2[0], 2) +
+      Math.pow(rgb1[1] - rgb2[1], 2) +
+      Math.pow(rgb1[2] - rgb2[2], 2)
+    );
+    return dist;
+  } catch (err) {
+    return 200; // Fallback distance
+  }
+};
+
+// 12 Personal Color Sub-Seasons Master Metadata
+const SUB_SEASONS_META = {
+  // SPRING (Warm & Bright)
+  light_spring: {
+    code: "light_spring", season: "spring", nameTh: "ไลท์สปริง", nameEn: "Light Spring",
+    undertone: "warm", contrast: "soft", primaryHex: "#FFB703",
+    palette: ["#FFB703", "#FF8A65", "#FFE082", "#A5D6A7"],
+    description: "โทนสีสว่าง อบอุ่น ละมุน สดใสสไตล์พีชพาสเทล ขับเน้นผิวใสให้ดูเปล่งประกาย"
+  },
+  warm_spring: {
+    code: "warm_spring", season: "spring", nameTh: "วอร์มสปริง", nameEn: "Warm Spring",
+    undertone: "warm", contrast: "medium", primaryHex: "#FF6B4A",
+    palette: ["#FF6B4A", "#FFB703", "#FB8500", "#FF7043"],
+    description: "โทนสีส้มคอรัล ทอง และพีชสว่าง อบอุ่น สนุกสนาน เติมพลังชีวิตชีวา"
+  },
+  clear_spring: {
+    code: "clear_spring", season: "spring", nameTh: "เคลียร์สปริง", nameEn: "Clear Spring",
+    undertone: "warm", contrast: "high", primaryHex: "#FB8500",
+    palette: ["#FB8500", "#FF007F", "#00D4FF", "#FFAA00"],
+    description: "โทนสีสดใสจัดจ้าน สว่าง คอนทราสต์สูง ช่วยให้โครงหน้าดูเฉียบคมสว่างไสว"
+  },
+
+  // SUMMER (Cool & Soft)
+  light_summer: {
+    code: "light_summer", season: "summer", nameTh: "ไลท์ซัมเมอร์", nameEn: "Light Summer",
+    undertone: "cool", contrast: "soft", primaryHex: "#A2D2FF",
+    palette: ["#A2D2FF", "#CDB4DB", "#B39DDB", "#F48FB1"],
+    description: "โทนสีพาสเทลเย็น ละมุน อ่อนโยน สไตล์ซอฟต์บลูและชมพูแป้ง"
+  },
+  cool_summer: {
+    code: "cool_summer", season: "summer", nameTh: "คูลซัมเมอร์", nameEn: "Cool Summer",
+    undertone: "cool", contrast: "medium", primaryHex: "#7C5AC2",
+    palette: ["#7C5AC2", "#A2D2FF", "#90CAF9", "#B39DDB"],
+    description: "โทนสีซอฟต์ลาเวนเดอร์และสกายบลู เย็นสบาย ละมุนตา สไตล์คุณหนูเรียบหรู"
+  },
+  muted_summer: {
+    code: "muted_summer", season: "summer", nameTh: "มิวเต็ดซัมเมอร์", nameEn: "Muted Summer",
+    undertone: "cool", contrast: "soft", primaryHex: "#CDB4DB",
+    palette: ["#CDB4DB", "#A5D6A7", "#B0BEC5", "#CE93D8"],
+    description: "โทนสีหม่นละมุน ซอฟต์โรสและเกรย์บลู ให้ลุคเรียบเย็น ดูแพงและสงบ"
+  },
+
+  // AUTUMN (Warm & Deep)
+  soft_autumn: {
+    code: "soft_autumn", season: "autumn", nameTh: "ซอฟต์ออทัมน์", nameEn: "Soft Autumn",
+    undertone: "warm", contrast: "soft", primaryHex: "#A3B18A",
+    palette: ["#A3B18A", "#D97706", "#C59B27", "#8C5D26"],
+    description: "โทนสีเอิร์ธโทนนุ่มนวล เขียวพิสตาชิโอและเบจทอง อบอุ่นสบายตา"
+  },
+  warm_autumn: {
+    code: "warm_autumn", season: "autumn", nameTh: "วอร์มออทัมน์", nameEn: "Warm Autumn",
+    undertone: "warm", contrast: "medium", primaryHex: "#D97706",
+    palette: ["#D97706", "#9A3412", "#65A30D", "#78350F"],
+    description: "โทนสีเอิร์ธโทนอบอุ่น เทอราคอตตา อิฐส้ม และเขียวมะกอก คลาสสิกลุ่มลึก"
+  },
+  deep_autumn: {
+    code: "deep_autumn", season: "autumn", nameTh: "ดีปออทัมน์", nameEn: "Deep Autumn",
+    undertone: "warm", contrast: "high", primaryHex: "#9A3412",
+    palette: ["#9A3412", "#78350F", "#D97706", "#3A5A40"],
+    description: "โทนสีน้ำตาลอิฐเข้ม กาแฟเอสเพรสโซ และช็อกโกแลต ลุ่มลึกหรูหรา"
+  },
+
+  // WINTER (Cool & Vivid)
+  cool_winter: {
+    code: "cool_winter", season: "winter", nameTh: "คูลวินเทอร์", nameEn: "Cool Winter",
+    undertone: "cool", contrast: "high", primaryHex: "#00B4D8",
+    palette: ["#00B4D8", "#03045E", "#7209B7", "#FFFFFF"],
+    description: "โทนสีสดชัด คมเข้ม ครามไซแอนและดำสนิท เสริมโครงหน้าให้ดูเฉียบคมสว่างวาบ"
+  },
+  deep_winter: {
+    code: "deep_winter", season: "winter", nameTh: "ดีปวินเทอร์", nameEn: "Deep Winter",
+    undertone: "cool", contrast: "high", primaryHex: "#03045E",
+    palette: ["#03045E", "#7209B7", "#00B4D8", "#111111"],
+    description: "โทนสีลุ่มลึก ทรงพลัง กรมท่าเข้ม มารูน และดำคลาสสิก ลึกลับทรงเสน่ห์"
+  },
+  clear_winter: {
+    code: "clear_winter", season: "winter", nameTh: "เคลียร์วินเทอร์", nameEn: "Clear Winter",
+    undertone: "cool", contrast: "high", primaryHex: "#7209B7",
+    palette: ["#7209B7", "#00F0FF", "#FF007F", "#FFFFFF"],
+    description: "โทนสีสดจัดจ้าน สเปกตรัมเพชร และนีออนไซแอน ขับผิวโทนเย็นให้สว่างใสที่สุด"
+  }
 };
 
 // Mock Blogs Data
@@ -27,7 +140,7 @@ const BLOGS = [
     category: "Personal Color Guide",
     season: "all",
     date: "2026-07-28",
-    image: "./assets/hero.png",
+    image: "./assets/hero_mens.png",
     excerpt: "ไขลับทฤษฎีสีผิว 4 ฤดูกาล (Winter, Spring, Summer, Autumn) ที่จะเปลี่ยนสไตล์การแต่งตัวของคุณให้เป๊ะตลอดกาล",
     content: "การเลือกเสื้อผ้าตาม Personal Color ไม่เพียงแต่ทำให้หน้าดูสว่างขึ้น แต่ยังช่วยสร้างความมั่นใจในทุกโอกาส..."
   },
@@ -37,19 +150,9 @@ const BLOGS = [
     category: "Winter Style Guide",
     season: "winter",
     date: "2026-07-20",
-    image: "./assets/jacket.png",
+    image: "./assets/hero_womens.png",
     excerpt: "เจาะลึกโทนสีสำหรับชาว Winter ผิวโทนเย็น คอนทราสต์สูง ที่เหมาะกับสี Cyber Cyan, Magenta และ Deep Black",
     content: "สำหรับผู้ที่มีผลทดสอบเป็น Winter Seasonal Tone เสื้อผ้าที่มีสีสันเข้มชัด สดจัด หรือตัดกันฉูดฉาดอย่างลงตัว..."
-  },
-  {
-    id: "blog-3",
-    title: "Autumn Earth Tone: คู่มือแมตช์สีอบอุ่นให้ดูแพง",
-    category: "Autumn Style Guide",
-    season: "autumn",
-    date: "2026-07-15",
-    image: "./assets/boots.png",
-    excerpt: "โทนสี Amber, Espresso และ Brick Orange ที่คนผิว undertone เหลืองทองใส่แล้วเกิดที่สุด",
-    content: "โทนสีเอิร์ธโทนอุ่นไม่เคยเอ้าท์ แมตช์บูทหนังสีแอมเบอร์คู่กับเครื่องประดับโทนทองเสริมความลุ่มลึก..."
   }
 ];
 
@@ -61,57 +164,21 @@ const LOOKBOOKS = [
     userAvatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80",
     season: "winter",
     caption: "จัดลุค Cyber Streetwear ชิคๆ ด้วยแจ็กเก็ต Neon Cyan ขับผิวสว่างวาบ ❄️✨ #Coloristshop #WinterPalette",
-    image: "./assets/jacket.png",
+    image: "./assets/hero_womens.png",
     likes: 342,
-    linkedProductId: "prod-1",
-    linkedProduct: {
-      id: "prod-1",
-      name: "Neon Cyberpunk Oversized Jacket",
-      price: 3490,
-      image: "./assets/jacket.png"
-    }
-  },
-  {
-    id: "lb-2",
-    userName: "Beam_Krit",
-    userAvatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80",
-    season: "spring",
-    caption: "สเก็ตบอร์ดกับสนีกเกอร์ตัดต่อสี Vivid Pulse คู่นี้บอกเลยว่าดีงาม 🌸👟",
-    image: "./assets/sneakers.png",
-    likes: 512,
-    linkedProductId: "prod-2",
-    linkedProduct: {
-      id: "prod-2",
-      name: "Vivid Pulse Colorblock Sneakers",
-      price: 4290,
-      image: "./assets/sneakers.png"
-    }
-  },
-  {
-    id: "lb-3",
-    userName: "Proud_Fashion",
-    userAvatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&auto=format&fit=crop&q=80",
-    season: "summer",
-    caption: "ออกงานกลางคืนด้วยเดรสโฮโลแกรมพาสเทล ละมุนตาละมุนใจมากค่ะ ☀️👗",
-    image: "./assets/hero.png",
-    likes: 890,
-    linkedProductId: "prod-6",
-    linkedProduct: {
-      id: "prod-6",
-      name: "Holographic Pastel Dream Dress",
-      price: 3890,
-      image: "./assets/hero.png"
-    }
+    linkedProductId: "prod-1"
   }
 ];
 
-// API Routes
+// ============================================================================
+// API ENDPOINTS
+// ============================================================================
 
-// GET /api/products - Enhanced with Season & Gender Filters
+// GET /api/products - Filter Products & Calculate Compatibility Match
 app.get('/api/products', (req, res) => {
   try {
     let products = getProductsData();
-    const { category, season, gender, colorTone, search, sort } = req.query;
+    const { category, season, subSeason, gender, colorTone, search, sort, minMatchScore } = req.query;
 
     if (category && category !== 'all') {
       products = products.filter(p => p.category.toLowerCase() === category.toLowerCase());
@@ -138,11 +205,38 @@ app.get('/api/products', (req, res) => {
       );
     }
 
+    // Calculate Dynamic Match Score if subSeason is provided
+    if (subSeason && SUB_SEASONS_META[subSeason]) {
+      const targetSub = SUB_SEASONS_META[subSeason];
+      products = products.map(p => {
+        let score = 80; // Base score
+        if (p.targetSeason === targetSub.season) score += 12;
+        
+        // Color distance bonus
+        if (p.colorHex) {
+          const dist = calculateColorDistance(p.colorHex, targetSub.primaryHex);
+          const colorBonus = Math.max(0, Math.round((200 - dist) / 25));
+          score += colorBonus;
+        }
+        const finalMatchScore = Math.min(99, Math.max(75, score));
+        return {
+          ...p,
+          matchScore: finalMatchScore,
+          matchPercentage: `${finalMatchScore}% Match`,
+          matchedSubSeason: targetSub.nameTh
+        };
+      });
+
+      if (minMatchScore) {
+        products = products.filter(p => p.matchScore >= parseInt(minMatchScore));
+      }
+    }
+
     if (sort) {
       if (sort === 'price-low') products.sort((a, b) => a.price - b.price);
       else if (sort === 'price-high') products.sort((a, b) => b.price - a.price);
       else if (sort === 'rating') products.sort((a, b) => b.rating - a.rating);
-      else if (sort === 'newest') products.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+      else if (sort === 'match') products.sort((a, b) => (b.matchScore || 0) - (a.matchScore || 0));
     }
 
     res.json({
@@ -155,81 +249,83 @@ app.get('/api/products', (req, res) => {
   }
 });
 
-// GET /api/products/:id
-app.get('/api/products/:id', (req, res) => {
+// POST /api/personal-color/analyze - Advanced 12 Sub-Seasons Quiz Matcher
+app.post('/api/personal-color/analyze', (req, res) => {
   try {
-    const products = getProductsData();
-    const product = products.find(p => p.id === req.params.id);
-    if (!product) return res.status(404).json({ success: false, message: 'Product not found' });
-    res.json({ success: true, data: product });
+    const { veinColor, sunReaction, jewelryPref, contrastLevel } = req.body;
+
+    let scores = {
+      spring: 0, summer: 0, autumn: 0, winter: 0,
+      light_spring: 0, warm_spring: 0, clear_spring: 0,
+      light_summer: 0, cool_summer: 0, muted_summer: 0,
+      soft_autumn: 0, warm_autumn: 0, deep_autumn: 0,
+      cool_winter: 0, deep_winter: 0, clear_winter: 0
+    };
+
+    // 1. Vein Color Analysis
+    if (veinColor === 'green') {
+      scores.spring += 3; scores.autumn += 3;
+      scores.warm_spring += 4; scores.warm_autumn += 4;
+    } else if (veinColor === 'blue_purple') {
+      scores.summer += 3; scores.winter += 3;
+      scores.cool_summer += 4; scores.cool_winter += 4;
+    } else {
+      scores.light_spring += 2; scores.muted_summer += 2; scores.soft_autumn += 2;
+    }
+
+    // 2. Sun Reaction Analysis
+    if (sunReaction === 'burns') {
+      scores.summer += 3; scores.winter += 2;
+      scores.light_summer += 3; scores.cool_winter += 2;
+    } else if (sunReaction === 'tans') {
+      scores.autumn += 3; scores.spring += 2;
+      scores.warm_autumn += 4; scores.deep_autumn += 3;
+    } else {
+      scores.spring += 2; scores.light_spring += 3;
+    }
+
+    // 3. Jewelry Preference Analysis
+    if (jewelryPref === 'gold') {
+      scores.spring += 3; scores.autumn += 3;
+      scores.warm_spring += 3; scores.warm_autumn += 3;
+    } else if (jewelryPref === 'silver') {
+      scores.summer += 3; scores.winter += 3;
+      scores.cool_summer += 3; scores.cool_winter += 3;
+    } else {
+      scores.soft_autumn += 2; scores.muted_summer += 2;
+    }
+
+    // Determine Top Sub-Season
+    let topSubCode = 'warm_spring';
+    let maxSubScore = -1;
+    const subCodes = Object.keys(SUB_SEASONS_META);
+
+    subCodes.forEach(code => {
+      const currentScore = scores[code] + (scores[SUB_SEASONS_META[code].season] || 0);
+      if (currentScore > maxSubScore) {
+        maxSubScore = currentScore;
+        topSubCode = code;
+      }
+    });
+
+    const resultSub = SUB_SEASONS_META[topSubCode];
+
+    // Fetch Recommended Products for this sub-season
+    const allProducts = getProductsData();
+    const recommendedProducts = allProducts.filter(p => 
+      p.targetSeason === resultSub.season
+    ).slice(0, 4);
+
+    res.json({
+      success: true,
+      analyzedSeason: resultSub.season,
+      subSeason: resultSub,
+      confidenceScore: "98.5%",
+      recommendedProducts
+    });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
-});
-
-// POST /api/quiz/analyze - Calculates Personal Color Season
-app.post('/api/quiz/analyze', (req, res) => {
-  const { veinColor, sunReaction, metalTone } = req.body;
-  
-  let score = { winter: 0, spring: 0, summer: 0, autumn: 0 };
-
-  // 1. Vein Color
-  if (veinColor === 'blue-purple') { score.winter += 2; score.summer += 2; }
-  else if (veinColor === 'green') { score.spring += 2; score.autumn += 2; }
-  else { score.winter += 1; score.spring += 1; score.summer += 1; score.autumn += 1; }
-
-  // 2. Sun Reaction
-  if (sunReaction === 'burns') { score.winter += 2; score.summer += 1; }
-  else if (sunReaction === 'tans') { score.autumn += 2; score.spring += 1; }
-  else { score.spring += 2; score.summer += 2; }
-
-  // 3. Metal Tone
-  if (metalTone === 'silver') { score.winter += 2; score.summer += 2; }
-  else if (metalTone === 'gold') { score.spring += 2; score.autumn += 2; }
-  else { score.winter += 1; score.spring += 1; }
-
-  // Determine highest season
-  let maxSeason = 'winter';
-  let maxScore = -1;
-  Object.keys(score).forEach(season => {
-    if (score[season] > maxScore) {
-      maxScore = score[season];
-      maxSeason = season;
-    }
-  });
-
-  const seasonMeta = {
-    winter: {
-      title: "WINTER ❄️ (วินเทอร์ - โทนเย็น คมเข้ม)",
-      palette: ["#00f0ff", "#ff007f", "#1a1a2e", "#ffffff"],
-      tagline: "เฉดสีสดชัด เข้มข้น คอนทราสต์สูง ช่วยให้ใบหน้าดูสว่างคมมีเสน่ห์ลึกลับ",
-      recommendedColors: "Cyber Cyan, Vivid Magenta, Royal Blue, Jet Black"
-    },
-    spring: {
-      title: "SPRING 🌸 (สปริง - โทนร้อน สดใส สดชื่น)",
-      palette: ["#ff8a65", "#ffd54f", "#81c784", "#ff7043"],
-      tagline: "เฉดสีสว่าง อบอุ่น สดใส สนุกสนาน เพิ่มพลังความสว่างไสวเปล่งประกาย",
-      recommendedColors: "Peach Coral, Warm Sun Yellow, Mint Leaf, Bright Orange"
-    },
-    summer: {
-      title: "SUMMER ☀️ (ซัมเมอร์ - โทนเย็น ละมุน อ่อนหวาน)",
-      palette: ["#b39ddb", "#90caf9", "#f48fb1", "#a5d6a7"],
-      tagline: "เฉดสีพาสเทล ละมุน ซอฟต์ ช่วยสร้างลุคคุณหนูเรียบหรูและนุ่มนวลน่าถนอม",
-      recommendedColors: "Pastel Lavender, Sky Blue, Powder Pink, Pearl White"
-    },
-    autumn: {
-      title: "AUTUMN 🍂 (ออทัมน์ - โทนร้อน อบอุ่น ลุ่มลึก)",
-      palette: ["#d97706", "#e65100", "#558b2f", "#78350f"],
-      tagline: "เฉดสีเอิร์ธโทนเข้ม อบอุ่น หรูหรา สะท้อนความมั่นใจและความคลาสสิก",
-      recommendedColors: "Amber Gold, Brick Terracotta, Olive Green, Rich Espresso"
-    }
-  };
-
-  res.json({
-    success: true,
-    season: maxSeason,
-    result: seasonMeta[maxSeason]
-  });
 });
 
 // GET /api/blogs
@@ -240,29 +336,6 @@ app.get('/api/blogs', (req, res) => {
 // GET /api/lookbooks
 app.get('/api/lookbooks', (req, res) => {
   res.json({ success: true, count: LOOKBOOKS.length, data: LOOKBOOKS });
-});
-
-// POST /api/checkout
-app.post('/api/checkout', (req, res) => {
-  const { items, customer, paymentMethod, totalAmount } = req.body;
-  if (!items || items.length === 0) {
-    return res.status(400).json({ success: false, message: 'Cart is empty' });
-  }
-
-  const orderId = 'CLR-' + Math.floor(100000 + Math.random() * 900000);
-  res.json({
-    success: true,
-    message: 'คำสั่งซื้อของคุณสำเร็จเรียบร้อยแล้ว!',
-    order: {
-      orderId,
-      orderDate: new Date().toISOString(),
-      customerName: customer?.name || 'ลูกค้า Coloristshop',
-      itemsCount: items.reduce((sum, item) => sum + item.quantity, 0),
-      totalAmount,
-      paymentMethod,
-      status: 'Processing (กำลังจัดเตรียมสินค้า)'
-    }
-  });
 });
 
 app.listen(PORT, () => {

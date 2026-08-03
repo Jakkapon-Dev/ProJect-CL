@@ -148,7 +148,7 @@ const state = {
   products: [...MOCK_PRODUCTS],
   blogs: [],
   lookbooks: [],
-  userSeason: localStorage.getItem('clr_season') || 'default',
+  userSeason: 'default',
   userProfile: JSON.parse(localStorage.getItem('clr_user') || 'null'),
   cart: JSON.parse(localStorage.getItem('clr_cart') || '[]'),
   wishlist: JSON.parse(localStorage.getItem('clr_wishlist') || '[]'),
@@ -166,7 +166,7 @@ const htmlTag = document.documentElement;
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
   initSPARouter();
-  applyUserSeasonTheme(state.userSeason);
+  applyUserSeasonTheme('default');
   initSeasonClickDelegation();
   fetchAppData();
   initQuizEvents();
@@ -233,38 +233,55 @@ function triggerCircularReveal(e, targetSeason, callback = null) {
   }
 
   const seasonBgColors = {
-    default: '#0f0f12',
+    default: '#f8f9fa',
     spring: '#fff5f0',
     summer: '#f4f3fa',
     autumn: '#fdf5ec',
     winter: '#edfcf9'
   };
 
-  const selectedBgColor = seasonBgColors[targetSeason] || '#0f0f12';
+  const seasonWaveCrests = {
+    default: 'rgba(180, 180, 195, 0.45)',
+    spring: 'rgba(255, 175, 150, 0.5)',
+    summer: 'rgba(175, 160, 230, 0.5)',
+    autumn: 'rgba(235, 190, 140, 0.5)',
+    winter: 'rgba(150, 225, 235, 0.5)'
+  };
 
-  // 1. Instant Text & Attribute Morphing (0.1s Fast Text Change)
+  const selectedBgColor = seasonBgColors[targetSeason] || '#f8f9fa';
+  const selectedCrestColor = seasonWaveCrests[targetSeason] || 'rgba(180, 180, 195, 0.45)';
+
+  // 1. Instant Text & Attribute Morphing
   applyUserSeasonTheme(targetSeason);
 
-  // 2. Create 5-Second Ripple Circle Expanding from Click Coordinates
-  const ripple = document.createElement('div');
-  ripple.classList.add('color-ripple');
-  ripple.style.backgroundColor = selectedBgColor;
-
-  const size = Math.max(window.innerWidth, window.innerHeight) * 2.5;
-  ripple.style.width = `${size}px`;
-  ripple.style.height = `${size}px`;
-
+  const size = Math.max(window.innerWidth, window.innerHeight) * 2.8;
   const clickX = e && e.clientX ? e.clientX : window.innerWidth / 2;
   const clickY = e && e.clientY ? e.clientY : window.innerHeight / 2;
 
-  ripple.style.left = `${clickX - size / 2}px`;
-  ripple.style.top = `${clickY - size / 2}px`;
+  // 2. Wave Crest (Leading fluid wave edge)
+  const waveCrest = document.createElement('div');
+  waveCrest.classList.add('ocean-wave-crest');
+  waveCrest.style.backgroundColor = selectedCrestColor;
+  waveCrest.style.width = `${size}px`;
+  waveCrest.style.height = `${size}px`;
+  waveCrest.style.left = `${clickX - size / 2}px`;
+  waveCrest.style.top = `${clickY - size / 2}px`;
 
-  rippleContainer.appendChild(ripple);
+  // 3. Wave Body (Main solid season wave washing behind)
+  const waveBody = document.createElement('div');
+  waveBody.classList.add('ocean-wave-body');
+  waveBody.style.backgroundColor = selectedBgColor;
+  waveBody.style.width = `${size}px`;
+  waveBody.style.height = `${size}px`;
+  waveBody.style.left = `${clickX - size / 2}px`;
+  waveBody.style.top = `${clickY - size / 2}px`;
 
-  ripple.addEventListener('animationend', () => {
+  rippleContainer.appendChild(waveCrest);
+  rippleContainer.appendChild(waveBody);
+
+  waveBody.addEventListener('animationend', () => {
     document.body.style.backgroundColor = selectedBgColor;
-    while (rippleContainer.children.length > 1) {
+    while (rippleContainer.children.length > 0) {
       rippleContainer.removeChild(rippleContainer.firstChild);
     }
   });
@@ -927,3 +944,115 @@ function renderAdminDashboard() {
     tableBody.appendChild(tr);
   });
 }
+
+/* ==========================================================================
+   GSAP 3 SEASONAL FLOATING PARTICLES & HERO ANIMATIONS ENGINE
+   ========================================================================== */
+
+const SEASON_PARTICLES_MAP = {
+  spring: ['🌸', '🌺', '✨', '🍑', '🌸', '✨'],
+  summer: ['☀️', '💜', '🪻', '✨', '🌊', '☁️'],
+  autumn: ['🍂', '🍁', '🌾', '✨', '🌰', '🍂'],
+  winter: ['❄️', '✨', '💎', '🧊', '❄️', '✨'],
+  default: ['✨', '💎', '▫️', '▪️', '✨']
+};
+
+let activeParticleInterval = null;
+
+function initGsapHeroAnimations() {
+  if (typeof gsap === 'undefined') return;
+
+  // 1. GSAP Entrance Animations for Hero Title & Season Cards
+  gsap.from('.portal-main-title', {
+    duration: 1.2,
+    y: 40,
+    opacity: 0,
+    ease: 'power3.out'
+  });
+
+  gsap.from('.portal-sub-tagline', {
+    duration: 1.0,
+    y: 20,
+    opacity: 0,
+    delay: 0.3,
+    ease: 'power2.out'
+  });
+
+  gsap.from('.season-card-ascii', {
+    duration: 0.8,
+    scale: 0.8,
+    opacity: 0,
+    stagger: 0.12,
+    delay: 0.5,
+    ease: 'back.out(1.7)'
+  });
+
+  // 2. Start Initial Particle Spawner
+  const initialSeason = document.documentElement.getAttribute('data-season') || 'default';
+  startSeasonalParticleEmitter(initialSeason);
+
+  // 3. Listen to Season Card Click Events -> Switch Particles dynamically
+  const seasonCards = document.querySelectorAll('[data-select-season], .season-pill, .filter-season-trigger');
+  seasonCards.forEach(card => {
+    card.addEventListener('click', () => {
+      const season = card.getAttribute('data-select-season') || card.getAttribute('data-season');
+      if (season) startSeasonalParticleEmitter(season);
+    });
+  });
+}
+
+function startSeasonalParticleEmitter(season) {
+  if (typeof gsap === 'undefined') return;
+
+  const container = document.getElementById('heroParticlesContainer');
+  if (!container) return;
+
+  // Clear existing particles
+  container.innerHTML = '';
+  if (activeParticleInterval) clearInterval(activeParticleInterval);
+
+  const particlesList = SEASON_PARTICLES_MAP[season] || SEASON_PARTICLES_MAP.default;
+
+  // Spawn new particles periodically
+  function spawnParticle() {
+    if (!container) return;
+    
+    const p = document.createElement('div');
+    p.className = 'gsap-particle';
+    p.innerText = particlesList[Math.floor(Math.random() * particlesList.length)];
+    
+    const startX = Math.random() * 100;
+    p.style.left = `${startX}%`;
+    p.style.fontSize = `${1.2 + Math.random() * 1.0}rem`;
+
+    container.appendChild(p);
+
+    // GSAP Float Upwards Animation
+    const duration = 3.5 + Math.random() * 3.5;
+    const horizontalSway = (Math.random() - 0.5) * 120;
+    const rotateAngle = (Math.random() - 0.5) * 360;
+
+    gsap.to(p, {
+      y: -550,
+      x: horizontalSway,
+      rotation: rotateAngle,
+      opacity: 0,
+      duration: duration,
+      ease: 'sine.out',
+      onComplete: () => p.remove()
+    });
+  }
+
+  // Initial burst of 8 particles
+  for (let i = 0; i < 8; i++) {
+    setTimeout(spawnParticle, i * 150);
+  }
+
+  // Continuous spawn every 600ms
+  activeParticleInterval = setInterval(spawnParticle, 600);
+}
+
+// Initialize GSAP Hero Engine on Load
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(initGsapHeroAnimations, 400);
+});

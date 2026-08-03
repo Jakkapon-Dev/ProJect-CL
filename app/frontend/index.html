@@ -1,737 +1,720 @@
 <!DOCTYPE html>
-<html lang="th" data-season="default">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Coloristshop | ค้นหาเฉดสีที่ใช่ ส่องประกายความเป็นคุณ</title>
-  <meta name="description" content="Coloristshop - แพลตฟอร์มแฟชั่น E-Commerce ด้าน Personal Color 4 ฤดูกาล (Spring, Summer, Autumn, Winter)">
-  
-  <!-- Google Fonts: Playfair Display, Outfit & Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COLORISTSHOP | High-End Personal Color Aesthetic</title>
+    <meta name="description" content="COLORISTSHOP - Luxury Personal Color Fashion & Style Portal featuring 4 Seasons GSAP Scroll Interactions">
+    
+    <!-- Google Fonts: Playfair Display & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           COLORISTSHOP - GSAP HIGH-END LUXURY AESTHETIC STYLESHEET
+           ========================================================================== */
 
-  <link rel="stylesheet" href="./style.css">
+        :root {
+            --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-serif: 'Playfair Display', Georgia, serif;
+            
+            /* Initial Neutral Canvas */
+            --bg-current: #faf8f5;
+            --text-current: #1a1a1a;
+            
+            /* Transition Tokens */
+            --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-current);
+            color: var(--text-current);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.8s var(--ease-smooth), color 0.8s var(--ease-smooth);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* 1. INTRO OVERLAY ("WELCOME" AUTO-PLAY) */
+        .intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #111111;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            pointer-events: all;
+        }
+
+        .welcome-text {
+            font-family: var(--font-serif);
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        /* 2. FIXED BRAND HEADER & NAV */
+        .brand-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            mix-blend-mode: difference;
+            color: #ffffff;
+        }
+
+        .brand-nav-link {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            transition: opacity 0.3s ease;
+        }
+
+        .brand-nav-link:hover {
+            opacity: 0.7;
+        }
+
+        .nav-logo-placeholder {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            opacity: 0;
+            pointer-events: none;
+            display: inline-block;
+            transition: opacity 0.3s ease;
+        }
+
+        /* 3. HERO PINNED SECTION */
+        .hero-pin-section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 2rem;
+            overflow: hidden;
+        }
+
+        .brand-title-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .brand-title {
+            font-family: var(--font-serif);
+            font-size: clamp(3.5rem, 12vw, 10rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 0.95;
+            text-transform: uppercase;
+            opacity: 0;
+            will-change: transform, opacity;
+        }
+
+        .brand-subtitle {
+            font-size: clamp(1rem, 2vw, 1.35rem);
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-top: 1.5rem;
+            opacity: 0;
+            max-width: 600px;
+        }
+
+        .hero-scroll-hint {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            opacity: 0.6;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: currentColor;
+            animation: scrollPulse 2s infinite ease-in-out;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { transform: scaleY(0.4); transform-origin: top; }
+            50% { transform: scaleY(1); transform-origin: top; }
+        }
+
+        /* 4. SEASON SECTIONS (4 FULL SCREEN SECTIONS) */
+        .season-section {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 4rem;
+            position: relative;
+        }
+
+        .season-container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .season-content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .season-tag {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .season-heading {
+            font-family: var(--font-serif);
+            font-size: clamp(3rem, 7vw, 6rem);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .season-description {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            max-width: 520px;
+            opacity: 0.85;
+        }
+
+        .season-palette-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .palette-swatch {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+            cursor: pointer;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+            border: 3px solid transparent;
+            position: relative;
+        }
+
+        .palette-swatch:hover {
+            transform: scale(1.18);
+        }
+
+        .palette-swatch.active {
+            transform: scale(1.22);
+            border-color: currentColor;
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.7), 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .season-target-img {
+            transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-season-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2.5rem;
+            border-radius: 40px;
+            border: 1.5px solid currentColor;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            transition: all 0.4s var(--ease-smooth);
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .btn-season-cta:hover {
+            background: currentColor;
+            color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .season-visual-box {
+            position: relative;
+            width: 100%;
+            height: 70vh;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+        }
+
+        .season-visual-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s var(--ease-smooth);
+        }
+
+        .season-section:hover .season-visual-box img {
+            transform: scale(1.05);
+        }
+
+        /* 5. FOOTER & CTA SECTION */
+        .catalog-cta-section {
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 2rem;
+            background-color: #111111;
+            color: #ffffff;
+        }
+
+        .cta-heading {
+            font-family: var(--font-serif);
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-desc {
+            font-size: 1.1rem;
+            color: #a1a1aa;
+            max-width: 550px;
+            margin-bottom: 3rem;
+        }
+
+        .btn-explore-shop {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: #ffffff;
+            color: #111111;
+            padding: 1.2rem 3rem;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            transition: all 0.4s var(--ease-smooth);
+        }
+
+        .btn-explore-shop:hover {
+            background: #e4c590;
+            color: #111111;
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(228, 197, 144, 0.3);
+        }
+
+        /* 6. RESPONSIVE BREAKPOINTS */
+        @media (max-width: 1024px) {
+            .brand-nav { padding: 1.5rem 2rem; }
+            .season-container { grid-template-columns: 1fr; gap: 3rem; }
+            .season-visual-box { height: 45vh; }
+            .season-section { padding: 6rem 2rem; }
+        }
+
+        @media (max-width: 640px) {
+            .brand-nav { padding: 1.2rem 1.5rem; }
+            .brand-nav-link span { display: none; }
+            .season-visual-box { height: 35vh; }
+            .btn-season-cta { width: 100%; justify-content: center; }
+        }
+    </style>
 </head>
-<body class="landing-mode">
-  <!-- 5-SECOND COLOR RIPPLE CONTAINER -->
-  <div id="ripple-container"></div>
+<body>
 
-  <!-- Main Navigation Header -->
-  <header class="main-header" id="header">
-    <div class="container header-container">
-      <a href="#page-landing" class="brand-logo nav-link" data-page="page-landing">
-        <span class="brand-name">COLORIST<span class="highlight">SHOP</span></span>
-      </a>
-
-      <div class="search-box header-search">
-        <i class="fa-solid fa-magnifying-glass search-icon"></i>
-        <input type="text" id="header-search-input" placeholder="ค้นหา...">
-      </div>
-
-      <nav class="main-nav">
-        <a href="#page-landing" class="nav-link active" data-page="page-landing"><i class="fa-solid fa-house"></i> หน้าแรก</a>
-        <a href="#page-color-quiz" class="nav-link" data-page="page-color-quiz"><i class="fa-solid fa-sparkles"></i> Quiz สีผิว</a>
-        <a href="#page-catalog" class="nav-link" data-page="page-catalog"><i class="fa-solid fa-shirt"></i> ร้านค้า</a>
-        <a href="#page-blog" class="nav-link" data-page="page-blog"><i class="fa-solid fa-book-open"></i> บทความ</a>
-        <a href="#page-lookbook" class="nav-link" data-page="page-lookbook"><i class="fa-solid fa-camera"></i> Lookbook</a>
-        <a href="#page-admin-dashboard" class="nav-link" data-page="page-admin-dashboard"><i class="fa-solid fa-user-shield"></i> Admin</a>
-      </nav>
-
-      <div class="header-actions">
-        <a href="#page-auth" class="icon-text-link nav-link" data-page="page-auth">
-          <i class="fa-regular fa-user"></i> <span>Login</span>
-        </a>
-
-        <a href="#page-cart" class="icon-text-link cart-link nav-link" data-page="page-cart" title="ตะกร้าสินค้า">
-          <i class="fa-solid fa-bag-shopping"></i> <span>(<span id="cart-badge">0</span>)</span>
-        </a>
-      </div>
+    <!-- 1. INTRO OVERLAY ("WELCOME" AUTO-PLAY) -->
+    <div class="intro-overlay" id="introOverlay">
+        <h1 class="welcome-text" id="welcomeText">WELCOME</h1>
     </div>
-  </header>
 
-  <!-- ========================================================================== -->
-  <!-- MAIN SINGLE-PAGE APPLICATION CONTAINERS (14 SPA PAGES) -->
-  <!-- ========================================================================== -->
-  <main class="app-main-content">
-
-    <!-- PAGE 1: LANDING PORTAL (เริ่มด้วยธีม ดำ-เทา-ขาว Monochrome) -->
-    <section class="spa-page active" id="page-landing">
-      <div class="container text-center">
-        
-        <div class="ascii-wireframe-portal">
-          <!-- Title & Subtitle -->
-          <h1 class="portal-main-title">COLORISTSHOP</h1>
-          <p class="portal-sub-tagline">"ค้นหาเฉดสีที่ใช่ ส่องประกายความเป็นคุณ"</p>
-          
-          <!-- Current Theme Badge -->
-          <div class="active-theme-badge-wrapper">
-            <span class="active-theme-badge" id="landing-theme-status">
-              <i class="fa-solid fa-palette"></i> ธีมสีปัจจุบัน: <strong id="landing-theme-name">DEFAULT (ดำ-เทา-ขาว)</strong>
-            </span>
-          </div>
-
-          <div class="portal-instruction-prompt">
-            กรุณาคลิกเลือกฤดูกาลเพื่อสลับธีมสี (ระบบจะเปลี่ยนสีโดยยังคงอยู่หน้าเดิม):
-          </div>
-
-          <!-- 2x2 Grid Season Selection -->
-          <div class="season-cards-grid-ascii">
-            <!-- SPRING -->
-            <button class="season-card-ascii spring-card" data-select-season="spring" title="คลิกเพื่อสลับธีม Spring โดยคงอยู่หน้าเดิม">
-              <div class="season-icon-ascii">🌸</div>
-              <div class="season-label-ascii">
-                <h3>SPRING</h3>
-                <span>(กลีบดอกไม้พีช-ส้ม)</span>
-              </div>
-            </button>
-
-            <!-- SUMMER -->
-            <button class="season-card-ascii summer-card" data-select-season="summer" title="คลิกเพื่อสลับธีม Summer โดยคงอยู่หน้าเดิม">
-              <div class="season-icon-ascii">🌞</div>
-              <div class="season-label-ascii">
-                <h3>SUMMER</h3>
-                <span>(ละอองลาเวนเดอร์)</span>
-              </div>
-            </button>
-
-            <!-- AUTUMN -->
-            <button class="season-card-ascii autumn-card" data-select-season="autumn" title="คลิกเพื่อสลับธีม Autumn โดยคงอยู่หน้าเดิม">
-              <div class="season-icon-ascii">🍂</div>
-              <div class="season-label-ascii">
-                <h3>AUTUMN</h3>
-                <span>(ใบไม้ร่วงเอิร์ธโทน)</span>
-              </div>
-            </button>
-
-            <!-- WINTER -->
-            <button class="season-card-ascii winter-card" data-select-season="winter" title="คลิกเพื่อสลับธีม Winter โดยคงอยู่หน้าเดิม">
-              <div class="season-icon-ascii">❄️</div>
-              <div class="season-label-ascii">
-                <h3>WINTER</h3>
-                <span>(หิมะโปรยไซแอน-น้ำเงิน)</span>
-              </div>
-            </button>
-          </div>
-
-          <!-- Reset Theme Option -->
-          <div class="reset-theme-container">
-            <button class="btn btn-glass btn-sm" data-select-season="default" title="สลับกลับสู่ธีมโทนดำ-เทา-ขาว">
-              <i class="fa-solid fa-rotate-left"></i> สลับกลับเป็นธีม ดำ-เทา-ขาว (Default)
-            </button>
-          </div>
-
-          <!-- 3 Stacked Full-Width Buttons -->
-          <div class="stacked-actions-ascii">
-            <!-- Button 1: Wheel Game -->
-            <a href="#page-mystery-game" class="ascii-btn nav-link" data-page="page-mystery-game">
-              <span class="btn-icon">🎡</span>
-              <span class="btn-text">กดหมุนวงล้อเสี่ยงทายสี (Mini-Game)</span>
-            </a>
-
-            <!-- Button 2: Color Quiz -->
-            <a href="#page-color-quiz" class="ascii-btn nav-link" data-page="page-color-quiz">
-              <span class="btn-icon">📋</span>
-              <span class="btn-text">หรือ ทำแบบทดสอบสั้นๆ (3 ข้อ)</span>
-            </a>
-
-            <!-- Button 3: Default Catalog Entrance -->
-            <a href="#page-catalog" class="ascii-btn nav-link" data-page="page-catalog">
-              <span class="btn-icon">🚪➔</span>
-              <span class="btn-text">กดเข้าสู่ร้านค้า (Catalog)</span>
-            </a>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- PAGE 2: COLOR WHEEL SPIN / MYSTERY BOX PAGE -->
-    <section class="spa-page" id="page-mystery-game">
-      <div class="container">
-        <div class="game-wrapper glass-card text-center">
-          <div class="sub-title"><i class="fa-solid fa-gamepad"></i> GAMIFICATION MYSTERY BOX</div>
-          <h2 class="section-title">หมุนวงล้อเสี่ยงทาย <span class="gradient-text">รับคำใบ้สีประจำตัว</span></h2>
-          <p class="game-desc">หมุนวงล้อเพื่อลุ้นรับคำใบ้ Personal Color ก่อนเริ่มทำแบบทดสอบจริง!</p>
-
-          <div class="wheel-container">
-            <div class="wheel-pointer"><i class="fa-solid fa-caret-down"></i></div>
-            <div class="color-wheel" id="color-wheel">
-              <div class="wheel-sec sec-winter">❄️ Winter</div>
-              <div class="wheel-sec sec-spring">🌸 Spring</div>
-              <div class="wheel-sec sec-summer">☀️ Summer</div>
-              <div class="wheel-sec sec-autumn">🍂 Autumn</div>
-            </div>
-          </div>
-
-          <div class="game-actions">
-            <button class="btn btn-primary btn-glow" id="spin-wheel-btn">
-              <i class="fa-solid fa-rotate"></i> หมุนวงล้อเสี่ยงทาย!
-            </button>
-            <a href="#page-color-quiz" class="btn btn-glass nav-link" data-page="page-color-quiz">
-              ไปทำแบบทดสอบจริง <i class="fa-solid fa-arrow-right"></i>
-            </a>
-          </div>
-
-          <div class="game-result-box hidden" id="game-result-box">
-            <h3 id="game-prize-title">🎉 ยินดีด้วย! คุณหมุนได้คำใบ้ฤดูกาล...</h3>
-            <p id="game-prize-desc"></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 3: COLOR ANALYSIS QUIZ PAGE -->
-    <section class="spa-page" id="page-color-quiz">
-      <div class="container">
-        <div class="quiz-container glass-card">
-          <div class="quiz-progress-bar">
-            <div class="progress-fill" id="quiz-progress-fill" style="width: 33%;"></div>
-          </div>
-
-          <div class="quiz-step active" id="quiz-step-1">
-            <div class="quiz-step-tag">คำถามที่ 1 จาก 3</div>
-            <h2 class="quiz-question">สีของเส้นเลือดบริเวณข้อมือใต้แสงธรรมชาติของคุณเป็นสีอะไร?</h2>
-            
-            <div class="quiz-options-grid">
-              <label class="quiz-option-card">
-                <input type="radio" name="q1" value="blue-purple">
-                <div class="option-content">
-                  <div class="option-icon" style="background: #3b82f6;"><i class="fa-solid fa-droplet"></i></div>
-                  <h4>สีน้ำเงิน หรือ สีม่วง</h4>
-                  <p>บ่งบอกถึงผิว Undertone โทนเย็น (Cool Undertone)</p>
-                </div>
-              </label>
-
-              <label class="quiz-option-card">
-                <input type="radio" name="q1" value="green">
-                <div class="option-content">
-                  <div class="option-icon" style="background: #10b981;"><i class="fa-solid fa-droplet"></i></div>
-                  <h4>สีเขียว หรือ สีเขียวขี้ม้า</h4>
-                  <p>บ่งบอกถึงผิว Undertone โทนร้อน (Warm Undertone)</p>
-                </div>
-              </label>
-
-              <label class="quiz-option-card">
-                <input type="radio" name="q1" value="neutral">
-                <div class="option-content">
-                  <div class="option-icon" style="background: #a855f7;"><i class="fa-solid fa-droplet"></i></div>
-                  <h4>ผสมกันระหว่างน้ำเงินและเขียว</h4>
-                  <p>บ่งบอกถึงผิว Undertone โทนกลาง (Neutral Undertone)</p>
-                </div>
-              </label>
-            </div>
-          </div>
-
-          <div class="quiz-step hidden" id="quiz-step-2">
-            <div class="quiz-step-tag">คำถามที่ 2 จาก 3</div>
-            <h2 class="quiz-question">เมื่อผิวของคุณสัมผัสแสงแดดจัดเป็นเวลานาน ปฏิกิริยาผิวเป็นอย่างไร?</h2>
-            
-            <div class="quiz-options-grid">
-              <label class="quiz-option-card">
-                <input type="radio" name="q2" value="burns">
-                <div class="option-content">
-                  <div class="option-icon" style="background: #ef4444;"><i class="fa-solid fa-sun"></i></div>
-                  <h4>ผิวแดงง่าย และแสบร้อนทันที</h4>
-                  <p>ผิวไวต่อแสง ไม่ค่อยคล้ำขึ้น แต่มักไหม้แดง</p>
-                </div>
-              </label>
-
-              <label class="quiz-option-card">
-                <input type="radio" name="q2" value="tans">
-                <div class="option-content">
-                  <div class="option-icon" style="background: #d97706;"><i class="fa-solid fa-sun"></i></div>
-                  <h4>ผิวคล้ำขึ้นทันที และกลายเป็นสีน้ำตาลเข้ม</h4>
-                  <p>ผิวเปลี่ยนเป็นสีเข้มได้ง่าย ไม่ค่อยไหม้แดง</p>
-                </div>
-              </label>
-
-              <label class="quiz-option-card">
-                <input type="radio" name="q2" value="glows">
-                <div class="option-content">
-                  <div class="option-icon" style="background: #f59e0b;"><i class="fa-solid fa-sun"></i></div>
-                  <h4>ผิวแดงเล็กน้อย แล้วเปลี่ยนเป็นสีแทนทองเปล่งประกาย</h4>
-                  <p>ผิวดูมีออร่าเมื่อโดนแดด</p>
-                </div>
-              </label>
-            </div>
-          </div>
-
-          <div class="quiz-step hidden" id="quiz-step-3">
-            <div class="quiz-step-tag">คำถามที่ 3 จาก 3</div>
-            <h2 class="quiz-question">เครื่องประดับโทนสีใดที่คุณสวมใส่แล้วรู้สึกว่าขับผิวดูสว่างที่สุด?</h2>
-            
-            <div class="quiz-options-grid">
-              <label class="quiz-option-card">
-                <input type="radio" name="q3" value="silver">
-                <div class="option-content">
-                  <div class="option-icon" style="background: #94a3b8;"><i class="fa-solid fa-ring"></i></div>
-                  <h4>เงินบริสุทธิ์ (Silver) / พลาตินัม</h4>
-                  <p>ใส่แล้วผิวดูขาวสว่าง กระจ่างใส คมชัด</p>
-                </div>
-              </label>
-
-              <label class="quiz-option-card">
-                <input type="radio" name="q3" value="gold">
-                <div class="option-content">
-                  <div class="option-icon" style="background: #eab308;"><i class="fa-solid fa-ring"></i></div>
-                  <h4>ทองคำ (Gold) / โรสโกลด์ (Rose Gold)</h4>
-                  <p>ใส่แล้วผิวดูนุ่มนวล อบอุ่น มีออร่าลักชัวรี</p>
-                </div>
-              </label>
-
-              <label class="quiz-option-card">
-                <input type="radio" name="q3" value="both">
-                <div class="option-content">
-                  <div class="option-icon" style="background: #ec4899;"><i class="fa-solid fa-ring"></i></div>
-                  <h4>ใส่ขึ้นทั้งสองโทนสีพอๆ กัน</h4>
-                  <p>สามารถแมตช์เครื่องประดับได้หลากหลายสไตล์</p>
-                </div>
-              </label>
-            </div>
-          </div>
-
-          <div class="quiz-navigation">
-            <button class="btn btn-secondary hidden" id="quiz-prev-btn"><i class="fa-solid fa-arrow-left"></i> ย้อนกลับ</button>
-            <button class="btn btn-primary btn-glow" id="quiz-next-btn">ถัดไป <i class="fa-solid fa-arrow-right"></i></button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 4: COLOR RESULT & SLOT MACHINE REVEAL PAGE -->
-    <section class="spa-page" id="page-color-result">
-      <div class="container text-center">
-        <div class="slot-machine-wrapper glass-card">
-          <div class="sub-title"><i class="fa-solid fa-dharmachakra"></i> PERSONAL COLOR REVEAL</div>
-          <h2 class="section-title">วิเคราะห์ฤดูกาลผิวของคุณ...</h2>
-
-          <div class="slot-machine-box">
-            <div class="slot-reel" id="slot-reel">
-              <span class="slot-item">W-I-N-T-E-R ❄️</span>
-              <span class="slot-item">S-P-R-I-N-G 🌸</span>
-              <span class="slot-item">S-U-M-M-E-R ☀️</span>
-              <span class="slot-item">A-U-T-U-M-N 🍂</span>
-            </div>
-          </div>
-
-          <button class="btn btn-primary btn-glow btn-lg" id="run-slot-btn">
-            <i class="fa-solid fa-play"></i> คลิกสุ่มหมุนดูผลลัพธ์ซีซั่น!
-          </button>
-
-          <div class="result-details-box hidden" id="result-details-box">
-            <div class="result-badge-season" id="result-season-title">WINTER ❄️</div>
-            <p class="result-tagline" id="result-season-tagline">เฉดสีสดชัด เข้มข้น คอนทราสต์สูง ช่วยให้ใบหน้าดูสว่างคมมีเสน่ห์ลึกลับ</p>
-
-            <div class="swatches-display">
-              <h4>พาเลทสีที่ใช่สำหรับคุณ:</h4>
-              <div class="swatches-list" id="result-swatches">
-                <!-- Rendered dynamically -->
-              </div>
-            </div>
-
-            <div class="result-actions">
-              <a href="#page-catalog" class="btn btn-primary btn-glow nav-link" data-page="page-catalog">
-                <i class="fa-solid fa-bag-shopping"></i> ไปช้อปสินค้าที่เหมาะกับคุณ
-              </a>
-              <a href="#page-profile" class="btn btn-glass nav-link" data-page="page-profile">
-                <i class="fa-solid fa-user-check"></i> บันทึกลงในโปรไฟล์สมาชิก
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 5: MAIN SHOP / CATALOG PAGE -->
-    <section class="spa-page" id="page-catalog">
-      <div class="container">
-        <div class="catalog-layout">
-          <!-- Sidebar Filters -->
-          <aside class="sidebar-filters glass-card">
-            <h3><i class="fa-solid fa-filter"></i> ตัวกรองสินค้า</h3>
-
-            <div class="filter-group">
-              <label><i class="fa-solid fa-venus-mars"></i> เพศ (Gender)</label>
-              <select id="filter-gender" class="filter-select">
-                <option value="all">ทั้งหมด (All)</option>
-                <option value="women">ผู้หญิง (Women)</option>
-                <option value="men">ผู้ชาย (Men)</option>
-                <option value="unisex">Unisex</option>
-              </select>
-            </div>
-
-            <div class="filter-group">
-              <label><i class="fa-solid fa-layer-group"></i> หมวดหมู่สินค้า</label>
-              <select id="filter-category" class="filter-select">
-                <option value="all">ทุกหมวดหมู่</option>
-                <option value="clothing">เสื้อผ้า (Clothing)</option>
-                <option value="footwear">รองเท้า (Footwear)</option>
-                <option value="accessories">เครื่องประดับ (Accessories)</option>
-              </select>
-            </div>
-
-            <div class="filter-group">
-              <label><i class="fa-solid fa-wand-magic-sparkles"></i> Personal Color Season</label>
-              <div class="season-filter-buttons">
-                <button class="season-filter-btn active" data-season="all">ทั้งหมด</button>
-                <button class="season-filter-btn" data-season="spring">🌸 Spring</button>
-                <button class="season-filter-btn" data-season="summer">☀️ Summer</button>
-                <button class="season-filter-btn" data-season="autumn">🍂 Autumn</button>
-                <button class="season-filter-btn" data-season="winter">❄️ Winter</button>
-              </div>
-            </div>
-
-            <button class="btn btn-secondary btn-block" id="catalog-reset-btn">
-              <i class="fa-solid fa-rotate-left"></i> รีเซ็ตตัวกรอง
-            </button>
-          </aside>
-
-          <!-- Main Products Grid Area -->
-          <div class="catalog-main">
-            <div class="catalog-top-bar">
-              <div class="search-box">
-                <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                <input type="text" id="catalog-search-input" placeholder="ค้นหาสินค้าตามชื่อ, หมวดหมู่...">
-              </div>
-
-              <div class="sort-wrapper">
-                <label for="catalog-sort-select">เรียงตาม:</label>
-                <select id="catalog-sort-select" class="sort-select">
-                  <option value="featured">สินค้าแนะนำ</option>
-                  <option value="price-low">ราคา: ต่ำไปสูง</option>
-                  <option value="price-high">ราคา: สูงไปต่ำ</option>
-                  <option value="rating">คะแนนรีวิวสูงสุด</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="product-grid" id="main-catalog-grid">
-              <!-- Rendered via app.js -->
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 6: PRODUCT DETAIL PAGE - PDP -->
-    <section class="spa-page" id="page-pdp">
-      <div class="container">
-        <div class="pdp-wrapper glass-card">
-          <a href="#page-catalog" class="back-link nav-link" data-page="page-catalog"><i class="fa-solid fa-arrow-left"></i> ย้อนกลับสู่แคตตาล็อก</a>
-
-          <div class="pdp-grid" id="pdp-content-container">
-            <!-- Rendered dynamically via app.js -->
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 7: CART & SUMMARY PAGE -->
-    <section class="spa-page" id="page-cart">
-      <div class="container">
-        <h2 class="section-title"><i class="fa-solid fa-bag-shopping"></i> ตะกร้าสินค้าของคุณ</h2>
-
-        <div class="cart-page-grid">
-          <div class="cart-page-items glass-card" id="cart-page-list">
-            <!-- Dynamic Cart Table -->
-          </div>
-
-          <div class="cart-page-summary glass-card">
-            <h3>สรุปยอดคำสั่งซื้อ</h3>
-
-            <div class="cart-summary">
-              <div class="summary-row"><span>ราคารวมสินค้า</span><span id="page-cart-subtotal">฿0</span></div>
-              <div class="summary-row"><span>ค่าจัดส่ง</span><span class="free-shipping">ฟรี</span></div>
-              <div class="summary-row grand-total"><span>ราคาสุดธิ</span><span id="page-cart-grandtotal">฿0</span></div>
-            </div>
-
-            <a href="#page-checkout" class="btn btn-primary btn-glow btn-block nav-link" data-page="page-checkout">
-              <i class="fa-solid fa-credit-card"></i> ไปยังหน้าชำระเงิน (Checkout)
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 8: CHECKOUT & PAYMENT PAGE -->
-    <section class="spa-page" id="page-checkout">
-      <div class="container">
-        <div class="checkout-wrapper glass-card">
-          <h2><i class="fa-solid fa-shield-heart"></i> One-Page Checkout (ชำระเงิน)</h2>
-          <p>กรอกข้อมูลสำหรับจัดส่งและเลือกวิธีการชำระเงิน</p>
-
-          <form id="page-checkout-form" class="checkout-form">
-            <div class="form-row">
-              <div class="form-group">
-                <label>ชื่อ-นามสกุล *</label>
-                <input type="text" id="chk-name" required placeholder="สมชาย สุขเสริฐ">
-              </div>
-              <div class="form-group">
-                <label>เบอร์โทรศัพท์ *</label>
-                <input type="tel" id="chk-phone" required placeholder="08X-XXX-XXXX">
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label>ที่อยู่จัดส่งสินค้า *</label>
-              <textarea id="chk-address" rows="3" required placeholder="บ้านเลขที่, ถนน, แขวง/ตำบล, เขต/อำเภอ, จังหวัด, รหัสไปรษณีย์"></textarea>
-            </div>
-
-            <div class="form-group">
-              <label>วิธีการชำระเงิน *</label>
-              <div class="payment-options">
-                <label class="payment-card active">
-                  <input type="radio" name="chk-payment" value="qr" checked>
-                  <i class="fa-solid fa-qrcode"></i>
-                  <span>PromptPay QR</span>
-                </label>
-                <label class="payment-card">
-                  <input type="radio" name="chk-payment" value="card">
-                  <i class="fa-solid fa-credit-card"></i>
-                  <span>บัตรเครดิต</span>
-                </label>
-                <label class="payment-card">
-                  <input type="radio" name="chk-payment" value="cod">
-                  <i class="fa-solid fa-hand-holding-dollar"></i>
-                  <span>เก็บเงินปลายทาง</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="checkout-summary-mini">
-              <span>ยอดชำระสุทธิ:</span>
-              <strong id="chk-total-amount">฿0</strong>
-            </div>
-
-            <button type="submit" class="btn btn-primary btn-glow btn-block">
-              🎉 ยืนยันการสั่งซื้อและชำระเงิน
-            </button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 9: COLOR GUIDE / STYLE BLOG PAGE -->
-    <section class="spa-page" id="page-blog">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="sub-title"><i class="fa-solid fa-book"></i> COLOR GUIDE & STYLE BLOG</div>
-            <h2 class="section-title">คลังความรู้ <span class="gradient-text"> Personal Color & Fashion</span></h2>
-          </div>
-        </div>
-
-        <div class="blog-grid" id="blog-grid-container">
-          <!-- Rendered via app.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 10: COMMUNITY LOOKBOOK & SHOPPABLE PHOTOS -->
-    <section class="spa-page" id="page-lookbook">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="sub-title"><i class="fa-solid fa-camera"></i> COMMUNITY LOOKBOOK</div>
-            <h2 class="section-title">แกลเลอรีแต่งตัวจริง <span class="gradient-text">(Shoppable Photos)</span></h2>
-          </div>
-          <button class="btn btn-primary btn-glow" id="upload-look-btn">
-            <i class="fa-solid fa-cloud-arrow-up"></i> แชร์ลุคของคุณ
-          </button>
-        </div>
-
-        <div class="lookbook-grid" id="lookbook-grid-container">
-          <!-- Rendered via app.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 11: LOGIN & REGISTRATION PAGE -->
-    <section class="spa-page" id="page-auth">
-      <div class="container">
-        <div class="auth-card glass-card text-center">
-          <h2 class="section-title">เข้าสู่ระบบ / สมัครสมาชิก</h2>
-          <p>เข้าใช้งานเพื่อบันทึกผลลัพธ์ Personal Color และประวัติการสั่งซื้อ</p>
-
-          <div class="social-login-group">
-            <button class="btn btn-glass btn-block" id="google-login-btn">
-              <i class="fa-brands fa-google" style="color: #ea4335;"></i> เข้าสู่ระบบด้วย Google
-            </button>
-            <button class="btn btn-glass btn-block" id="facebook-login-btn">
-              <i class="fa-brands fa-facebook" style="color: #1877f2;"></i> เข้าสู่ระบบด้วย Facebook
-            </button>
-          </div>
-
-          <div class="auth-divider"><span>หรือใช้อีเมลของคุณ</span></div>
-
-          <form id="auth-form" class="checkout-form">
-            <div class="form-group">
-              <label>อีเมล (Email)</label>
-              <input type="email" id="auth-email" required placeholder="yourname@gmail.com">
-            </div>
-            <div class="form-group">
-              <label>รหัสผ่าน (Password)</label>
-              <input type="password" id="auth-password" required placeholder="••••••••">
-            </div>
-            <button type="submit" class="btn btn-primary btn-glow btn-block">
-              เข้าสู่ระบบ / สมัครสมาชิก
-            </button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 12: USER PROFILE & WALLET MANAGEMENT PAGE -->
-    <section class="spa-page" id="page-profile">
-      <div class="container">
-        <div class="profile-grid">
-          <div class="profile-card glass-card">
-            <div class="profile-header">
-              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80" alt="User Avatar" class="profile-avatar">
-              <div>
-                <h3 id="profile-user-name">คุณลูกค้า Coloristshop</h3>
-                <p id="profile-user-email">customer@coloristshop.com</p>
-                <div class="user-season-tag" id="profile-season-tag">Personal Color: Winter ❄️</div>
-              </div>
-            </div>
-
-            <div class="profile-menu">
-              <button class="profile-menu-item active" data-tab="tab-orders"><i class="fa-solid fa-box"></i> ประวัติสั่งซื้อ (Orders)</button>
-              <button class="profile-menu-item" data-tab="tab-addresses"><i class="fa-solid fa-location-dot"></i> ที่อยู่จัดส่ง (Addresses)</button>
-              <button class="profile-menu-item" data-tab="tab-wallet"><i class="fa-solid fa-wallet"></i> บัตรและ Wallet</button>
-            </div>
-          </div>
-
-          <div class="profile-content glass-card" id="profile-tab-content">
-            <div class="tab-pane active" id="tab-orders">
-              <h3><i class="fa-solid fa-box"></i> ประวัติคำสั่งซื้อย้อนหลัง</h3>
-              <div class="orders-list" id="profile-orders-list">
-                <!-- Rendered dynamically -->
-              </div>
-            </div>
-
-            <div class="tab-pane hidden" id="tab-addresses">
-              <h3><i class="fa-solid fa-location-dot"></i> จัดการที่อยู่จัดส่ง</h3>
-              <div class="address-box glass-card">
-                <strong>บ้านพักปัจจุบัน (Default)</strong>
-                <p>123/45 ถนนสุขุมวิท แขวงคลองเตย เขตคลองเตย กรุงเทพมหานคร 10110</p>
-              </div>
-            </div>
-
-            <div class="tab-pane hidden" id="tab-wallet">
-              <h3><i class="fa-solid fa-wallet"></i> Saved Cards / Wallet</h3>
-              <div class="card-wallet-box glass-card">
-                <i class="fa-solid fa-credit-card" style="font-size: 1.5rem; color: var(--neon-accent);"></i>
-                <span>•••• •••• •••• 4242 (Visa)</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 13 & 14: ADMIN DASHBOARD, INVENTORY & SEASON SALES ANALYTICS -->
-    <section class="spa-page" id="page-admin-dashboard">
-      <div class="container">
-        <div class="admin-wrapper glass-card" style="padding: 2.5rem;">
-          <div class="admin-header text-center" style="margin-bottom: 2.5rem;">
-            <div class="sub-title"><i class="fa-solid fa-user-shield"></i> ADMIN PORTAL & ANALYTICS</div>
-            <h2 class="section-title">ระบบจัดการหลังบ้าน <span class="gradient-text">ColoristShop Management</span></h2>
-            <p style="color: var(--text-muted);">จัดการคลังสินค้า เพิ่มรายการสินค้าใหม่ และตรวจสอบสถิตียอดขายประจำฤดูกาล</p>
-          </div>
-
-          <!-- Season Sales Analytics Summary Cards -->
-          <div class="admin-stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
-            <div class="stat-card glass-card" style="padding: 1.5rem; text-align: center; border-top: 4px solid #ff6b4a;">
-              <h4 style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;">ยอดขาย SPRING 🌸</h4>
-              <div style="font-size: 1.8rem; font-weight: 800;">฿42,500</div>
-              <span style="font-size: 0.8rem; color: #10b981;">↑ +14% ในเดือนนี้</span>
-            </div>
-            <div class="stat-card glass-card" style="padding: 1.5rem; text-align: center; border-top: 4px solid #7c5ac2;">
-              <h4 style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;">ยอดขาย SUMMER ☀️</h4>
-              <div style="font-size: 1.8rem; font-weight: 800;">฿58,900</div>
-              <span style="font-size: 0.8rem; color: #10b981;">↑ +22% ในเดือนนี้</span>
-            </div>
-            <div class="stat-card glass-card" style="padding: 1.5rem; text-align: center; border-top: 4px solid #d97706;">
-              <h4 style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;">ยอดขาย AUTUMN 🍂</h4>
-              <div style="font-size: 1.8rem; font-weight: 800;">฿36,200</div>
-              <span style="font-size: 0.8rem; color: #10b981;">↑ +8% ในเดือนนี้</span>
-            </div>
-            <div class="stat-card glass-card" style="padding: 1.5rem; text-align: center; border-top: 4px solid #00b4d8;">
-              <h4 style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;">ยอดขาย WINTER ❄️</h4>
-              <div style="font-size: 1.8rem; font-weight: 800;">฿74,800</div>
-              <span style="font-size: 0.8rem; color: #10b981;">★ ขายดีที่สุดอันดับ 1</span>
-            </div>
-          </div>
-
-          <!-- Inventory & Product CRUD Section -->
-          <div class="admin-inventory-section">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-              <h3><i class="fa-solid fa-boxes-stacked"></i> รายการสินค้าในระบบ (Inventory)</h3>
-              <button class="btn btn-primary btn-sm" id="admin-add-product-btn">
-                <i class="fa-solid fa-plus"></i> เพิ่มสินค้าใหม่
-              </button>
-            </div>
-
-            <div class="admin-table-wrapper" style="overflow-x: auto;">
-              <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
-                <thead>
-                  <tr style="border-bottom: 2px solid var(--border-glass); color: var(--text-muted);">
-                    <th style="padding: 0.8rem;">รหัสสินค้า</th>
-                    <th style="padding: 0.8rem;">ชื่อสินค้า</th>
-                    <th style="padding: 0.8rem;">หมวดหมู่</th>
-                    <th style="padding: 0.8rem;">ซีซั่นประจำตัว</th>
-                    <th style="padding: 0.8rem;">ราคา</th>
-                    <th style="padding: 0.8rem; text-align: center;">การจัดการ</th>
-                  </tr>
-                </thead>
-                <tbody id="admin-product-table-body">
-                  <!-- Rendered via app.js -->
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Toast Notification System -->
-  <div class="toast-container" id="toast-container"></div>
-
-  <!-- Footer -->
-  <footer class="main-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a href="#page-landing" class="brand-logo nav-link" data-page="page-landing">
-          <span class="brand-name">COLORIST<span class="highlight">SHOP</span></span>
+    <!-- 2. FIXED BRAND NAVIGATION -->
+    <nav class="brand-nav">
+        <a href="#hero" class="brand-nav-logo-link" id="navLogoTarget">
+            <span class="nav-logo-placeholder">COLORISTSHOP</span>
         </a>
-        <p>แพลตฟอร์มแฟชั่น E-Commerce ที่จับคู่เสื้อผ้าให้เข้ากับ Personal Color ฤดูกาลของคุณที่สุด</p>
-      </div>
-      <div class="footer-column">
-        <h4>ระบบ Single Page Application</h4>
-        <ul>
-          <li><a href="#page-landing" class="nav-link" data-page="page-landing">Landing Portal</a></li>
-          <li><a href="#page-color-quiz" class="nav-link" data-page="page-color-quiz">Color Quiz</a></li>
-          <li><a href="#page-catalog" class="nav-link" data-page="page-catalog">Catalog & Season Filter</a></li>
-          <li><a href="#page-admin-dashboard" class="nav-link" data-page="page-admin-dashboard">Admin Portal</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="container text-center">
-        <p>&copy; 2026 COLORISTSHOP PLATFORM. ALL RIGHTS RESERVED.</p>
-      </div>
-    </div>
-  </footer>
+        <a href="homepage.html" class="brand-nav-link"><i class="fa-solid fa-store"></i> <span>Explore Shop</span></a>
+    </nav>
 
-  <script src="./app.js"></script>
+    <!-- 3. HERO PINNED SECTION ("COLORISTSHOP") -->
+    <section class="hero-pin-section" id="hero">
+        <div class="brand-title-wrapper">
+            <h1 class="brand-title" id="brandTitle">COLORISTSHOP</h1>
+            <p class="brand-subtitle" id="brandSub">Discover Your True Personal Color Expression</p>
+        </div>
+
+        <div class="hero-scroll-hint" id="scrollHint">
+            <span>Scroll To Experience</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- 4. SEASONAL COLOR TRANSITION SECTIONS -->
+
+    <!-- 🌸 SECTION 1: SPRING -->
+    <section class="season-section spring-section" id="spring-section" 
+             data-bg="#e8f5e9" data-text="#1b4332">
+        <div class="season-container">
+            <div class="season-content">
+                <span class="season-tag">01 • Seasonal Tone</span>
+                <h2 class="season-heading">SPRING</h2>
+                <p class="season-description">
+                    Soft, warm, and radiant. The Spring palette brings out golden porcelain skin with lively coral tones, peach warmth, and sunny yellow luminosity.
+                </p>
+                <div class="season-palette-row">
+                    <span class="palette-swatch active" data-swatch-img="assets/spring_urban_streetwear.png" style="background: #ff6b4a;" title="Warm Coral"></span>
+                    <span class="palette-swatch" data-swatch-img="assets/spring_peach_blazer.png" style="background: #ffb703;" title="Peach Gold"></span>
+                    <span class="palette-swatch" data-swatch-img="assets/spring_hero_fashion.png" style="background: #fb8500;" title="Daffodil Yellow"></span>
+                    <span class="palette-swatch" data-swatch-img="assets/hero_mens_fashion.png" style="background: #81c784;" title="Warm Aqua"></span>
+                </div>
+                <a href="homepage.html#shop" class="btn-season-cta">Shop Spring Collection <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="season-visual-box">
+                <img src="assets/spring_urban_streetwear.png" alt="Spring Personal Color Fashion" class="season-target-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- ☀️ SECTION 2: SUMMER -->
+    <section class="season-section summer-section" id="summer-section" 
+             data-bg="#fff9c4" data-text="#92400e">
+        <div class="season-container">
+            <div class="season-content">
+                <span class="season-tag">02 • Seasonal Tone</span>
+                <h2 class="season-heading">SUMMER</h2>
+                <p class="season-description">
+                    Cool, muted, and serene. Summer tones embrace soft lavender, powder sky blue, and dusty rose hues that complement gentle cool undertones.
+                </p>
+                <div class="season-palette-row">
+                    <span class="palette-swatch active" data-swatch-img="assets/summer_lavender_dress.png" style="background: #7c5ac2;" title="Soft Lavender"></span>
+                    <span class="palette-swatch" data-swatch-img="assets/hero_womens_fashion.png" style="background: #a2d2ff;" title="Sky Blue"></span>
+                    <span class="palette-swatch" data-swatch-img="assets/summer_hero_fashion.png" style="background: #cdb4db;" title="Dusty Rose"></span>
+                    <span class="palette-swatch" data-swatch-img="assets/hero_womens.png" style="background: #b0bec5;" title="Slate Grey"></span>
+                </div>
+                <a href="homepage.html#shop" class="btn-season-cta">Shop Summer Collection <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="season-visual-box">
+                <img src="assets/summer_lavender_dress.png" alt="Summer Personal Color Fashion" class="season-target-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- 🍂 SECTION 3: AUTUMN -->
+    <section class="season-section autumn-section" id="autumn-section" 
+             data-bg="#fbe9e7" data-text="#6b2d18">
+        <div class="season-container">
+            <div class="season-content">
+                <span class="season-tag">03 • Seasonal Tone</span>
+                <h2 class="season-heading">AUTUMN</h2>
+                <p class="season-description">
+                    Deep, rich, and earthy. Autumn envelops you in warm terracotta, espresso brown, and olive green shades that reflect timeless luxury and warmth.
+                </p>
+                <div class="season-palette-row">
+                    <span class="palette-swatch active" data-swatch-img="assets/boots.png" style="background: #d97706;" title="Rich Terracotta"></span>
+                    <span class="palette-swatch" data-swatch-img="assets/autumn_hero_fashion.png" style="background: #9a3412;" title="Burnt Orange"></span>
+                    <span class="palette-swatch" data-swatch-img="assets/autumn_hero.png" style="background: #3a5a40;" title="Forest Green"></span>
+                    <span class="palette-swatch" data-swatch-img="assets/showcase_boots.png" style="background: #78350f;" title="Espresso Brown"></span>
+                </div>
+                <a href="homepage.html#shop" class="btn-season-cta">Shop Autumn Collection <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="season-visual-box">
+                <img src="assets/boots.png" alt="Autumn Personal Color Fashion" class="season-target-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- ❄️ SECTION 4: WINTER -->
+    <section class="season-section winter-section" id="winter-section" 
+             data-bg="#e0f7fa" data-text="#03045e">
+        <div class="season-container">
+            <div class="season-content">
+                <span class="season-tag">04 • Seasonal Tone</span>
+                <h2 class="season-heading">WINTER</h2>
+                <p class="season-description">
+                    Striking, vivid, and high-contrast. Winter highlights clear cool skin with intense royal blue, cyan neon, burgundy velvet, and crisp jet black.
+                </p>
+                <div class="season-palette-row">
+                    <span class="palette-swatch active" data-swatch-img="assets/jacket.png" style="background: #00b4d8;" title="Royal Cyan"></span>
+                    <span class="palette-swatch" data-swatch-img="assets/winter_hero_fashion.png" style="background: #03045e;" title="Midnight Navy"></span>
+                    <span class="palette-swatch" data-swatch-img="assets/winter_hero.png" style="background: #7209b7;" title="Fuchsia Purple"></span>
+                    <span class="palette-swatch" data-swatch-img="assets/showcase_jackets.png" style="background: #111111;" title="Jet Black"></span>
+                </div>
+                <a href="homepage.html#shop" class="btn-season-cta">Shop Winter Collection <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="season-visual-box">
+                <img src="assets/jacket.png" alt="Winter Personal Color Fashion" class="season-target-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. FOOTER & ENTER WEBSITE CTA -->
+    <footer class="catalog-cta-section">
+        <h2 class="cta-heading">พร้อมค้นหา Personal Color ประจำตัวของคุณแล้วหรือยัง?</h2>
+        <p class="cta-desc">เข้าสู่เว็บไซต์ COLORISTSHOP เพื่อสำรวจเสื้อผ้า 40 ลุคประจำฤดูกาล และทำแบบทดสอบวิเคราะห์สีผิวระบบ AI</p>
+        <a href="homepage.html" class="btn-explore-shop">เข้าสู่เว็บไซต์ (Enter Website) <i class="fa-solid fa-arrow-right"></i></a>
+    </footer>
+
+    <!-- GSAP CORE & SCROLLTRIGGER CDN SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- GSAP INTERACTIVE SCROLL ANIMATION SCRIPT -->
+    <script>
+        // Force browser to always start at the very top (0, 0) on load or refresh
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+        window.scrollTo(0, 0);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            window.scrollTo(0, 0);
+            
+            // Register GSAP ScrollTrigger Plugin
+            gsap.registerPlugin(ScrollTrigger);
+
+            // ==================================================================
+            // 1. INTRO SEQUENCE (AUTO PLAY ON LOAD)
+            // ==================================================================
+            const introTL = gsap.timeline({
+                onComplete: () => {
+                    // Remove pointer events on intro overlay once finished
+                    document.getElementById('introOverlay').style.display = 'none';
+                    initScrollInteractions();
+                }
+            });
+
+            // Step 1: "WELCOME" Fade In -> Fade Out
+            introTL.to('#welcomeText', {
+                opacity: 1,
+                y: 0,
+                duration: 1.2,
+                ease: 'power3.out'
+            })
+            .to('#welcomeText', {
+                opacity: 0,
+                y: -20,
+                duration: 0.8,
+                ease: 'power2.in',
+                delay: 0.4
+            })
+            .to('#introOverlay', {
+                opacity: 0,
+                duration: 0.6,
+                ease: 'power2.out'
+            }, '-=0.2')
+
+            // Step 2: "COLORISTSHOP" Scale-Up & Fade-In Effect
+            .to('#brandTitle', {
+                opacity: 1,
+                scale: 1,
+                duration: 1.4,
+                ease: 'power3.out'
+            }, '-=0.4')
+            .to('#brandSub', {
+                opacity: 1,
+                y: 0,
+                duration: 1.0,
+                ease: 'power2.out'
+            }, '-=0.8');
+
+
+            // ==================================================================
+            // 2. SCROLL-DRIVEN ANIMATION & SEASONAL COLOR TRANSITIONS
+            // ==================================================================
+            function initScrollInteractions() {
+
+                // 2.1 Hero Content Inertia Parallax (Title & Subtitle float up with 60fps smooth momentum)
+                gsap.to('.brand-title-wrapper', {
+                    scrollTrigger: {
+                        trigger: '#hero',
+                        start: 'top top',
+                        end: '75% top',
+                        scrub: 1.2
+                    },
+                    y: -160,
+                    opacity: 0,
+                    ease: 'none'
+                });
+
+                gsap.to('#scrollHint', {
+                    scrollTrigger: {
+                        trigger: '#hero',
+                        start: 'top top',
+                        end: '40% top',
+                        scrub: 1.0
+                    },
+                    y: -60,
+                    opacity: 0,
+                    ease: 'none'
+                });
+
+                // 2.2 Synchronized Navbar Logo Crossfade (Continuous smooth scrub transition, no sudden jumps)
+                gsap.to('#navLogoTarget .nav-logo-placeholder', {
+                    scrollTrigger: {
+                        trigger: '#hero',
+                        start: '45% top',
+                        end: '80% top',
+                        scrub: 1.0
+                    },
+                    opacity: 1,
+                    ease: 'none'
+                });
+
+                // 2.2 Seasonal Color & Typography Scroll Transitions
+                const seasonSections = document.querySelectorAll('.season-section');
+
+                seasonSections.forEach(section => {
+                    const bg = section.getAttribute('data-bg');
+                    const text = section.getAttribute('data-text');
+
+                    // Background & Text Color Shift per Season Section
+                    ScrollTrigger.create({
+                        trigger: section,
+                        start: 'top 50%',
+                        end: 'bottom 50%',
+                        onEnter: () => updatePageColors(bg, text),
+                        onEnterBack: () => updatePageColors(bg, text)
+                    });
+
+                    // Gentle Slide Up (translateY + opacity) for Titles & Content
+                    const content = section.querySelector('.season-content');
+                    const visualBox = section.querySelector('.season-visual-box');
+
+                    if (content) {
+                        gsap.from(content.children, {
+                            scrollTrigger: {
+                                trigger: section,
+                                start: 'top 65%',
+                                toggleActions: 'play none none reverse'
+                            },
+                            y: 50,
+                            opacity: 0,
+                            duration: 1.0,
+                            stagger: 0.15,
+                            ease: 'power3.out'
+                        });
+                    }
+
+                    if (visualBox) {
+                        gsap.from(visualBox, {
+                            scrollTrigger: {
+                                trigger: section,
+                                start: 'top 65%',
+                                toggleActions: 'play none none reverse'
+                            },
+                            y: 80,
+                            opacity: 0,
+                            duration: 1.2,
+                            ease: 'power3.out'
+                        });
+                    }
+                });
+            }
+
+            // 3. Interactive Palette Swatch Click -> Image Crossfade & Active Glow
+            const swatches = document.querySelectorAll('.palette-swatch');
+            swatches.forEach(swatch => {
+                swatch.addEventListener('click', () => {
+                    const parentSection = swatch.closest('.season-section');
+                    if (!parentSection) return;
+
+                    // Toggle Active Swatch Ring
+                    const siblingSwatches = parentSection.querySelectorAll('.palette-swatch');
+                    siblingSwatches.forEach(s => s.classList.remove('active'));
+                    swatch.classList.add('active');
+
+                    // Smooth Image Crossfade & Micro-Scale
+                    const targetImg = parentSection.querySelector('.season-target-img');
+                    let newImgSrc = swatch.getAttribute('data-swatch-img');
+
+                    if (targetImg && newImgSrc) {
+                        targetImg.style.opacity = '0.2';
+                        targetImg.style.transform = 'scale(0.96)';
+
+                        setTimeout(() => {
+                            targetImg.src = newImgSrc;
+                            targetImg.onerror = function() {
+                                if (!this.dataset.triedFallback) {
+                                    this.dataset.triedFallback = 'true';
+                                    this.src = newImgSrc.replace('assets/', 'images/');
+                                }
+                            };
+                            targetImg.style.opacity = '1';
+                            targetImg.style.transform = 'scale(1.0)';
+                        }, 200);
+                    }
+                });
+            });
+
+            function updatePageColors(bgColor, textColor) {
+                document.body.style.backgroundColor = bgColor;
+                document.body.style.color = textColor;
+            }
+        });
+    </script>
 </body>
 </html>
