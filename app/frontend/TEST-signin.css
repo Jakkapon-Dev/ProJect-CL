@@ -1,0 +1,177 @@
+/* รีเซ็ตค่าเริ่มต้นและตั้งค่าพื้นหลัง */
+body {
+    font-family: 'Arial', sans-serif;
+/* ปิดบรรทัดนี้เพื่อดูกรอบbody */
+    /* background-color: #f4f7f6; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 75vh;
+    margin: 0;
+}
+
+/* จัดรูปแบบกล่อง signin */
+.signin-card{
+
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    /* box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); */
+    width: 500px;
+    height: auto;
+    /* align-items: flex-start; */
+    /* box-sizing: border-box; */
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 24px;
+    color: #333;
+}
+
+.signin-card__field {
+    margin-bottom: 20px;
+}
+
+.signin-card__field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #666;
+    font-size: 14px;
+}
+
+.signin-card__field input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+/* รหัสผ่านสลับการแสดงผล */
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding: 10px;
+    padding-right: 40px; /* เว้นพื้นที่ด้านขวาเผื่อไว้ให้ปุ่มตา */
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.toggle-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 10;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333333; /* สีของเส้นขอบรูปตา (สามารถเปลี่ยนเป็นสีเทา #777 ได้ตามต้องการ) */
+}
+
+/* เอฟเฟกต์เมื่อเอาเมาส์ไปวางบนรูปตา */
+.toggle-btn:hover {
+    color: #000000; /* ทำให้เส้นขอบเข้มขึ้นเมื่อเอาเมาส์มาชี้ */
+}
+
+
+/* ปุ่มล็อกอินปกติ */
+.signin-btn {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px; 
+    background-color: #030303;
+    color: white;
+    border: 1px solid #030303; /* 💡 ใส่เส้นขอบสีเดียวกับพื้นหลังไว้ล่วงหน้า */
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-sizing: border-box;    /* ป้องกันไม่ให้ขอบปุ่มขยายจนล้นเฟรม */
+    transition: background-color 0.2s;
+}
+
+.signin-btn:hover {
+    background-color: white;
+    color: black;
+    border: #000000 solid 1px;
+}
+
+
+/* จัดวางลิงก์ด้านล่างสุด */
+.form-footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.form-footer a {
+    font-size: 13px;
+    color: black;
+    text-decoration: none;
+}
+
+.form-footer a:hover {
+    text-decoration: underline;
+}
+
+.signIn {
+    display: block;        /* เปลี่ยนจาก inline เป็น block เพื่อให้ยอมขยายความกว้าง */
+    width: 100%;           /* ขยายความกว้างให้เต็ม 100% เท่าปุ่มเข้าสู่ระบบ */
+    padding: 12px;
+    background-color: #ffffff;  /* เปลี่ยนเป็นพื้นหลังสีขาวสไตล์มินิมอลตามดีไซน์สากล */
+    color: #333333;            /* ตัวหนังสือสีเข้มตัดกับพื้นหลังขาว */
+    border: 1px solid #333333;  /* ใส่เส้นขอบสีเข้ม */
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;           /* เปิดใช้งานรูปมือชี้เวลาวางเมาส์ */
+    text-align: center;        /* จัดตัวหนังสือคำว่า สร้างบัญชี ให้อยู่กึ่งกลางปุ่ม */
+    box-sizing: border-box;    /* ป้องกันไม่ให้ขอบปุ่มขยายจนล้นเฟรม */
+    text-decoration: none;     /* ปิดเส้นใต้ข้อความ */
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* เอฟเฟกต์สลับสีเมื่อเอาเมาส์ไปวางบนปุ่มสร้างบัญชี */
+.signIn:hover {
+    background-color: #333333;  /* พื้นหลังเปลี่ยนเป็นสีเข้ม */
+    color: #ffffff;            /* ตัวหนังสือเปลี่ยนเป็นสีขาวสลับกัน */
+    text-decoration: none;     /* มั่นใจได้ว่าเส้นใต้จะไม่โผล่มาตอนเมาส์ชี้ */
+}
+
+/* จัดรูปแบบกลุ่มช่องอยู่ในระบบ */
+.remember-me-card {
+    display: flex;
+    align-items: center; /* จัดให้ช่องติ๊กและตัวหนังสืออยู่ตรงกลางระนาบเดียวกัน */
+    gap: 8px; /* เว้นระยะห่างระหว่างช่องติ๊กกับตัวหนังสือ */
+    margin-bottom: 20px; /* เว้นระยะห่างด้านล่างก่อนถึงปุ่มเข้าสู่ระบบ */
+}
+
+/* ปรับแต่งดีไซน์ช่องติ๊กและตัวหนังสือเล็กน้อย */
+.remember-me-card input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    margin: 0;
+}
+
+.remember-me-card label {
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+    user-select: none; /* ป้องกันไม่ให้เกิดแถบคลุมดำเวลาผู้ใช้กดคลิกซ้ำๆ */
+}

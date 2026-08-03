@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>หน้าเข้าสู่ระบบ</title>
+    <!-- เชื่อมโยงไฟล์ตกแต่ง CSS -->
+    <link rel="stylesheet" href="TEST-signin.css" />
+  </head>
+  <body>
+    <!-- กล่องรวมฟอร์ม signin หลัก -->
+    <div class="signin-card">
+      <h2>Sign in</h2>
+
+      <form>
+        <!-- ช่องกรอกชื่อผู้ใช้ -->
+        <div class="signin-card__field">
+          <label for="username">Username or Email</label>
+          <input
+            type="text"
+            id="username"
+            placeholder="Enter Username or Email"
+            required
+          />
+        </div>
+
+        <!-- ช่องกรอกรหัสผ่าน -->
+        <div class="signin-card__field">
+          <label for="password">Password</label>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter your password"
+              required
+            />
+            <!-- ใส่ปุ่มที่บรรจุโค้ดรูปตา SVG ลายเส้นมินิมอลไว้ด้านใน -->
+            <button type="button" id="togglePassword" class="toggle-btn">
+              <svg
+                id="eyeIcon"
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <!-- โค้ดวาดรูปตาเปิด -->
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- แทรกโค้ดชุดนี้ไว้ใต้ช่องกรอกรหัสผ่าน -->
+        <div class="remember-me-card">
+          <input type="checkbox" id="remember-me" />
+          <label for="remember-me">Keep me signed in</label>
+        </div>
+
+        <!-- ปุ่มกดล็อกอิน -->
+        <button type="submit" class="signin-btn" `>Sign in</button>
+
+        <!-- ลิงก์ช่วยเหลือด้านล่างสุด -->
+        <a href="#" class="signIn">Sign up</a>
+        <div class="form-footer">
+          <a href="#">Forgot password?</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- JavaScript เปิด-ปิดรหัสผ่าน -->
+    <script>
+      const passwordInput = document.getElementById("password");
+      const togglePasswordButton = document.getElementById("togglePassword");
+      const eyeIcon = document.getElementById("eyeIcon");
+
+      // เก็บโค้ดลายเส้นภายในของตาเปิดและตาปิดไว้สลับใช้งาน
+      const eyeOpenSvg = `
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+    `;
+      const eyeCloseSvg = `
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+        <line x1="1" y1="1" x2="23" y2="23"></line>
+    `;
+
+      togglePasswordButton.addEventListener("click", function () {
+        if (passwordInput.type === "password") {
+          passwordInput.type = "text";
+          eyeIcon.innerHTML = eyeCloseSvg; // สลับเป็นรูปตาที่มีเส้นขีดฆ่า (ปิดตา)
+        } else {
+          passwordInput.type = "password";
+          eyeIcon.innerHTML = eyeOpenSvg; // สลับกลับเป็นรูปตาปกติ (เปิดตา)
+        }
+      });
+    </script>
+  </body>
+</html>
