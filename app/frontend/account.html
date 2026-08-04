@@ -101,11 +101,6 @@
     <nav class="top-nav-bar" aria-label="Main Store Quick Navigation">
     <ul class="top-nav-list">
         <li>
-            <a href="#cart" class="nav-tab">
-                <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Cart
-            </a>
-        </li>
-        <li>
             <a href="#homepage" class="nav-tab">
                 <i class="fa-solid fa-house" aria-hidden="true"></i> Home Page
             </a>
@@ -115,13 +110,18 @@
                 <i class="fa-solid fa-shirt" aria-hidden="true"></i> Shopping
             </a>
         </li>
+        <li>
+            <a href="#cart" class="nav-tab">
+                <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Cart
+            </a>
+        </li>
     </ul>
     </nav>
 
     <!-- HISTORY GRID -->
     <aside class="history-panel" aria-label="User Outfit History Section">
     <header class="history-header">
-        <h2 class="history-title">Your History</h2>
+        <h2 class="history-title">Order History</h2>
                     
         <form class="dropdown-wrapper" onsubmit="return false;">
             <div class="dropdown-container">
@@ -157,7 +157,7 @@
     <li class="history-item">
         <article class="history-card" data-category="shoes">
             <figure class="card-img-wrapper">
-                <img src="./assets/boots.png" alt="Leather Boots รองเท้าบูทหนัง">
+                <img src="https://i.pinimg.com/736x/fe/d6/d0/fed6d0ee89dd0c501effc10c8bbcb8bf.jpg" alt="Leather Boots รองเท้าบูทหนัง">
                 <span class="color-badge autumn">Autumn</span>
             </figure>
             <div class="card-info">
@@ -171,7 +171,7 @@
     <li class="history-item">
         <article class="history-card" data-category="accessories">
             <figure class="card-img-wrapper">
-                <img src="./assets/sunglasses.png" alt="Amber Shades แว่นตากันแดด">
+                <img src="https://i.pinimg.com/1200x/03/39/15/033915824dec9fbb8afb2a86a77a1066.jpg" alt="Amber Shades แว่นตากันแดด">
                 <span class="color-badge spring">Spring</span>
             </figure>
             <div class="card-info">
@@ -185,7 +185,7 @@
     <li class="history-item">
         <article class="history-card" data-category="accessories">
             <figure class="card-img-wrapper">
-                <img src="./assets/bag.png" alt="Terracotta Tote กระเป๋าสะพาย">
+                <img src="https://i.pinimg.com/1200x/5b/cd/fc/5bcdfc4714b3e0546bc9cde1e359be07.jpg" alt="Terracotta Tote กระเป๋าสะพาย">
                 <span class="color-badge autumn">Autumn</span>
             </figure>
             <div class="card-info">
@@ -199,7 +199,7 @@
     <li class="history-item">
         <article class="history-card" data-category="shoes">
             <figure class="card-img-wrapper">
-                <img src="./assets/sneakers.png" alt="Cream Sneakers รองเท้าสนีกเกอร์">
+                <img src="https://i.pinimg.com/736x/cf/3a/ee/cf3aee130e2e928dfdc888f86fd2dc96.jpg" alt="Cream Sneakers รองเท้าสนีกเกอร์">
                 <span class="color-badge winter">Winter</span>
             </figure>
             <div class="card-info">
@@ -213,7 +213,7 @@
     <li class="history-item">
         <article class="history-card" data-category="tops">
             <figure class="card-img-wrapper">
-                <img src="./assets/hero.png" alt="Autumn Trench ชุดเดรสเทรนช์โค้ท">
+                <img src="https://i.pinimg.com/1200x/99/b7/10/99b710ebe9cf495cb158e5dc6e6a0750.jpg" alt="Autumn Trench ชุดเดรสเทรนช์โค้ท">
                 <span class="color-badge autumn">Autumn</span>
             </figure>
             <div class="card-info">
@@ -225,31 +225,176 @@
 
     </ul>
     </aside>
+
+    <!-- WALLET PANEL SECTION -->
+    <section class="wallet-panel" id="walletPanel" aria-label="User Wallet Section" style="display: none;">
+    <header class="wallet-header">
+        <h2 class="wallet-title">Your Wallet</h2>
+    </header>
+
+    <div class="wallet-content-card">
+    <!-- Left Side: Pocket & Card Graphic -->
+    <div class="wallet-graphic-container">
+    <div class="wallet-pocket-wrapper">
+    <!-- Stacked Credit Card Visual -->
+    <div class="credit-card-preview" id="cardPreview">
+        <div class="card-top-row">
+            <div class="card-chip"></div>
+            <div class="card-logo-circles">
+                <span class="circle-red"></span>
+                <span class="circle-yellow"></span>
+            </div>
+            </div>
+        <div class="card-holder-name" id="previewHolderName">Autumn Gurl</div>
+            <div class="card-number-display" id="previewCardNumber">•••• •••• •••• 3456</div>
+            <div class="card-footer-info">
+                <div class="card-expiry-group">
+                    <span class="card-label">EXPIRES</span>
+                    <span class="card-expiry-val" id="previewExpiry">09/22</span>
+                </div>
+            </div>
+            </div>
+
+            <!-- Wallet Pocket Graphic -->
+            <div class="wallet-pocket">
+            <div class="pocket-stitching"></div>
+                <div class="pocket-label">
+                    <i class="fa-solid fa-wallet" aria-hidden="true"></i> Primary Card
+                </div>
+            </div>
+            </div>
+        </div>
+
+    <!-- Right Side: Cardholder Form Details -->
+    <div class="wallet-form-container">
+    <form class="card-details-form" onsubmit="return false;">
+        <!-- Field 1: Cardholder's Name -->
+        <div class="form-group">
+        <label for="cardHolderName" class="form-label">Cardholder's Name</label>
+            <div class="input-wrapper">
+                <input type="text" id="cardHolderName" class="form-input" value="Autumn Gurl" autocomplete="off">
+            </div>
+         </div>
+
+        <!-- Field 2: Card Number with Edit -->
+        <div class="form-group">
+        <div class="field-header">
+            <label for="cardNumber" class="form-label">Card Number</label>
+                <button type="button" class="btn-edit-card" id="btnEditCard" aria-label="Edit card number">
+                    <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> edit
+                </button>
+        </div>
+        <div class="input-wrapper input-with-card-logo">
+            <div class="input-card-logo">
+                <span class="circle-red"></span>
+                <span class="circle-yellow"></span>
+            </div>
+            <input type="text" id="cardNumber" class="form-input" value="•••• •••• •••• 3456" readonly autocomplete="off">
+        </div>
+        </div>
+
+        <!-- Field 3 & 4: Expiry Date & CVV (2 Columns) -->
+        <div class="form-row-two-col">
+        <div class="form-group">
+            <label for="expiryDate" class="form-label">Expiry Date</label>
+                <div class="input-wrapper">
+                    <input type="text" id="expiryDate" class="form-input" value="09/22" placeholder="MM/YY" autocomplete="off">
+                </div>
+        </div>
+        <div class="form-group">
+            <label for="cvvNumber" class="form-label">CVV Number</label>
+                <div class="input-wrapper">
+                    <input type="password" id="cvvNumber" class="form-input" value="123" placeholder="***" autocomplete="off">
+                </div>
+        </div>
+        </div>
+
+        <!-- Save Action Button -->
+        <div class="form-actions">
+            <button type="button" class="btn-save-wallet" id="btnSaveWallet">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Save Wallet Info
+            </button>
+        </div>
+    </form>
+    </div>
+    </div>
+    </section>
+
+    <!-- WISHLIST PANEL SECTION -->
+    <section class="wishlist-panel" id="wishlistPanel" aria-label="User Wishlist Section" style="display: none;">
+    <header class="wishlist-header">
+        <h2 class="wishlist-title"><i class="fa-regular fa-heart"></i> Your Wishlist</h2>
+    </header>
+    <div class="wishlist-empty-card">
+        <i class="fa-solid fa-heart-circle-plus wishlist-empty-icon"></i>
+        <h3>Your wishlist is empty</h3>
+        <p>Explore items and save your favorite outfits here!</p>
+        <a href="#shopping" class="btn-shop-now"><i class="fa-solid fa-bag-shopping"></i> Start Shopping</a>
+    </div>
+    </section>
+
+    </section>
     </main>
     </div>
 
-    <!-- Interactive Script for Model Rotation & History Filter -->
+    <!-- Interactive Script for Navigation Tabs, Model Rotation & History Filter -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            let currentRotation = 0;
-            const characterModel = document.getElementById('characterModel');
-            const btnRotateLeft = document.getElementById('btnRotateLeft');
-            const btnRotateRight = document.getElementById('btnRotateRight');
-
-            if (btnRotateLeft && characterModel) {
-                btnRotateLeft.addEventListener('click', function() {
-                    currentRotation -= 45;
-                    characterModel.style.transform = `rotateY(${currentRotation}deg)`;
+            // Tab switching logic (History, Wallet, Wishlist)
+            function switchTab(tabName) {
+                const menuLinks = document.querySelectorAll('.menu-link');
+                menuLinks.forEach(link => {
+                    const href = link.getAttribute('href');
+                    if (href === '#' + tabName) {
+                        link.classList.add('active');
+                        link.setAttribute('aria-current', 'page');
+                    } else {
+                        link.classList.remove('active');
+                        link.removeAttribute('aria-current');
+                    }
                 });
+
+                const historyPanel = document.querySelector('.history-panel');
+                const walletPanel = document.getElementById('walletPanel');
+                const wishlistPanel = document.getElementById('wishlistPanel');
+
+                if (historyPanel) historyPanel.style.display = (tabName === 'history' ? 'flex' : 'none');
+                if (walletPanel) walletPanel.style.display = (tabName === 'wallet' ? 'flex' : 'none');
+                if (wishlistPanel) wishlistPanel.style.display = (tabName === 'wishlist' ? 'flex' : 'none');
             }
 
-            if (btnRotateRight && characterModel) {
-                btnRotateRight.addEventListener('click', function() {
-                    currentRotation += 45;
-                    characterModel.style.transform = `rotateY(${currentRotation}deg)`;
+            // Click listener for left sidebar menu links
+            document.querySelectorAll('.menu-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href && href.startsWith('#')) {
+                        const targetTab = href.substring(1);
+                        if (['history', 'wallet', 'wishlist'].includes(targetTab)) {
+                            e.preventDefault();
+                            window.location.hash = targetTab;
+                            switchTab(targetTab);
+                        }
+                    }
                 });
+            });
+
+            // Initial hash tab check
+            const initialHash = window.location.hash ? window.location.hash.substring(1) : 'history';
+            if (['history', 'wallet', 'wishlist'].includes(initialHash)) {
+                switchTab(initialHash);
+            } else {
+                switchTab('history');
             }
 
+            // Hash change event listener
+            window.addEventListener('hashchange', function() {
+                const currentHash = window.location.hash ? window.location.hash.substring(1) : 'history';
+                if (['history', 'wallet', 'wishlist'].includes(currentHash)) {
+                    switchTab(currentHash);
+                }
+            });
+
+            // History Filter logic
             const typeFilter = document.getElementById('typeFilter');
             const historyItems = document.querySelectorAll('.history-item');
 
@@ -265,6 +410,65 @@
                             item.style.display = 'none';
                         }
                     });
+                });
+            }
+
+            // Wallet card interactive editing & live preview
+            const cardHolderInput = document.getElementById('cardHolderName');
+            const cardNumberInput = document.getElementById('cardNumber');
+            const expiryDateInput = document.getElementById('expiryDate');
+            const btnEditCard = document.getElementById('btnEditCard');
+            const btnSaveWallet = document.getElementById('btnSaveWallet');
+
+            const previewHolderName = document.getElementById('previewHolderName');
+            const previewCardNumber = document.getElementById('previewCardNumber');
+            const previewExpiry = document.getElementById('previewExpiry');
+
+            if (cardHolderInput && previewHolderName) {
+                cardHolderInput.addEventListener('input', function() {
+                    previewHolderName.textContent = this.value.trim() || 'Autumn Gurl';
+                });
+            }
+
+            if (expiryDateInput && previewExpiry) {
+                expiryDateInput.addEventListener('input', function() {
+                    previewExpiry.textContent = this.value.trim() || '09/22';
+                });
+            }
+
+            if (btnEditCard && cardNumberInput) {
+                btnEditCard.addEventListener('click', function() {
+                    if (cardNumberInput.hasAttribute('readonly')) {
+                        cardNumberInput.removeAttribute('readonly');
+                        cardNumberInput.value = '5412 7512 3412 3456';
+                        cardNumberInput.focus();
+                        btnEditCard.innerHTML = '<i class="fa-solid fa-check"></i> done';
+                        if (previewCardNumber) previewCardNumber.textContent = '•••• •••• •••• 3456';
+                    } else {
+                        cardNumberInput.setAttribute('readonly', 'true');
+                        btnEditCard.innerHTML = '<i class="fa-solid fa-pen-to-square"></i> edit';
+                        const last4 = cardNumberInput.value.slice(-4) || '3456';
+                        cardNumberInput.value = '•••• •••• •••• ' + last4;
+                        if (previewCardNumber) previewCardNumber.textContent = '•••• •••• •••• ' + last4;
+                    }
+                });
+
+                cardNumberInput.addEventListener('input', function() {
+                    const cleanVal = this.value.replace(/\s+/g, '');
+                    const last4 = cleanVal.slice(-4) || '3456';
+                    if (previewCardNumber) previewCardNumber.textContent = '•••• •••• •••• ' + last4;
+                });
+            }
+
+            if (btnSaveWallet) {
+                btnSaveWallet.addEventListener('click', function() {
+                    const originalHTML = this.innerHTML;
+                    this.innerHTML = '<i class="fa-solid fa-check-double"></i> Saved!';
+                    this.style.backgroundColor = '#10B981';
+                    setTimeout(() => {
+                        this.innerHTML = originalHTML;
+                        this.style.backgroundColor = '';
+                    }, 2000);
                 });
             }
         });
