@@ -89,7 +89,7 @@
         <a href="#setting" class="footer-btn setting-btn">
             <i class="fa-solid fa-gear" aria-hidden="true"></i> Setting
         </a>
-        <a href="#signout" class="footer-btn signout-btn">
+        <a href="homepage.html" class="footer-btn signout-btn" id="signOutBtn">
             Sign out <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
         </a>
     </footer>
@@ -101,17 +101,17 @@
     <nav class="top-nav-bar" aria-label="Main Store Quick Navigation">
     <ul class="top-nav-list">
         <li>
-            <a href="#cart" class="nav-tab">
+            <a href="homepage.html#cart" class="nav-tab">
                 <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Cart
             </a>
         </li>
         <li>
-            <a href="#homepage" class="nav-tab">
+            <a href="homepage.html" class="nav-tab">
                 <i class="fa-solid fa-house" aria-hidden="true"></i> Home Page
             </a>
         </li>
         <li>
-            <a href="#shopping" class="nav-tab">
+            <a href="homepage.html#shop" class="nav-tab">
                 <i class="fa-solid fa-shirt" aria-hidden="true"></i> Shopping
             </a>
         </li>
@@ -265,6 +265,38 @@
                             item.style.display = 'none';
                         }
                     });
+                });
+            }
+
+            // แสดงชื่อผู้ใช้และสิทธิ์การใช้งาน (Role) ที่ล็อกอินจาก LocalStorage (ถ้ามี)
+            const userNameEl = document.querySelector('.user-name');
+            const savedName = localStorage.getItem('userName');
+            const savedRole = localStorage.getItem('userRole');
+
+            if (userNameEl && savedName) {
+                userNameEl.textContent = savedName;
+                if (savedRole === 'admin') {
+                    const adminBadge = document.createElement('span');
+                    adminBadge.className = 'tone-tag';
+                    adminBadge.style.background = '#e74c3c';
+                    adminBadge.style.color = '#fff';
+                    adminBadge.style.marginLeft = '8px';
+                    adminBadge.style.fontSize = '0.75rem';
+                    adminBadge.textContent = '👑 Admin';
+                    userNameEl.appendChild(adminBadge);
+                }
+            }
+
+            // จัดการปุ่ม Sign out
+            const signOutBtn = document.getElementById('signOutBtn') || document.querySelector('.signout-btn');
+            if (signOutBtn) {
+                signOutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('isLoggedIn');
+                    localStorage.removeItem('userName');
+                    localStorage.removeItem('userRole');
+                    localStorage.removeItem('userId');
+                    window.location.href = 'homepage.html';
                 });
             }
         });

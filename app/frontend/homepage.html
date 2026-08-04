@@ -44,7 +44,7 @@
             <div class="nav-utilities">
                 <a href="#cart" class="nav-link"><i class="fa-solid fa-bag-shopping"></i> ตะกร้า (<span id="cart-count">0</span>)</a>
                 <div id="userAuthContainer">
-                    <button class="btn-header-login" id="openAuthBtn"><i class="fa-regular fa-user"></i> เข้าสู่ระบบ / สมัครสมาชิก</button>
+                    <a href="TEST-signin.html" class="btn-header-login" id="openAuthBtn"><i class="fa-regular fa-user"></i> เข้าสู่ระบบ / สมัครสมาชิก</a>
                 </div>
                 <button class="mobile-menu-toggle" id="mobileMenuToggle">
                     <span></span><span></span><span></span>
@@ -335,7 +335,7 @@
         <div class="journal-articles-grid" id="journal-articles">
             <article class="article-card">
                 <div class="article-img-box">
-                    <img src="assets/spring/spring_1.jpeg" onerror="this.onerror=null; this.src='assets/spring_1.jpeg';" alt="Spring Personal Color Guide">
+                    <img src="images/tops/spring/spring-top-01.png" onerror="this.onerror=null; this.src='assets/spring_1.jpeg';" alt="Spring Personal Color Guide">
                     <span class="article-tag spring">🌸 Spring Guide</span>
                 </div>
                 <div class="article-info">
@@ -347,7 +347,7 @@
 
             <article class="article-card">
                 <div class="article-img-box">
-                    <img src="assets/summer/summer_1.jpeg" onerror="this.onerror=null; this.src='assets/summer_1.jpeg';" alt="Summer Personal Color Guide">
+                    <img src="images/tops/summer/summer-top-01.png" onerror="this.onerror=null; this.src='assets/summer_1.jpeg';" alt="Summer Personal Color Guide">
                     <span class="article-tag summer">☀️ Summer Guide</span>
                 </div>
                 <div class="article-info">
@@ -359,7 +359,7 @@
 
             <article class="article-card">
                 <div class="article-img-box">
-                    <img src="assets/autumn/autumn_1.jpeg" onerror="this.onerror=null; this.src='assets/autumn_1.jpeg';" alt="Autumn & Winter Style Guide">
+                    <img src="images/tops/autumn/autumn-top-01.png" onerror="this.onerror=null; this.src='assets/autumn_1.jpeg';" alt="Autumn & Winter Style Guide">
                     <span class="article-tag autumn">🍂 Autumn & Winter</span>
                 </div>
                 <div class="article-info">
@@ -956,6 +956,29 @@
                 });
 
                 setTimeout(() => { ScrollTrigger.refresh(); }, 500);
+            }
+
+            // Auth State Check for Header
+            const userAuthContainer = document.getElementById('userAuthContainer');
+            if (userAuthContainer) {
+                const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+                const userName = localStorage.getItem('userName') || 'Autumn Gurll';
+                const userAvatar = localStorage.getItem('userAvatar') || 'https://i.pinimg.com/736x/9d/16/4e/9d164e4e074d11ce4de0a508914537a8.jpg';
+
+                if (isLoggedIn) {
+                    userAuthContainer.innerHTML = `
+                        <a href="account.html" class="btn-header-user" title="เข้าสู่หน้าบัญชีผู้ใช้">
+                            <img src="${userAvatar}" alt="${userName}" class="header-user-avatar" onerror="this.onerror=null; this.src='assets/autumn/autumn_1.jpeg';">
+                            <span>${userName}</span>
+                        </a>
+                    `;
+                } else {
+                    userAuthContainer.innerHTML = `
+                        <a href="TEST-signin.html" class="btn-header-login" id="openAuthBtn">
+                            <i class="fa-regular fa-user"></i> เข้าสู่ระบบ / สมัครสมาชิก
+                        </a>
+                    `;
+                }
             }
         }
     </script>
