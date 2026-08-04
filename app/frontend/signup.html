@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="signup.css">
+    <title>ColoristShop-signup</title>
+</head>
+<body>
+    <!--Navbar-->
+    <nav class="navbar">
+        <div class="navbar--container">
+            <div class="navbar--container--left">
+                <a href="#" class="navbar--logo">logo</a>
+                <a href="#" class="navbar--signup">sign up</a>
+            </div>
+            <div class="navbar--container--right">
+                <a href="#" class="navbar--link">Home</a>
+                <a href="#" class="navbar--link">Sign In</a>
+            </div>
+        </div>
+    </nav>
+
+    <!--Sign up-->
+    <main class="signup">
+        <div class="signup--card">
+            <header class="signup--header">
+                <h1 class="signup--title">Welcome to ColoristShop</h1>
+                <p class="signup--subtitle">Create your account for mix&match your style</p>
+            </header>
+
+        <form action="" class="signup--form">
+
+            <div class="signup--field">
+                <label for="email" class="signup--label">Email</label>
+                <input type="email" id="email" name="email" class="signup--input" required>
+            </div>
+
+            <div class="signup--field">
+                <label for="password-signup" class="signup--label">Password</label>
+                <input type="password" name="password-signup" id="password-signup" class="signup--input" required>
+            </div>
+
+            <div class="signup--field">
+                <label for="phone-number" class="signup--label">Phone</label>
+                <input type="tel" id="phone-number" name="phone-number" class="signup--input">
+            </div>
+
+            <div class="signup--field">
+                <label for="postcode" class="signup--label">Post Code</label>
+                <input type="text" id="postcode" name="postcode" class="signup--label">
+            </div>
+
+            <div class="signup--field">
+                <label for="birth" class="signup--label">Birthday</label>
+                <input type="date" name="birth" id="birth" class="signup--label">
+            </div>
+            
+            <div class="signup--field">
+                <span class="signup--label">Gender</span>
+                <div class="signup__radio-group">
+                    <label class="signup__radio-label">
+                        <input type="radio" name="gender" id="gender-female" value="female" class="signup__radio">
+                            Female
+                    </label>
+                    <label class="signup__radio-label">
+                        <input type="radio" name="gender" id="gender-male" value="male" class="signup__radio">
+                            Male
+                    </label>
+                </div>
+            </div>
+            <button type="submit" class="signup__button">Continue</button>
+        </form>
+        <div>
+            <span class="signup__footer-text">Already have an account?</span>
+            <a href="#" class="signup__footer-link">Sign In</a>
+        </div>
+        </div>
+    </main>
+</body>
+</html>
