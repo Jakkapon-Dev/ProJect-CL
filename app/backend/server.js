@@ -334,6 +334,28 @@ const handleQuizAnalyze = (req, res) => {
 app.post('/api/personal-color/analyze', handleQuizAnalyze);
 app.post('/api/quiz/analyze', handleQuizAnalyze);
 
+// Helper to load users from JSON data
+const getUsersData = () => {
+  const filePath = path.join(__dirname, 'data', 'users.json');
+  if (!fs.existsSync(filePath)) {
+    const defaultUsers = [
+      {
+        user_id: "admin",
+        username: "admin",
+        email: "admin@coloristshop.com",
+        password: "123456",
+        full_name: "System Administrator",
+        role: "admin",
+        profile_img: "https://i.pinimg.com/736x/9d/16/4e/9d164e4e074d11ce4de0a508914537a8.jpg"
+      }
+    ];
+    fs.writeFileSync(filePath, JSON.stringify(defaultUsers, null, 2));
+    return defaultUsers;
+  }
+  const data = fs.readFileSync(filePath, 'utf8');
+  return JSON.parse(data);
+};
+
 // GET /api/blogs
 app.get('/api/blogs', (req, res) => {
   res.json({ success: true, count: BLOGS.length, data: BLOGS });
@@ -342,6 +364,46 @@ app.get('/api/blogs', (req, res) => {
 // GET /api/lookbooks
 app.get('/api/lookbooks', (req, res) => {
   res.json({ success: true, count: LOOKBOOKS.length, data: LOOKBOOKS });
+});
+
+// POST /api/auth/login - Authentication endpoint
+app.post('/api/auth/login', (req, res) => {
+  try {
+    const { username, password } = req.body;
+    if (!username || !password) {
+      return res.status(400).json({ success: false, message: 'กรุณากรอก Username/Email และ Password' });
+    }
+
+    const users = getUsersData();
+    const user = users.find(u => 
+      (u.username === username || u.email === username || u.user_id === username) && 
+      u.password === password
+    );
+
+    if (!user) {
+      return res.status(401).json({ success: false, message: 'Username หรือ Password ไม่ถูกต้อง' });
+    }
+
+    // Return user info excluding raw password
+    const { password: _, ...userSafe } = user;
+    res.json({
+      success: true,
+      message: 'เข้าสู่ระบบสำเร็จ',
+      user: userSafe
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+// GET /api/users - List users (Admin/Dev endpoint)
+app.get('/api/users', (req, res) => {
+  try {
+    const users = getUsersData().map(({ password, ...u }) => u);
+    res.json({ success: true, count: users.length, data: users });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
 });
 
 app.listen(PORT, () => {

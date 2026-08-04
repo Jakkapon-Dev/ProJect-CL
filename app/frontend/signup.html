@@ -11,12 +11,12 @@
     <nav class="navbar">
         <div class="navbar--container">
             <div class="navbar--container--left">
-                <a href="#" class="navbar--logo">logo</a>
-                <a href="#" class="navbar--signup">sign up</a>
+                <a href="homepage.html" class="navbar--logo">COLORIST<span>SHOP.</span></a>
+                <a href="signup.html" class="navbar--signup">sign up</a>
             </div>
             <div class="navbar--container--right">
-                <a href="#" class="navbar--link">Home</a>
-                <a href="#" class="navbar--link">Sign In</a>
+                <a href="homepage.html" class="navbar--link">Home</a>
+                <a href="TEST-signin.html" class="navbar--link">Sign In</a>
             </div>
         </div>
     </nav>
@@ -33,34 +33,34 @@
 
             <div class="signup--field">
                 <label for="email" class="signup--label">Email</label>
-                <input type="email" id="email" name="email" class="signup--input" required>
+                <input type="email" id="email" name="email" class="signup--input" required placeholder="Enter your email">
             </div>
 
             <div class="signup--field">
                 <label for="password-signup" class="signup--label">Password</label>
-                <input type="password" name="password-signup" id="password-signup" class="signup--input" required>
+                <input type="password" name="password-signup" id="password-signup" class="signup--input" required placeholder="Enter password">
             </div>
 
             <div class="signup--field">
                 <label for="phone-number" class="signup--label">Phone</label>
-                <input type="tel" id="phone-number" name="phone-number" class="signup--input">
+                <input type="tel" id="phone-number" name="phone-number" class="signup--input" placeholder="08x-xxx-xxxx">
             </div>
 
             <div class="signup--field">
                 <label for="postcode" class="signup--label">Post Code</label>
-                <input type="text" id="postcode" name="postcode" class="signup--label">
+                <input type="text" id="postcode" name="postcode" class="signup--input" placeholder="10xxx">
             </div>
 
             <div class="signup--field">
                 <label for="birth" class="signup--label">Birthday</label>
-                <input type="date" name="birth" id="birth" class="signup--label">
+                <input type="date" name="birth" id="birth" class="signup--input">
             </div>
             
             <div class="signup--field">
                 <span class="signup--label">Gender</span>
                 <div class="signup__radio-group">
                     <label class="signup__radio-label">
-                        <input type="radio" name="gender" id="gender-female" value="female" class="signup__radio">
+                        <input type="radio" name="gender" id="gender-female" value="female" class="signup__radio" checked>
                             Female
                     </label>
                     <label class="signup__radio-label">
@@ -71,11 +71,33 @@
             </div>
             <button type="submit" class="signup__button">Continue</button>
         </form>
-        <div>
+        <div style="margin-top: 15px;">
             <span class="signup__footer-text">Already have an account?</span>
-            <a href="#" class="signup__footer-link">Sign In</a>
+            <a href="TEST-signin.html" class="signup__footer-link">Sign In</a>
         </div>
         </div>
     </main>
+
+    <!-- Sign up form submission script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const signupForm = document.querySelector('.signup--form');
+            if (signupForm) {
+                signupForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const emailInput = document.getElementById('email');
+                    const emailVal = emailInput ? emailInput.value.trim() : '';
+                    const nameVal = emailVal ? emailVal.split('@')[0] : 'New Member';
+
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('userName', nameVal);
+                    localStorage.setItem('userRole', 'customer');
+
+                    alert('🎉 สมัครสมาชิกสำเร็จ! ยินดีต้อนรับเข้าสู่ ColoristShop');
+                    window.location.href = 'account.html';
+                });
+            }
+        });
+    </script>
 </body>
 </html>
