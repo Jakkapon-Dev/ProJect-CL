@@ -62,17 +62,20 @@
         </div>
 
         <!-- ปุ่มกดล็อกอิน -->
-        <button type="submit" class="signin-btn" `>Sign in</button>
+        <button type="submit" class="signin-btn">Sign in</button>
 
         <!-- ลิงก์ช่วยเหลือด้านล่างสุด -->
-        <a href="#" class="signIn">Sign up</a>
+        <a href="signup.html" class="signIn">Sign up</a>
         <div class="form-footer">
           <a href="#">Forgot password?</a>
+        </div>
+        <div style="margin-top: 15px; text-align: center;">
+          <a href="homepage.html" style="color: #666; font-size: 0.85rem; text-decoration: none;">← กลับสู่หน้าหลัก (Homepage)</a>
         </div>
       </form>
     </div>
 
-    <!-- JavaScript เปิด-ปิดรหัสผ่าน -->
+    <!-- JavaScript เปิด-ปิดรหัสผ่าน และจำลองการล็อกอิน -->
     <script>
       const passwordInput = document.getElementById("password");
       const togglePasswordButton = document.getElementById("togglePassword");
@@ -89,15 +92,76 @@
         <line x1="1" y1="1" x2="23" y2="23"></line>
     `;
 
-      togglePasswordButton.addEventListener("click", function () {
-        if (passwordInput.type === "password") {
-          passwordInput.type = "text";
-          eyeIcon.innerHTML = eyeCloseSvg; // สลับเป็นรูปตาที่มีเส้นขีดฆ่า (ปิดตา)
-        } else {
-          passwordInput.type = "password";
-          eyeIcon.innerHTML = eyeOpenSvg; // สลับกลับเป็นรูปตาปกติ (เปิดตา)
-        }
-      });
+      if (togglePasswordButton && passwordInput && eyeIcon) {
+        togglePasswordButton.addEventListener("click", function () {
+          if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            eyeIcon.innerHTML = eyeCloseSvg;
+          } else {
+            passwordInput.type = "password";
+            eyeIcon.innerHTML = eyeOpenSvg;
+          }
+        });
+      }
+
+      // จัดการการส่งฟอร์มเข้าสู่ระบบ (Sign In)
+      const signinForm = document.querySelector(".signin-card form");
+      if (signinForm) {
+        signinForm.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const usernameInput = document.getElementById("username");
+          const passwordInput = document.getElementById("password");
+
+          const userVal = usernameInput ? usernameInput.value.trim() : "";
+          const passVal = passwordInput ? passwordInput.value.trim() : "";
+
+          if (!userVal || !passVal) {
+            alert("กรุณากรอก Username/Email และ Password");
+            return;
+          }
+
+          // พยายามเรียก API Backend เพื่อตรวจสอบบัญชีผู้ใช้
+          try {
+            const response = await fetch("http://localhost:5000/api/auth/login", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ username: userVal, password: passVal })
+            });
+            const result = await response.json();
+
+            if (result.success) {
+              localStorage.setItem("isLoggedIn", "true");
+              localStorage.setItem("userName", result.user.full_name || result.user.username);
+              localStorage.setItem("userRole", result.user.role || "customer");
+              localStorage.setItem("userId", result.user.user_id);
+              window.location.href = "account.html";
+              return;
+            } else {
+              alert(result.message || "Username หรือ Password ไม่ถูกต้อง");
+              return;
+            }
+          } catch (err) {
+            // กรณี Backend ไม่ได้เปิดรุกการทำงาน (Offline Fallback)
+            if (userVal.toLowerCase() === "admin") {
+              if (passVal === "123456") {
+                localStorage.setItem("isLoggedIn", "true");
+                localStorage.setItem("userName", "System Administrator (Admin)");
+                localStorage.setItem("userRole", "admin");
+                localStorage.setItem("userId", "admin");
+                window.location.href = "account.html";
+              } else {
+                alert("รหัสผ่านสำหรับ Admin ไม่ถูกต้อง");
+              }
+            } else {
+              // ผู้ใช้ทั่วไป
+              localStorage.setItem("isLoggedIn", "true");
+              localStorage.setItem("userName", userVal || "Autumn Gurll");
+              localStorage.setItem("userRole", "customer");
+              window.location.href = "account.html";
+            }
+          }
+        });
+      }
     </script>
   </body>
 </html>

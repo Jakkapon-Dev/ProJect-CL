@@ -153,3 +153,12 @@ INSERT INTO `categories` (`category_id`, `name_th`, `name_en`, `slug`) VALUES
 (2, 'รองเท้า', 'Footwear', 'footwear'),
 (3, 'เครื่องประดับ & แอคเซสเซอรี', 'Accessories', 'accessories')
 ON DUPLICATE KEY UPDATE `slug`=`slug`;
+
+-- ------------------------------------------------------------
+-- INITIAL USERS SEED DATA (Admin & Default Customer)
+-- ------------------------------------------------------------
+INSERT INTO `users` (`user_id`, `email`, `password_hash`, `full_name`, `role`, `profile_img`) VALUES
+('admin', 'admin@coloristshop.com', '123456', 'System Administrator', 'admin', 'https://i.pinimg.com/736x/9d/16/4e/9d164e4e074d11ce4de0a508914537a8.jpg'),
+('user-01', 'autumn@example.com', '123456', 'Autumn Gurll', 'customer', 'https://i.pinimg.com/736x/9d/16/4e/9d164e4e074d11ce4de0a508914537a8.jpg')
+ON DUPLICATE KEY UPDATE `full_name`=`full_name`;
+

@@ -1,0 +1,22 @@
+[
+  {
+    "user_id": "admin",
+    "username": "admin",
+    "email": "admin@coloristshop.com",
+    "password": "123456",
+    "full_name": "System Administrator",
+    "role": "admin",
+    "profile_img": "https://i.pinimg.com/736x/9d/16/4e/9d164e4e074d11ce4de0a508914537a8.jpg",
+    "created_at": "2026-08-04T00:00:00.000Z"
+  },
+  {
+    "user_id": "user-01",
+    "username": "Autumn Gurll",
+    "email": "autumn@example.com",
+    "password": "123456",
+    "full_name": "Autumn Gurll",
+    "role": "customer",
+    "profile_img": "https://i.pinimg.com/736x/9d/16/4e/9d164e4e074d11ce4de0a508914537a8.jpg",
+    "created_at": "2026-08-04T00:00:00.000Z"
+  }
+]
