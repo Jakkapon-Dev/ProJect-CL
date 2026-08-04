@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Page - ColoristShop</title>
+    <meta name="description" content="หน้าบัญชีผู้ใช้ และโมเดลจำลองแฟชั่น Personal Color | ColoristShop">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Account Stylesheet -->
+    <link rel="stylesheet" href="account.css">
+</head>
+<body>
+    <div class="page-wrapper">
+    <main class="account-container">
+    <!-- LEFT SIDEBAR (PROFILE & MENU) -->
+    <aside class="sidebar-panel" aria-label="User Profile and Sidebar Navigation">
+    <!-- User Profile -->
+    <header class="profile-details">
+        <div class="general">
+            <figure class="profile-avatar-container">
+            <div class="image-profile-ring">
+                <img src="https://i.pinimg.com/736x/9d/16/4e/9d164e4e074d11ce4de0a508914537a8.jpg" alt="Autumn Girl profile" class="image-profile" onerror="this.onerror=null;">
+            </div>
+            </figure>
+        <h1 class="user-name">Autumn Gurll</h1>
+        <address class="user-contact">
+            <p class="user-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bangkok, Thailand</p>
+            <p class="user-tel"><i class="fa-solid fa-phone" aria-hidden="true"></i> Tel. 09x-xxxxxxx </p>
+        </address>
+        </div>
+
+    <!-- Insight Details Box -->
+    <section class="insight" aria-label="User Insights and Personal Color">
+        <div class="insight-header">
+            <span class="gender-icon" aria-hidden="true"><i class="fa-solid fa-venus"></i></span>
+            <span class="gender-text">Women</span>
+        </div>
+    <dl class="insight-details">
+        <div class="insight-row">
+            <dt class="insight-label">Height :</dt>
+            <dd class="insight-value">165 cm</dd>
+        </div>
+        <div class="insight-row">
+            <dt class="insight-label">Weight :</dt>
+            <dd class="insight-value">50 kg</dd>
+        </div>
+        <div class="insight-row highlight-tone">
+            <dt class="insight-label">Color tone :</dt>
+            <dd class="insight-value"><span class="tone-tag">Autumn</span></dd>
+        </div>
+    </dl>
+    </section>
+    </header>
+
+    <!-- Left Navigation Menu -->
+    <nav class="menu-nav" aria-label="Account Navigation">
+    <ul class="menu-list">
+        <li>
+            <a href="#history" class="menu-link active" aria-current="page">
+                <span class="menu-label"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>Order History</span>
+                <i class="fa-solid fa-arrow-right arrow-icon" aria-hidden="true"></i>
+            </a>
+        </li>
+        <li>
+            <a href="#wallet" class="menu-link">
+                <span class="menu-label"><i class="fa-solid fa-wallet" aria-hidden="true"></i> Your Wallet</span>
+                <i class="fa-solid fa-arrow-right arrow-icon" aria-hidden="true"></i>
+            </a>
+        </li>
+        <li>
+            <a href="#wishlist" class="menu-link">
+                <span class="menu-label"><i class="fa-regular fa-heart" aria-hidden="true"></i> Wishlist</span>
+                <i class="fa-solid fa-arrow-right arrow-icon" aria-hidden="true"></i>
+            </a>
+        </li>
+    </ul>
+    </nav>
+
+    <!-- Sidebar Footer Actions -->
+    <footer class="sidebar-footer">
+        <a href="#setting" class="footer-btn setting-btn">
+            <i class="fa-solid fa-gear" aria-hidden="true"></i> Setting
+        </a>
+        <a href="#signout" class="footer-btn signout-btn">
+            Sign out <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+        </a>
+    </footer>
+    </aside>
+
+    <!-- MODEL ANIMATION -->
+    <section class="model-panel" aria-label="3D Model Viewer Section">
+    <!-- Top Navigation Bar -->
+    <nav class="top-nav-bar" aria-label="Main Store Quick Navigation">
+    <ul class="top-nav-list">
+        <li>
+            <a href="#cart" class="nav-tab">
+                <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Cart
+            </a>
+        </li>
+        <li>
+            <a href="#homepage" class="nav-tab">
+                <i class="fa-solid fa-house" aria-hidden="true"></i> Home Page
+            </a>
+        </li>
+        <li>
+            <a href="#shopping" class="nav-tab">
+                <i class="fa-solid fa-shirt" aria-hidden="true"></i> Shopping
+            </a>
+        </li>
+    </ul>
+    </nav>
+
+    <!-- HISTORY GRID -->
+    <aside class="history-panel" aria-label="User Outfit History Section">
+    <header class="history-header">
+        <h2 class="history-title">Your History</h2>
+                    
+        <form class="dropdown-wrapper" onsubmit="return false;">
+            <div class="dropdown-container">
+                <label for="typeFilter" class="sr-only">เลือกประเภทประวัติสินค้า</label>
+                <select id="typeFilter" class="dropdown-select">
+                    <option value="all">Type</option>
+                    <option value="tops">Tops & Jackets</option>
+                    <option value="shoes">Shoes</option>
+                    <option value="accessories">Accessories</option>
+                </select>
+                <i class="fa-solid fa-arrow-down select-arrow" aria-hidden="true"></i>
+            </div>
+        </form>
+    </header>
+
+    <!-- Item Grid -->
+    <ul class="history-grid" id="historyGrid">
+    <!-- Item 1 -->
+    <li class="history-item">
+        <article class="history-card" data-category="tops">
+            <figure class="card-img-wrapper">
+                <img src="https://i.pinimg.com/736x/cc/f3/6e/ccf36e735a4c1df72e270f53b05b01a4.jpg" alt="Earthy Jacket สินค้าเสื้อแจ็คเก็ต">
+                <span class="color-badge autumn">Autumn</span>
+            </figure>
+            <div class="card-info">
+                <h3>Earthy Jacket</h3>
+                <time datetime="2026-08-02" class="card-date">02 Aug 2026</time>
+            </div>
+        </article>
+    </li>
+
+    <!-- Item 2 -->
+    <li class="history-item">
+        <article class="history-card" data-category="shoes">
+            <figure class="card-img-wrapper">
+                <img src="./assets/boots.png" alt="Leather Boots รองเท้าบูทหนัง">
+                <span class="color-badge autumn">Autumn</span>
+            </figure>
+            <div class="card-info">
+                <h3>Leather Boots</h3>
+                <time datetime="2026-08-01" class="card-date">01 Aug 2026</time>
+            </div>
+        </article>
+    </li>
+
+    <!-- Item 3 -->
+    <li class="history-item">
+        <article class="history-card" data-category="accessories">
+            <figure class="card-img-wrapper">
+                <img src="./assets/sunglasses.png" alt="Amber Shades แว่นตากันแดด">
+                <span class="color-badge spring">Spring</span>
+            </figure>
+            <div class="card-info">
+                <h3>Amber Shades</h3>
+                <time datetime="2026-07-30" class="card-date">30 Jul 2026</time>
+            </div>
+        </article>
+    </li>
+
+    <!-- Item 4 -->
+    <li class="history-item">
+        <article class="history-card" data-category="accessories">
+            <figure class="card-img-wrapper">
+                <img src="./assets/bag.png" alt="Terracotta Tote กระเป๋าสะพาย">
+                <span class="color-badge autumn">Autumn</span>
+            </figure>
+            <div class="card-info">
+                <h3>Terracotta Tote</h3>
+                <time datetime="2026-07-28" class="card-date">28 Jul 2026</time>
+            </div>
+        </article>
+    </li>
+
+    <!-- Item 5 -->
+    <li class="history-item">
+        <article class="history-card" data-category="shoes">
+            <figure class="card-img-wrapper">
+                <img src="./assets/sneakers.png" alt="Cream Sneakers รองเท้าสนีกเกอร์">
+                <span class="color-badge winter">Winter</span>
+            </figure>
+            <div class="card-info">
+                <h3>Cream Sneakers</h3>
+                <time datetime="2026-07-25" class="card-date">25 Jul 2026</time>
+            </div>
+        </article>
+    </li>
+
+    <!-- Item 6 -->
+    <li class="history-item">
+        <article class="history-card" data-category="tops">
+            <figure class="card-img-wrapper">
+                <img src="./assets/hero.png" alt="Autumn Trench ชุดเดรสเทรนช์โค้ท">
+                <span class="color-badge autumn">Autumn</span>
+            </figure>
+            <div class="card-info">
+                <h3>Autumn Trench</h3>
+                <time datetime="2026-07-20" class="card-date">20 Jul 2026</time>
+            </div>
+        </article>
+    </li>
+
+    </ul>
+    </aside>
+    </main>
+    </div>
+
+    <!-- Interactive Script for Model Rotation & History Filter -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let currentRotation = 0;
+            const characterModel = document.getElementById('characterModel');
+            const btnRotateLeft = document.getElementById('btnRotateLeft');
+            const btnRotateRight = document.getElementById('btnRotateRight');
+
+            if (btnRotateLeft && characterModel) {
+                btnRotateLeft.addEventListener('click', function() {
+                    currentRotation -= 45;
+                    characterModel.style.transform = `rotateY(${currentRotation}deg)`;
+                });
+            }
+
+            if (btnRotateRight && characterModel) {
+                btnRotateRight.addEventListener('click', function() {
+                    currentRotation += 45;
+                    characterModel.style.transform = `rotateY(${currentRotation}deg)`;
+                });
+            }
+
+            const typeFilter = document.getElementById('typeFilter');
+            const historyItems = document.querySelectorAll('.history-item');
+
+            if (typeFilter) {
+                typeFilter.addEventListener('change', function() {
+                    const selectedVal = this.value;
+                    historyItems.forEach(item => {
+                        const card = item.querySelector('.history-card');
+                        if (selectedVal === 'all' || (card && card.dataset.category === selectedVal)) {
+                            item.style.display = 'block';
+                            item.style.animation = 'fadeIn 0.4s ease forwards';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
