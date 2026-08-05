@@ -1,1082 +1,2663 @@
 [
   {
-    "id": "prod-sp-f1",
-    "name": "Peach Crewneck T-Shirt",
-    "category": "clothing",
-    "gender": "women",
+    "id": "prod-spring-bags",
+    "name": "Colorist Spring Canvas Crossbody Bag",
+    "category": "accessories",
+    "itemType": "bags",
+    "gender": "unisex",
     "targetSeason": "spring",
-    "targetSubSeason": "light_spring",
-    "colorTone": "warm",
-    "colorHex": "#FFB703",
-    "price": 1290,
-    "rating": 4.9,
-    "reviewsCount": 42,
-    "image": "images/tops/spring/t-shirt/Peach_crewneck_t-shirt_flat_lay_202608032130.jpeg",
-    "description": "เสื้อยืดคอกลมผ้าฝ้ายพรีเมียมสีส้มพีชละมุน ออกแบบสไตล์ Light Spring ช่วยขับเน้นผิวพรรณโทนอุ่นให้สว่างใสเปล่งประกาย",
-    "isNew": true,
-    "isBestSeller": true,
-    "colors": [
-      {
-        "name": "Soft Peach",
-        "hex": "#FFB703"
-      },
-      {
-        "name": "Warm Cream",
-        "hex": "#FFF8E7"
-      }
-    ]
-  },
-  {
-    "id": "prod-sp-f2",
-    "name": "Vibrant Coral Orange T-Shirt",
-    "category": "clothing",
-    "gender": "women",
-    "targetSeason": "spring",
-    "targetSubSeason": "warm_spring",
-    "colorTone": "warm",
-    "colorHex": "#FF6B4A",
-    "price": 1290,
-    "rating": 4.8,
-    "reviewsCount": 35,
-    "image": "images/tops/spring/t-shirt/Crewneck_t-shirt_solid_coral_orange_202608032130.jpeg",
-    "description": "เสื้อยืดสีส้มคอรัลสดใส เพิ่มความมั่นใจและชีวิตชีวาแมตช์คู่เครื่องประดับทองได้อย่างสมบูรณ์แบบ",
-    "isNew": true,
-    "isBestSeller": true,
-    "colors": [
-      {
-        "name": "Coral Orange",
-        "hex": "#FF6B4A"
-      },
-      {
-        "name": "Apricot Glow",
-        "hex": "#FB8500"
-      }
-    ]
-  },
-  {
-    "id": "prod-sp-f3",
-    "name": "Sunny Gold Zipped Jacket",
-    "category": "clothing",
-    "gender": "women",
-    "targetSeason": "spring",
-    "targetSubSeason": "clear_spring",
-    "colorTone": "vivid",
-    "colorHex": "#FB8500",
-    "price": 2590,
-    "rating": 5.0,
-    "reviewsCount": 28,
-    "image": "images/tops/spring/Zipped_jacket_on/Zipped_jacket_solid_sunny_gold_202608032132.jpeg",
-    "description": "แจ็กเก็ตซิปหน้าสีเหลืองทอง Sunny Gold สดจัด คอนทราสต์สว่างคม ขับเน้นลุคสาวเปรี้ยวทรงเสน่ห์ประทับใจทุกสายตา",
-    "isNew": true,
-    "isBestSeller": false,
-    "colors": [
-      {
-        "name": "Daffodil Yellow",
-        "hex": "#FB8500"
-      },
-      {
-        "name": "Warm Ivory",
-        "hex": "#FFF3E0"
-      }
-    ]
-  },
-  {
-    "id": "prod-sp-f4",
-    "name": "Mint Green Zipped Jacket",
-    "category": "clothing",
-    "gender": "women",
-    "targetSeason": "spring",
-    "targetSubSeason": "warm_spring",
-    "colorTone": "warm",
-    "colorHex": "#81C784",
-    "price": 2590,
+    "price": 1590,
     "rating": 4.7,
-    "reviewsCount": 19,
-    "image": "images/tops/spring/Zipped_jacket_on/Zipped_jacket_mint_green_flat_202608032132.jpeg",
-    "description": "แจ็กเก็ตซิปสีเขียวมิ้นต์อุ่นพรีเมียม สไตล์เรียบหรู คัทติ้งเนี้ยบ เหมาะสำหรับวันสบายๆ หรือออกงานทางการ",
-    "isNew": false,
+    "reviewsCount": 53,
+    "image": "images/spring/accessories/bags/Change_bag_color_to_Coral_202608051324.jpeg",
+    "description": "กระเป๋าสะพายข้างผ้าแคนวาส มินิมอลน่ารัก ทนทาน จุของได้เยอะ",
+    "isNew": true,
     "isBestSeller": false,
     "colors": [
       {
-        "name": "Warm Aqua",
-        "hex": "#81C784"
+        "name": "Soft Peach (สีพีชละมุน)",
+        "hex": "#FFDAB9",
+        "season": "spring",
+        "image": "images/spring/accessories/bags/Change_bag_color_to_Coral_202608051324.jpeg"
       },
       {
-        "name": "Silk Cream",
-        "hex": "#F5F5DC"
-      }
-    ]
-  },
-  {
-    "id": "prod-sp-f5",
-    "name": "Sunny Gold Crewneck T-Shirt",
-    "category": "clothing",
-    "gender": "women",
-    "targetSeason": "spring",
-    "targetSubSeason": "light_spring",
-    "colorTone": "warm",
-    "colorHex": "#D4A373",
-    "price": 1290,
-    "rating": 4.9,
-    "reviewsCount": 51,
-    "image": "images/tops/spring/t-shirt/T-shirt_in_solid_sunny_gold_202608032130.jpeg",
-    "description": "เสื้อยืดคอกลมสีเหลืองทอง Sunny Gold สัมผัสนุ่มนวล ให้ความอบอุ่นพร้อมโทนสีพีชโกลว์ตามธรรมชาติ",
-    "isNew": false,
-    "isBestSeller": true,
-    "colors": [
-      {
-        "name": "Sunny Gold",
-        "hex": "#D4A373"
+        "name": "Coral Pink (ชมพูคอรัล)",
+        "hex": "#FF7F50",
+        "season": "spring",
+        "image": "images/spring/accessories/bags/Change_bag_color_to_Soft_202608051324.jpeg"
       },
       {
-        "name": "Warm Ivory",
-        "hex": "#FEFAE0"
-      }
-    ]
-  },
-  {
-    "id": "prod-sp-m1",
-    "name": "Coral Orange Zipped Jacket",
-    "category": "clothing",
-    "gender": "men",
-    "targetSeason": "spring",
-    "targetSubSeason": "warm_spring",
-    "colorTone": "warm",
-    "colorHex": "#D4A373",
-    "price": 2590,
-    "rating": 4.9,
-    "reviewsCount": 63,
-    "image": "images/tops/spring/Zipped_jacket_on/Zipped_jacket_solid_coral_orange_202608032132.jpeg",
-    "description": "แจ็กเก็ตซิปหน้าสีส้มคอรัล สไตล์สปอร์ตพรีเมียม สวมใส่สบาย เสริมบุคลิก อบอุ่น ภูมิฐาน",
-    "isNew": true,
-    "isBestSeller": true,
-    "colors": [
-      {
-        "name": "Coral Orange",
-        "hex": "#D4A373"
+        "name": "Sunny Gold (เหลืองทองสดใส)",
+        "hex": "#FFD700",
+        "season": "spring",
+        "image": "images/spring/accessories/bags/Change_bag_color_to_Sunny_202608051323.jpeg"
       },
       {
-        "name": "Linen Cream",
-        "hex": "#F5F5DC"
+        "name": "Warm Cream (ครีมอบอุ่น)",
+        "hex": "#FFF8E7",
+        "season": "spring",
+        "image": "images/spring/accessories/bags/Cream_classic_leather_handbag_202608051323.jpeg"
+      },
+      {
+        "name": "Mint Green (เขียวมิ้นต์)",
+        "hex": "#A8E6CF",
+        "season": "spring",
+        "image": "images/spring/accessories/bags/Four_leather_handbags_displayed_…_202608051324.jpeg"
       }
-    ]
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
   },
   {
-    "id": "prod-sp-m2",
-    "name": "Mint Green Crewneck T-Shirt",
-    "category": "clothing",
-    "gender": "men",
+    "id": "prod-spring-scarves",
+    "name": "Colorist Spring Silk Breeze Scarf",
+    "category": "accessories",
+    "itemType": "scarves",
+    "gender": "unisex",
     "targetSeason": "spring",
-    "targetSubSeason": "clear_spring",
-    "colorTone": "vivid",
-    "colorHex": "#FF6B4A",
-    "price": 1290,
+    "price": 990,
     "rating": 4.8,
-    "reviewsCount": 44,
-    "image": "images/tops/spring/t-shirt/Crewneck_t-shirt_mint_green_white_202608032130.jpeg",
-    "description": "เสื้อยืดคอกลมสีเขียวมิ้นต์ ทรงโมเดิร์น ชิก สไตล์สตรีทแฟชั่น อบอุ่นเปี่ยมพลังงาน Positive",
+    "reviewsCount": 47,
+    "image": "images/spring/accessories/scarves/Change_scarf_color_Sunny_Gold_202608051324.jpeg",
+    "description": "ผ้าพันคอผ้าไหมพรีเมียมสัมผัสลื่นสบาย บางเบา เพิ่มลูกเล่นเฉดสีให้ลุคของคุณน่าสนใจ",
     "isNew": true,
     "isBestSeller": false,
     "colors": [
       {
-        "name": "Mint Green",
-        "hex": "#FF6B4A"
+        "name": "Soft Peach (สีพีชละมุน)",
+        "hex": "#FFDAB9",
+        "season": "spring",
+        "image": "images/spring/accessories/scarves/Change_scarf_color_Sunny_Gold_202608051324.jpeg"
       },
       {
-        "name": "Warm Beige",
-        "hex": "#F4A261"
+        "name": "Coral Pink (ชมพูคอรัล)",
+        "hex": "#FF7F50",
+        "season": "spring",
+        "image": "images/spring/accessories/scarves/Change_scarf_color_to_Coral_202608051324.jpeg"
+      },
+      {
+        "name": "Sunny Gold (เหลืองทองสดใส)",
+        "hex": "#FFD700",
+        "season": "spring",
+        "image": "images/spring/accessories/scarves/Change_scarf_color_to_peach_202608051324.jpeg"
+      },
+      {
+        "name": "Warm Cream (ครีมอบอุ่น)",
+        "hex": "#FFF8E7",
+        "season": "spring",
+        "image": "images/spring/accessories/scarves/Cream_scarf_woven_fabric_texture_202608051324.jpeg"
+      },
+      {
+        "name": "Mint Green (เขียวมิ้นต์)",
+        "hex": "#A8E6CF",
+        "season": "spring",
+        "image": "images/spring/accessories/scarves/Four_scarves_displayed_white_bac…_202608051324.jpeg"
       }
-    ]
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
   },
   {
-    "id": "prod-sp-m3",
-    "name": "Classic White Zipped Jacket",
+    "id": "prod-spring-jeans",
+    "name": "Colorist Spring Light Denim Jeans",
     "category": "clothing",
-    "gender": "men",
+    "itemType": "jeans",
+    "gender": "unisex",
     "targetSeason": "spring",
-    "targetSubSeason": "light_spring",
-    "colorTone": "warm",
-    "colorHex": "#FFB703",
-    "price": 2590,
-    "rating": 4.7,
-    "reviewsCount": 39,
-    "image": "images/tops/spring/Zipped_jacket_on/Zipped_jacket_on_white_background_202608032132.jpeg",
-    "description": "แจ็กเก็ตซิปหน้าสีขาวคลาสสิก คอตตอน 100% ให้ลุคเรียบเท่สบายๆ รับแสงแดดธรรมชาติอย่างลงตัว",
-    "isNew": false,
-    "isBestSeller": true,
-    "colors": [
-      {
-        "name": "Light Peach",
-        "hex": "#FFB703"
-      },
-      {
-        "name": "Ivory White",
-        "hex": "#FFF8E7"
-      }
-    ]
-  },
-  {
-    "id": "prod-sp-m4",
-    "name": "Warm Olive Unstructured Blazer",
-    "category": "clothing",
-    "gender": "men",
-    "targetSeason": "spring",
-    "targetSubSeason": "warm_spring",
-    "colorTone": "warm",
-    "colorHex": "#65A30D",
-    "price": 3890,
-    "rating": 4.9,
-    "reviewsCount": 31,
-    "image": "assets/spring/spring_1.jpeg",
-    "description": "เบลเซอร์ไร้โครงสีเขียวมะกอกอุ่น สไตล์สมาร์ทแคชชวล สวมทับเสื้อเชิ้ตหรือเสื้อยืดก็ดูแพงมีสไตล์",
-    "isNew": false,
-    "isBestSeller": false,
-    "colors": [
-      {
-        "name": "Warm Olive",
-        "hex": "#65A30D"
-      },
-      {
-        "name": "Golden Yellow",
-        "hex": "#FFB703"
-      }
-    ]
-  },
-  {
-    "id": "prod-sp-m5",
-    "name": "Bright Turquoise Casual Jacket",
-    "category": "clothing",
-    "gender": "men",
-    "targetSeason": "spring",
-    "targetSubSeason": "clear_spring",
-    "colorTone": "vivid",
-    "colorHex": "#00D4FF",
-    "price": 2990,
-    "rating": 4.8,
-    "reviewsCount": 27,
-    "image": "assets/spring/spring_1.jpeg",
-    "description": "แจ็กเก็ตแคชชวลสีฟ้าเทอร์คอยซ์สดจัด คอนทราสต์สว่าง ขับผิวแทนโทนอุ่นให้ดูเฉียบคมโดดเด่น",
-    "isNew": true,
-    "isBestSeller": false,
-    "colors": [
-      {
-        "name": "Turquoise Blue",
-        "hex": "#00D4FF"
-      },
-      {
-        "name": "Warm Tan",
-        "hex": "#C59B27"
-      }
-    ]
-  },
-  {
-    "id": "prod-sm-f1",
-    "name": "Soft Lavender Silk Slip Dress",
-    "category": "clothing",
-    "gender": "women",
-    "targetSeason": "summer",
-    "targetSubSeason": "light_summer",
-    "colorTone": "pastel",
-    "colorHex": "#A2D2FF",
-    "price": 3190,
-    "rating": 5,
-    "reviewsCount": 58,
-    "image": "assets/summer/summer_1.jpeg",
-    "description": "เดรสสายเดี่ยวผ้าไหมสีลาเวนเดอร์พาสเทล ละมุน เรียบหรู สไตล์ Elle Magazine ขับผิวโทนเย็นให้ดูนุ่มนวลน่าถนอม",
-    "isNew": true,
-    "isBestSeller": true,
-    "colors": [
-      {
-        "name": "Soft Lavender",
-        "hex": "#A2D2FF"
-      },
-      {
-        "name": "Dusty Rose",
-        "hex": "#CDB4DB"
-      }
-    ]
-  },
-  {
-    "id": "prod-sm-f2",
-    "name": "Dusty Rose Tailored Trench",
-    "category": "clothing",
-    "gender": "women",
-    "targetSeason": "summer",
-    "targetSubSeason": "cool_summer",
-    "colorTone": "pastel",
-    "colorHex": "#CDB4DB",
-    "price": 4490,
-    "rating": 4.9,
-    "reviewsCount": 41,
-    "image": "assets/summer/summer_1.jpeg",
-    "description": "ทรานช์โค้ทสีชมพูกุหลาบหม่น คัตติ้งเนี้ยบระดับสั่งตัด สไตล์ Vogue ปกป้องและขับผิว Cool Summer ให้เรียบเย็นมีออร่า",
-    "isNew": true,
-    "isBestSeller": true,
-    "colors": [
-      {
-        "name": "Dusty Rose",
-        "hex": "#CDB4DB"
-      },
-      {
-        "name": "Cool Grey",
-        "hex": "#B0BEC5"
-      }
-    ]
-  },
-  {
-    "id": "prod-sm-f3",
-    "name": "Sky Blue Cashmere Knit & Slate Skirt",
-    "category": "clothing",
-    "gender": "women",
-    "targetSeason": "summer",
-    "targetSubSeason": "soft_summer",
-    "colorTone": "pastel",
-    "colorHex": "#A2D2FF",
-    "price": 3690,
-    "rating": 4.8,
-    "reviewsCount": 33,
-    "image": "assets/summer/summer_1.jpeg",
-    "description": "เซ็ตสเวตเตอร์ถักสีฟ้าสกายบลูแมตช์กระโปรงไหมสีเทาหินชนวน สไตล์ Soft Summer เรียบสงบ ดูแพงแบบไม่ต้องพยายาม",
-    "isNew": false,
-    "isBestSeller": false,
-    "colors": [
-      {
-        "name": "Muted Sky Blue",
-        "hex": "#A2D2FF"
-      },
-      {
-        "name": "Slate Grey",
-        "hex": "#708090"
-      }
-    ]
-  },
-  {
-    "id": "prod-sm-f4",
-    "name": "Cool Mint Silk Blouse",
-    "category": "clothing",
-    "gender": "women",
-    "targetSeason": "summer",
-    "targetSubSeason": "cool_summer",
-    "colorTone": "pastel",
-    "colorHex": "#B39DDB",
-    "price": 2290,
-    "rating": 4.9,
-    "reviewsCount": 49,
-    "image": "assets/summer/summer_1.jpeg",
-    "description": "เสื้อบลูส์ผ้าไหมสีมิ้นต์เย็นสบาย แมตช์คู่เครื่องประดับเงินได้อย่างไร้ที่ติ ให้ความละมุนและสง่างาม",
-    "isNew": false,
-    "isBestSeller": true,
-    "colors": [
-      {
-        "name": "Cool Mint",
-        "hex": "#B39DDB"
-      },
-      {
-        "name": "Silver Glow",
-        "hex": "#E0E0E0"
-      }
-    ]
-  },
-  {
-    "id": "prod-sm-f5",
-    "name": "Soft Mauve Pant Suit",
-    "category": "clothing",
-    "gender": "women",
-    "targetSeason": "summer",
-    "targetSubSeason": "soft_summer",
-    "colorTone": "pastel",
-    "colorHex": "#CDB4DB",
-    "price": 3990,
-    "rating": 4.7,
-    "reviewsCount": 26,
-    "image": "assets/summer/summer_1.jpeg",
-    "description": "ชุดสูทกางเกงสีชมพูมอฟซอฟต์ลุค มินิมอล คลีน ให้ความน่าเชื่อถือและความอ่อนโยนในเวลาเดียวกัน",
-    "isNew": true,
-    "isBestSeller": false,
-    "colors": [
-      {
-        "name": "Soft Mauve",
-        "hex": "#CDB4DB"
-      },
-      {
-        "name": "Powder Pink",
-        "hex": "#F48FB1"
-      }
-    ]
-  },
-  {
-    "id": "prod-sm-m1",
-    "name": "Tailored Slate Blue Suit",
-    "category": "clothing",
-    "gender": "men",
-    "targetSeason": "summer",
-    "targetSubSeason": "cool_summer",
-    "colorTone": "pastel",
-    "colorHex": "#7C5AC2",
-    "price": 4990,
-    "rating": 4.9,
-    "reviewsCount": 57,
-    "image": "assets/summer/summer_1.jpeg",
-    "description": "สูทสั่งตัดสีฟ้าสเลทบลู สไตล์ GQ Menswear แมตช์เชิ้ตขาวสะอาด เพิ่มความเรียบหรูเย็นสบายอย่างมีชั้นเชิง",
-    "isNew": true,
-    "isBestSeller": true,
-    "colors": [
-      {
-        "name": "Slate Blue",
-        "hex": "#7C5AC2"
-      },
-      {
-        "name": "Cool White",
-        "hex": "#FFFFFF"
-      }
-    ]
-  },
-  {
-    "id": "prod-sm-m2",
-    "name": "Soft Sage Green Linen Shirt",
-    "category": "clothing",
-    "gender": "men",
-    "targetSeason": "summer",
-    "targetSubSeason": "soft_summer",
-    "colorTone": "pastel",
-    "colorHex": "#A5D6A7",
     "price": 1890,
     "rating": 4.8,
-    "reviewsCount": 38,
-    "image": "assets/summer/summer_1.jpeg",
-    "description": "เชิ้ตลินินสีเขียวเซจหม่น สบายๆ สไตล์รีสอร์ท คัตติ้งหลวมเล็กน้อย เหมาะกับหนุ่ม Soft Summer ละมุนตา",
-    "isNew": false,
-    "isBestSeller": true,
+    "reviewsCount": 76,
+    "image": "images/spring/bottoms/jeans/Classic_denim_jeans_flat_lay_202608051323.jpeg",
+    "description": "กางเกงยีนส์สีซีดสว่าง ทรงกระบอกใส่สบาย สไตล์สปริงแคชชวลน่ารัก",
+    "isNew": true,
+    "isBestSeller": false,
     "colors": [
       {
-        "name": "Soft Sage",
-        "hex": "#A5D6A7"
+        "name": "Soft Peach (สีพีชละมุน)",
+        "hex": "#FFDAB9",
+        "season": "spring",
+        "image": "images/spring/bottoms/jeans/Classic_denim_jeans_flat_lay_202608051323.jpeg"
       },
       {
-        "name": "Dusty Grey",
-        "hex": "#B0BEC5"
+        "name": "Coral Pink (ชมพูคอรัล)",
+        "hex": "#FF7F50",
+        "season": "spring",
+        "image": "images/spring/bottoms/jeans/Four_jeans_displayed_on_white_202608051323.jpeg"
       }
-    ]
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
   },
   {
-    "id": "prod-sm-m3",
-    "name": "Powder Blue Casual Blazer & Grey Pants",
+    "id": "prod-spring-pants",
+    "name": "Colorist Spring Cotton Chino Pants",
     "category": "clothing",
-    "gender": "men",
-    "targetSeason": "summer",
-    "targetSubSeason": "light_summer",
-    "colorTone": "pastel",
-    "colorHex": "#A2D2FF",
-    "price": 3490,
+    "itemType": "pants",
+    "gender": "unisex",
+    "targetSeason": "spring",
+    "price": 1690,
     "rating": 4.7,
-    "reviewsCount": 29,
-    "image": "assets/summer/summer_1.jpeg",
-    "description": "เบลเซอร์แคชชวลสีฟ้าพาวเดอร์บลูแมตช์กางเกงสแล็คสีเทาอ่อน สไตล์ L'Officiel Hommes คลีน ชิค สะอาดตา",
+    "reviewsCount": 58,
+    "image": "images/spring/bottoms/pants/Change_trousers_color_to_Coral_202608051323 (1).jpeg",
+    "description": "กางเกงผ้าคอตตอนเนื้อนุ่ม โทนสีครีมและทองนวลตา เสริมบุคลิกให้สดใสดูดี",
     "isNew": true,
     "isBestSeller": false,
     "colors": [
       {
-        "name": "Powder Blue",
-        "hex": "#A2D2FF"
+        "name": "Soft Peach (สีพีชละมุน)",
+        "hex": "#FFDAB9",
+        "season": "spring",
+        "image": "images/spring/bottoms/pants/Change_trousers_color_to_Coral_202608051323 (1).jpeg"
       },
       {
-        "name": "Light Grey",
-        "hex": "#D6DBDF"
-      }
-    ]
-  },
-  {
-    "id": "prod-sm-m4",
-    "name": "Muted Plum Turtleneck Sweater",
-    "category": "clothing",
-    "gender": "men",
-    "targetSeason": "summer",
-    "targetSubSeason": "cool_summer",
-    "colorTone": "pastel",
-    "colorHex": "#7C5AC2",
-    "price": 2390,
-    "rating": 4.9,
-    "reviewsCount": 42,
-    "image": "assets/summer/summer_1.jpeg",
-    "description": "สเวตเตอร์คอเต่าสีม่วงพลัมหม่น เนื้อผ้าถักละเอียด สไตล์หนุ่มอบอุ่นแต่คงความเย็นสงบเปี่ยมสไตล์",
-    "isNew": false,
-    "isBestSeller": false,
-    "colors": [
-      {
-        "name": "Muted Plum",
-        "hex": "#7C5AC2"
+        "name": "Coral Pink (ชมพูคอรัล)",
+        "hex": "#FF7F50",
+        "season": "spring",
+        "image": "images/spring/bottoms/pants/Change_trousers_color_to_Coral_202608051323.jpeg"
       },
       {
-        "name": "Charcoal Grey",
-        "hex": "#37474F"
-      }
-    ]
-  },
-  {
-    "id": "prod-sm-m5",
-    "name": "Charcoal Wool Coat & Soft Rose Layer",
-    "category": "clothing",
-    "gender": "men",
-    "targetSeason": "summer",
-    "targetSubSeason": "soft_summer",
-    "colorTone": "pastel",
-    "colorHex": "#B0BEC5",
-    "price": 4290,
-    "rating": 4.8,
-    "reviewsCount": 21,
-    "image": "assets/summer/summer_1.jpeg",
-    "description": "เสื้อโค้ทผ้าวูลสีเทาชาโคลสวมทับไหมพรมชมพูซอฟต์โรส คอนทราสต์ละมุน สมดุล สไตล์ไฮแฟชั่น",
-    "isNew": true,
-    "isBestSeller": false,
-    "colors": [
-      {
-        "name": "Charcoal Grey",
-        "hex": "#37474F"
+        "name": "Sunny Gold (เหลืองทองสดใส)",
+        "hex": "#FFD700",
+        "season": "spring",
+        "image": "images/spring/bottoms/pants/Change_trousers_color_to_gold_202608051323 (1).jpeg"
       },
       {
-        "name": "Soft Rose",
-        "hex": "#F48FB1"
-      }
-    ]
-  },
-  {
-    "id": "prod-au-f1",
-    "name": "Terracotta Silk Evening Gown",
-    "category": "clothing",
-    "gender": "women",
-    "targetSeason": "autumn",
-    "targetSubSeason": "warm_autumn",
-    "colorTone": "earthy",
-    "colorHex": "#D97706",
-    "price": 5290,
-    "rating": 5,
-    "reviewsCount": 64,
-    "image": "assets/autumn/autumn_1.jpeg",
-    "description": "ชุดราตรีผ้าไหมสีส้มอิฐเทอราคอตตา สไตล์ Vogue Editorial สดใส ลุ่มลึก อบอุ่น สะท้อนความหรูหราทรงพลัง",
-    "isNew": true,
-    "isBestSeller": true,
-    "colors": [
-      {
-        "name": "Rich Terracotta",
-        "hex": "#D97706"
+        "name": "Warm Cream (ครีมอบอุ่น)",
+        "hex": "#FFF8E7",
+        "season": "spring",
+        "image": "images/spring/bottoms/pants/Change_trousers_color_to_gold_202608051323.jpeg"
       },
       {
-        "name": "Amber Gold",
-        "hex": "#C59B27"
-      }
-    ]
-  },
-  {
-    "id": "prod-au-f2",
-    "name": "Dark Mustard Leather Coat",
-    "category": "clothing",
-    "gender": "women",
-    "targetSeason": "autumn",
-    "targetSubSeason": "deep_autumn",
-    "colorTone": "earthy",
-    "colorHex": "#9A3412",
-    "price": 4890,
-    "rating": 4.9,
-    "reviewsCount": 47,
-    "image": "assets/autumn/autumn_1.jpeg",
-    "description": "เสื้อโค้ทหนังแท้สีเหลืองมัสตาร์ดเข้มแมตช์กางเกงเขียวมะกอกอุ่น สไตล์ Harper's Bazaar เท่ ลุ่มลึก มีคลาส",
-    "isNew": true,
-    "isBestSeller": true,
-    "colors": [
-      {
-        "name": "Dark Mustard",
-        "hex": "#9A3412"
+        "name": "Mint Green (เขียวมิ้นต์)",
+        "hex": "#A8E6CF",
+        "season": "spring",
+        "image": "images/spring/bottoms/pants/Change_trousers_color_to_peach_202608051323 (1).jpeg"
       },
       {
-        "name": "Deep Olive",
-        "hex": "#3A5A40"
-      }
-    ]
-  },
-  {
-    "id": "prod-au-f3",
-    "name": "Warm Taupe Oversized Wool Coat",
-    "category": "clothing",
-    "gender": "women",
-    "targetSeason": "autumn",
-    "targetSubSeason": "soft_autumn",
-    "colorTone": "earthy",
-    "colorHex": "#A3B18A",
-    "price": 4190,
-    "rating": 4.8,
-    "reviewsCount": 36,
-    "image": "assets/autumn/autumn_1.jpeg",
-    "description": "โค้ทผ้าวูลสีทープอุ่นโอเวอร์ไซส์ พร้อมผ้าพันคอสีส้มฟักทอง ให้ความอบอุ่นและลุคสตรีทลักชัวรีอย่างลงตัว",
-    "isNew": false,
-    "isBestSeller": false,
-    "colors": [
-      {
-        "name": "Warm Taupe",
-        "hex": "#A3B18A"
+        "name": "Soft Peach (สีพีชละมุน)",
+        "hex": "#FFDAB9",
+        "season": "spring",
+        "image": "images/spring/bottoms/pants/Change_trousers_color_to_peach_202608051323.jpeg"
       },
       {
-        "name": "Pumpkin Orange",
-        "hex": "#D97706"
+        "name": "Coral Pink (ชมพูคอรัล)",
+        "hex": "#FF7F50",
+        "season": "spring",
+        "image": "images/spring/bottoms/pants/Four_trousers_displayed_on_white_202608051323 (1).jpeg"
+      },
+      {
+        "name": "Sunny Gold (เหลืองทองสดใส)",
+        "hex": "#FFD700",
+        "season": "spring",
+        "image": "images/spring/bottoms/pants/Four_trousers_displayed_on_white_202608051323.jpeg"
+      },
+      {
+        "name": "Warm Cream (ครีมอบอุ่น)",
+        "hex": "#FFF8E7",
+        "season": "spring",
+        "image": "images/spring/bottoms/pants/Warm_cream_tailored_trousers_202608051323.jpeg"
       }
-    ]
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
   },
   {
-    "id": "prod-au-f4",
-    "name": "Burnt Orange Silk Blouse",
-    "category": "clothing",
-    "gender": "women",
-    "targetSeason": "autumn",
-    "targetSubSeason": "deep_autumn",
-    "colorTone": "earthy",
-    "colorHex": "#9A3412",
+    "id": "prod-spring-loafers",
+    "name": "Colorist Spring Suede Penny Loafers",
+    "category": "shoes",
+    "itemType": "loafers",
+    "gender": "unisex",
+    "targetSeason": "spring",
     "price": 2590,
-    "rating": 4.9,
-    "reviewsCount": 53,
-    "image": "assets/autumn/autumn_1.jpeg",
-    "description": "เสื้อบลูส์ผ้าไหมสีส้มไหม้ ขับผิวสีน้ำผึ้งและ Undertone อุ่นให้สว่างคมลุ่มลึก น่าค้นหา",
-    "isNew": false,
-    "isBestSeller": true,
-    "colors": [
-      {
-        "name": "Burnt Orange",
-        "hex": "#9A3412"
-      },
-      {
-        "name": "Bronze Gold",
-        "hex": "#C59B27"
-      }
-    ]
-  },
-  {
-    "id": "prod-au-f5",
-    "name": "Warm Rust Red Tailored Suit",
-    "category": "clothing",
-    "gender": "women",
-    "targetSeason": "autumn",
-    "targetSubSeason": "warm_autumn",
-    "colorTone": "earthy",
-    "colorHex": "#D97706",
-    "price": 3890,
-    "rating": 4.7,
-    "reviewsCount": 25,
-    "image": "assets/autumn/autumn_1.jpeg",
-    "description": "ชุดสูทสั่งตัดสีแดงสนิมอุ่น สไตล์ Power Dressing เสริมความมั่นใจ สดใส สง่างาม",
+    "rating": 4.8,
+    "reviewsCount": 61,
+    "image": "images/spring/shoes/loafers/Change_loafers_color_to_Coral_202608051323.jpeg",
+    "description": "รองเท้าโลฟเฟอร์หนังกลับสัมผัสนุ่ม สีพีชและครีมนวล นุ่มเท้าทุกการก้าวเดิน",
     "isNew": true,
     "isBestSeller": false,
     "colors": [
       {
-        "name": "Warm Rust",
-        "hex": "#D97706"
+        "name": "Soft Peach (สีพีชละมุน)",
+        "hex": "#FFDAB9",
+        "season": "spring",
+        "image": "images/spring/shoes/loafers/Change_loafers_color_to_Coral_202608051323.jpeg"
       },
       {
-        "name": "Earthy Brown",
-        "hex": "#78350F"
+        "name": "Coral Pink (ชมพูคอรัล)",
+        "hex": "#FF7F50",
+        "season": "spring",
+        "image": "images/spring/shoes/loafers/Change_loafers_color_to_peach_202608051323.jpeg"
+      },
+      {
+        "name": "Sunny Gold (เหลืองทองสดใส)",
+        "hex": "#FFD700",
+        "season": "spring",
+        "image": "images/spring/shoes/loafers/Change_loafers_to_Sunny_Gold_202608051323.jpeg"
+      },
+      {
+        "name": "Warm Cream (ครีมอบอุ่น)",
+        "hex": "#FFF8E7",
+        "season": "spring",
+        "image": "images/spring/shoes/loafers/Cream_classic_leather_loafers_202608051323.jpeg"
+      },
+      {
+        "name": "Mint Green (เขียวมิ้นต์)",
+        "hex": "#A8E6CF",
+        "season": "spring",
+        "image": "images/spring/shoes/loafers/Four_pairs_leather_loafers_white…_202608051323.jpeg"
       }
-    ]
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
   },
   {
-    "id": "prod-au-m1",
-    "name": "Deep Forest Green Double-Breasted Suit",
-    "category": "clothing",
-    "gender": "men",
-    "targetSeason": "autumn",
-    "targetSubSeason": "deep_autumn",
-    "colorTone": "earthy",
-    "colorHex": "#3A5A40",
-    "price": 5490,
-    "rating": 5,
-    "reviewsCount": 71,
-    "image": "assets/autumn/autumn_1.jpeg",
-    "description": "สูทผ้าวูลกระดุมคู่สีเขียวฟอเรสต์เข้ม สไตล์ GQ Cover สุขุม ลุ่มลึก ทรงพลัง สไตล์หนุ่มใหญ่ระดับผู้บริหาร",
+    "id": "prod-spring-sneakers",
+    "name": "Colorist Spring Canvas Sneakers",
+    "category": "shoes",
+    "itemType": "sneakers",
+    "gender": "unisex",
+    "targetSeason": "spring",
+    "price": 2190,
+    "rating": 4.9,
+    "reviewsCount": 118,
+    "image": "images/spring/shoes/sneakers/Change_sneakers_color_to_gold_202608051323.jpeg",
+    "description": "รองเท้าสนีกเกอร์ผ้าใบสีสว่าง พื้นนุ่มรับแรงกระแทก แมตช์กับชุดสปริงได้ทุกสไตล์",
     "isNew": true,
     "isBestSeller": true,
     "colors": [
       {
-        "name": "Forest Green",
-        "hex": "#3A5A40"
+        "name": "Soft Peach (สีพีชละมุน)",
+        "hex": "#FFDAB9",
+        "season": "spring",
+        "image": "images/spring/shoes/sneakers/Change_sneakers_color_to_gold_202608051323.jpeg"
       },
       {
-        "name": "Deep Leather",
-        "hex": "#78350F"
+        "name": "Coral Pink (ชมพูคอรัล)",
+        "hex": "#FF7F50",
+        "season": "spring",
+        "image": "images/spring/shoes/sneakers/Change_sneakers_color_to_peach_202608051323.jpeg"
+      },
+      {
+        "name": "Sunny Gold (เหลืองทองสดใส)",
+        "hex": "#FFD700",
+        "season": "spring",
+        "image": "images/spring/shoes/sneakers/Change_sneakers_to_Coral_Pink_202608051323.jpeg"
+      },
+      {
+        "name": "Warm Cream (ครีมอบอุ่น)",
+        "hex": "#FFF8E7",
+        "season": "spring",
+        "image": "images/spring/shoes/sneakers/Cream_classic_low-top_sneakers_202608051323.jpeg"
+      },
+      {
+        "name": "Mint Green (เขียวมิ้นต์)",
+        "hex": "#A8E6CF",
+        "season": "spring",
+        "image": "images/spring/shoes/sneakers/Four_pairs_sneakers_white_backgr…_202608051323.jpeg"
       }
-    ]
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
   },
   {
-    "id": "prod-au-m2",
-    "name": "Dark Camel Leather Jacket",
+    "id": "prod-spring-cardigans",
+    "name": "Colorist Spring Knit Cardigan",
     "category": "clothing",
-    "gender": "men",
-    "targetSeason": "autumn",
-    "targetSubSeason": "warm_autumn",
-    "colorTone": "earthy",
-    "colorHex": "#D97706",
-    "price": 4590,
+    "itemType": "cardigans",
+    "gender": "unisex",
+    "targetSeason": "spring",
+    "price": 1890,
+    "rating": 4.8,
+    "reviewsCount": 95,
+    "image": "images/spring/tops/cardigans/Change_cardigan_color_to_Coral_202608051323.jpeg",
+    "description": "เสื้อคาร์ดิแกนไหมพรมผ้านุ่มบางเบา เฉดสีสว่างสดใส สวมทับเพิ่มลุคอบอุ่นเป็นธรรมชาติ",
+    "isNew": true,
+    "isBestSeller": false,
+    "colors": [
+      {
+        "name": "Soft Peach (สีพีชละมุน)",
+        "hex": "#FFDAB9",
+        "season": "spring",
+        "image": "images/spring/tops/cardigans/Change_cardigan_color_to_Coral_202608051323.jpeg"
+      },
+      {
+        "name": "Coral Pink (ชมพูคอรัล)",
+        "hex": "#FF7F50",
+        "season": "spring",
+        "image": "images/spring/tops/cardigans/Change_cardigan_color_to_gold_202608051323.jpeg"
+      },
+      {
+        "name": "Sunny Gold (เหลืองทองสดใส)",
+        "hex": "#FFD700",
+        "season": "spring",
+        "image": "images/spring/tops/cardigans/Change_cardigan_color_to_peach_202608051323.jpeg"
+      },
+      {
+        "name": "Warm Cream (ครีมอบอุ่น)",
+        "hex": "#FFF8E7",
+        "season": "spring",
+        "image": "images/spring/tops/cardigans/Cream_knit_cardigan_202608051323.jpeg"
+      },
+      {
+        "name": "Mint Green (เขียวมิ้นต์)",
+        "hex": "#A8E6CF",
+        "season": "spring",
+        "image": "images/spring/tops/cardigans/Four_knit_cardigans_displayed_si…_202608051323.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-spring-poloshirts",
+    "name": "Colorist Spring Classic Polo Shirt",
+    "category": "clothing",
+    "itemType": "polo-shirts",
+    "gender": "unisex",
+    "targetSeason": "spring",
+    "price": 1390,
+    "rating": 4.7,
+    "reviewsCount": 82,
+    "image": "images/spring/tops/polo-shirts/Change_polo_shirt_color_coral_202608051323.jpeg",
+    "description": "เสื้อโปโลคอปกผ้าคอตตอนปิเก้ ระบายอากาศได้ดีเยี่ยม โทนสีคอรัลและพีชสดใส",
+    "isNew": true,
+    "isBestSeller": false,
+    "colors": [
+      {
+        "name": "Soft Peach (สีพีชละมุน)",
+        "hex": "#FFDAB9",
+        "season": "spring",
+        "image": "images/spring/tops/polo-shirts/Change_polo_shirt_color_coral_202608051323.jpeg"
+      },
+      {
+        "name": "Coral Pink (ชมพูคอรัล)",
+        "hex": "#FF7F50",
+        "season": "spring",
+        "image": "images/spring/tops/polo-shirts/Change_polo_shirt_color_soft_202608051323.jpeg"
+      },
+      {
+        "name": "Sunny Gold (เหลืองทองสดใส)",
+        "hex": "#FFD700",
+        "season": "spring",
+        "image": "images/spring/tops/polo-shirts/Change_polo_shirt_color_Sunny_202608051323.jpeg"
+      },
+      {
+        "name": "Warm Cream (ครีมอบอุ่น)",
+        "hex": "#FFF8E7",
+        "season": "spring",
+        "image": "images/spring/tops/polo-shirts/Cream_classic_piqué_polo_shirt_202608051323.jpeg"
+      },
+      {
+        "name": "Mint Green (เขียวมิ้นต์)",
+        "hex": "#A8E6CF",
+        "season": "spring",
+        "image": "images/spring/tops/polo-shirts/Four_polo_shirts_displayed_202608051323.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-spring-shirts",
+    "name": "Colorist Spring Soft Linen Shirt",
+    "category": "clothing",
+    "itemType": "shirts",
+    "gender": "unisex",
+    "targetSeason": "spring",
+    "price": 1690,
     "rating": 4.9,
-    "reviewsCount": 48,
-    "image": "assets/autumn/autumn_1.jpeg",
-    "description": "แจ็กเก็ตหนังแท้สีน้ำตาลคาเมลเข้ม สวมทับไหมพรมสีครีมอุ่น ให้ลุคคลาสสิก วินเทจ อบอุ่นสุดชิค",
-    "isNew": false,
+    "reviewsCount": 104,
+    "image": "images/spring/tops/shirts/Change_shirt_color_to_Coral_202608051323 (1).jpeg",
+    "description": "เสื้อเชิ้ตผ้าลินินแท้ พลิ้วไหวสบาย ผ่อนคลาย โทนสีครีมและทองสดใสเปล่งประกาย",
+    "isNew": true,
     "isBestSeller": true,
     "colors": [
       {
-        "name": "Dark Camel",
-        "hex": "#D97706"
+        "name": "Soft Peach (สีพีชละมุน)",
+        "hex": "#FFDAB9",
+        "season": "spring",
+        "image": "images/spring/tops/shirts/Change_shirt_color_to_Coral_202608051323 (1).jpeg"
       },
       {
-        "name": "Cream Wool",
-        "hex": "#F5F5DC"
+        "name": "Coral Pink (ชมพูคอรัล)",
+        "hex": "#FF7F50",
+        "season": "spring",
+        "image": "images/spring/tops/shirts/Change_shirt_color_to_Coral_202608051323.jpeg"
+      },
+      {
+        "name": "Sunny Gold (เหลืองทองสดใส)",
+        "hex": "#FFD700",
+        "season": "spring",
+        "image": "images/spring/tops/shirts/Change_shirt_color_to_gold_202608051323.jpeg"
+      },
+      {
+        "name": "Warm Cream (ครีมอบอุ่น)",
+        "hex": "#FFF8E7",
+        "season": "spring",
+        "image": "images/spring/tops/shirts/Change_shirt_color_to_peach_202608051323.jpeg"
+      },
+      {
+        "name": "Mint Green (เขียวมิ้นต์)",
+        "hex": "#A8E6CF",
+        "season": "spring",
+        "image": "images/spring/tops/shirts/Change_shirt_color_to_Soft_202608051323.jpeg"
+      },
+      {
+        "name": "Soft Peach (สีพีชละมุน)",
+        "hex": "#FFDAB9",
+        "season": "spring",
+        "image": "images/spring/tops/shirts/Change_shirt_color_to_Sunny_202608051323.jpeg"
+      },
+      {
+        "name": "Coral Pink (ชมพูคอรัล)",
+        "hex": "#FF7F50",
+        "season": "spring",
+        "image": "images/spring/tops/shirts/Cream_linen_button-up_shirt_202608051323.jpeg"
+      },
+      {
+        "name": "Sunny Gold (เหลืองทองสดใส)",
+        "hex": "#FFD700",
+        "season": "spring",
+        "image": "images/spring/tops/shirts/Four_band_collar_shirts_displayed_202608051323.jpeg"
+      },
+      {
+        "name": "Warm Cream (ครีมอบอุ่น)",
+        "hex": "#FFF8E7",
+        "season": "spring",
+        "image": "images/spring/tops/shirts/Four_linen_shirts_displayed_202608051323.jpeg"
+      },
+      {
+        "name": "Mint Green (เขียวมิ้นต์)",
+        "hex": "#A8E6CF",
+        "season": "spring",
+        "image": "images/spring/tops/shirts/Warm_cream_band_collar_shirt_202608051323.jpeg"
       }
-    ]
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
   },
   {
-    "id": "prod-au-m3",
-    "name": "Olive Green Cardigan & Terracotta Tee",
+    "id": "prod-summer-hats",
+    "name": "Colorist Summer Straw Sun Hat",
+    "category": "accessories",
+    "itemType": "hats",
+    "gender": "unisex",
+    "targetSeason": "summer",
+    "price": 990,
+    "rating": 4.8,
+    "reviewsCount": 60,
+    "image": "images/summer/accessories/hats/Change_baseball_cap_color_Fuchsia_202608051452.jpeg",
+    "description": "หมวกสานปีกกว้างกัน UV ทรงสวยน่ารัก พกพาสะดวกสำหรับทริปเที่ยวทะเล",
+    "isNew": true,
+    "isBestSeller": false,
+    "colors": [
+      {
+        "name": "Soft Lavender (ม่วงลาเวนเดอร์)",
+        "hex": "#E6E6FA",
+        "season": "summer",
+        "image": "images/summer/accessories/hats/Change_baseball_cap_color_Fuchsia_202608051452.jpeg"
+      },
+      {
+        "name": "Fuchsia Pink (บานเย็นซอฟต์)",
+        "hex": "#FF007F",
+        "season": "summer",
+        "image": "images/summer/accessories/hats/Change_baseball_cap_color_lavender_202608051452.jpeg"
+      },
+      {
+        "name": "Sky Blue (ฟ้าพาสเทล)",
+        "hex": "#87CEEB",
+        "season": "summer",
+        "image": "images/summer/accessories/hats/Change_baseball_cap_color_sky_202608051452.jpeg"
+      },
+      {
+        "name": "Teal Blue (ฟ้าอมเขียว)",
+        "hex": "#008080",
+        "season": "summer",
+        "image": "images/summer/accessories/hats/Four_baseball_caps_displayed_202608051452.jpeg"
+      },
+      {
+        "name": "Rose Pink (ชมพูกุหลาบ)",
+        "hex": "#FFB6C1",
+        "season": "summer",
+        "image": "images/summer/accessories/hats/Teal_baseball_cap_on_white_202608051452.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-summer-sunglasses",
+    "name": "Colorist Summer Cool Tone UV Sunglasses",
+    "category": "accessories",
+    "itemType": "sunglasses",
+    "gender": "unisex",
+    "targetSeason": "summer",
+    "price": 1290,
+    "rating": 4.9,
+    "reviewsCount": 85,
+    "image": "images/summer/accessories/sunglasses/Change_sunglasses_color_Fuchsia_…_202608051453.jpeg",
+    "description": "แว่นตากันแดดเลนส์กรองแสง UV400 กรอบโทนสีเย็น เสริมลุคชิคๆ โดดเด่น",
+    "isNew": true,
+    "isBestSeller": true,
+    "colors": [
+      {
+        "name": "Soft Lavender (ม่วงลาเวนเดอร์)",
+        "hex": "#E6E6FA",
+        "season": "summer",
+        "image": "images/summer/accessories/sunglasses/Change_sunglasses_color_Fuchsia_…_202608051453.jpeg"
+      },
+      {
+        "name": "Fuchsia Pink (บานเย็นซอฟต์)",
+        "hex": "#FF007F",
+        "season": "summer",
+        "image": "images/summer/accessories/sunglasses/Change_sunglasses_color_to_blue_202608051453.jpeg"
+      },
+      {
+        "name": "Sky Blue (ฟ้าพาสเทล)",
+        "hex": "#87CEEB",
+        "season": "summer",
+        "image": "images/summer/accessories/sunglasses/Change_sunglasses_to_Lavender_Pa…_202608051452.jpeg"
+      },
+      {
+        "name": "Teal Blue (ฟ้าอมเขียว)",
+        "hex": "#008080",
+        "season": "summer",
+        "image": "images/summer/accessories/sunglasses/Four_pairs_sunglasses_white_back…_202608051453.jpeg"
+      },
+      {
+        "name": "Rose Pink (ชมพูกุหลาบ)",
+        "hex": "#FFB6C1",
+        "season": "summer",
+        "image": "images/summer/accessories/sunglasses/Teal_classic_wayfarer_sunglasses_202608051452.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-summer-jeans",
+    "name": "Colorist Summer Light Blue Jeans",
     "category": "clothing",
-    "gender": "men",
-    "targetSeason": "autumn",
-    "targetSubSeason": "soft_autumn",
-    "colorTone": "earthy",
-    "colorHex": "#A3B18A",
+    "itemType": "jeans",
+    "gender": "unisex",
+    "targetSeason": "summer",
+    "price": 1790,
+    "rating": 4.8,
+    "reviewsCount": 73,
+    "image": "images/summer/bottoms/jeans/Change_jeans_color_to_Fuchsia_202608051451.jpeg",
+    "description": "กางเกงยีนส์สีฟ้าอ่อนพาสเทล ทรงตรงสวมสบาย สไตล์เกาหลีมินิมอล",
+    "isNew": true,
+    "isBestSeller": false,
+    "colors": [
+      {
+        "name": "Soft Lavender (ม่วงลาเวนเดอร์)",
+        "hex": "#E6E6FA",
+        "season": "summer",
+        "image": "images/summer/bottoms/jeans/Change_jeans_color_to_Fuchsia_202608051451.jpeg"
+      },
+      {
+        "name": "Fuchsia Pink (บานเย็นซอฟต์)",
+        "hex": "#FF007F",
+        "season": "summer",
+        "image": "images/summer/bottoms/jeans/Change_jeans_color_to_lavender_202608051451.jpeg"
+      },
+      {
+        "name": "Sky Blue (ฟ้าพาสเทล)",
+        "hex": "#87CEEB",
+        "season": "summer",
+        "image": "images/summer/bottoms/jeans/Change_jeans_color_to_sky_202608051451.jpeg"
+      },
+      {
+        "name": "Teal Blue (ฟ้าอมเขียว)",
+        "hex": "#008080",
+        "season": "summer",
+        "image": "images/summer/bottoms/jeans/Four_jeans_displayed_side-by-side_202608051451.jpeg"
+      },
+      {
+        "name": "Rose Pink (ชมพูกุหลาบ)",
+        "hex": "#FFB6C1",
+        "season": "summer",
+        "image": "images/summer/bottoms/jeans/Teal_classic_straight-leg_denim_…_202608051451.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-summer-linenpants",
+    "name": "Colorist Summer Breathable Linen Pants",
+    "category": "clothing",
+    "itemType": "linen-pants",
+    "gender": "unisex",
+    "targetSeason": "summer",
+    "price": 1590,
+    "rating": 4.9,
+    "reviewsCount": 81,
+    "image": "images/summer/bottoms/linen-pants/Change_pants_color_to_blue_202608051451.jpeg",
+    "description": "กางเกงขายาวผ้าลินินเอวยางยืด บางเบาระบายอากาศ ให้ลุคผ่อนคลายชายทะเล",
+    "isNew": true,
+    "isBestSeller": true,
+    "colors": [
+      {
+        "name": "Soft Lavender (ม่วงลาเวนเดอร์)",
+        "hex": "#E6E6FA",
+        "season": "summer",
+        "image": "images/summer/bottoms/linen-pants/Change_pants_color_to_blue_202608051451.jpeg"
+      },
+      {
+        "name": "Fuchsia Pink (บานเย็นซอฟต์)",
+        "hex": "#FF007F",
+        "season": "summer",
+        "image": "images/summer/bottoms/linen-pants/Change_pants_color_to_Fuchsia_202608051451.jpeg"
+      },
+      {
+        "name": "Sky Blue (ฟ้าพาสเทล)",
+        "hex": "#87CEEB",
+        "season": "summer",
+        "image": "images/summer/bottoms/linen-pants/Change_pants_color_to_lavender_202608051451.jpeg"
+      },
+      {
+        "name": "Teal Blue (ฟ้าอมเขียว)",
+        "hex": "#008080",
+        "season": "summer",
+        "image": "images/summer/bottoms/linen-pants/Four_linen_pants_displayed_202608051451.jpeg"
+      },
+      {
+        "name": "Rose Pink (ชมพูกุหลาบ)",
+        "hex": "#FFB6C1",
+        "season": "summer",
+        "image": "images/summer/bottoms/linen-pants/Teal_linen_pants_with_drawstring_202608051451.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-summer-shorts",
+    "name": "Colorist Summer Resort Casual Shorts",
+    "category": "clothing",
+    "itemType": "shorts",
+    "gender": "unisex",
+    "targetSeason": "summer",
+    "price": 1090,
+    "rating": 4.7,
+    "reviewsCount": 66,
+    "image": "images/summer/bottoms/shorts/Change_shorts_color_to_Fuchsia_202608051451.jpeg",
+    "description": "กางเกงขาสั้นสไตล์รีสอร์ท คัดเฉดสีเย็นสดใส สวมใส่สบายในทุกกิจกรรม",
+    "isNew": true,
+    "isBestSeller": false,
+    "colors": [
+      {
+        "name": "Soft Lavender (ม่วงลาเวนเดอร์)",
+        "hex": "#E6E6FA",
+        "season": "summer",
+        "image": "images/summer/bottoms/shorts/Change_shorts_color_to_Fuchsia_202608051451.jpeg"
+      },
+      {
+        "name": "Fuchsia Pink (บานเย็นซอฟต์)",
+        "hex": "#FF007F",
+        "season": "summer",
+        "image": "images/summer/bottoms/shorts/Change_shorts_color_to_lavender_202608051451.jpeg"
+      },
+      {
+        "name": "Sky Blue (ฟ้าพาสเทล)",
+        "hex": "#87CEEB",
+        "season": "summer",
+        "image": "images/summer/bottoms/shorts/Change_shorts_color_to_sky_202608051451.jpeg"
+      },
+      {
+        "name": "Teal Blue (ฟ้าอมเขียว)",
+        "hex": "#008080",
+        "season": "summer",
+        "image": "images/summer/bottoms/shorts/Four_pairs_shorts_white_background_202608051451.jpeg"
+      },
+      {
+        "name": "Rose Pink (ชมพูกุหลาบ)",
+        "hex": "#FFB6C1",
+        "season": "summer",
+        "image": "images/summer/bottoms/shorts/Teal_classic_casual_shorts_202608051451.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-summer-skirts",
+    "name": "Colorist Summer Breezy Mini Skirt",
+    "category": "clothing",
+    "itemType": "skirts",
+    "gender": "unisex",
+    "targetSeason": "summer",
+    "price": 1290,
+    "rating": 4.8,
+    "reviewsCount": 54,
+    "image": "images/summer/bottoms/skirts/Change_skirt_color_to_blue_202608051452.jpeg",
+    "description": "กระโปรงสั้นทรงเอ สไตล์ใสๆ วัยรุ่น โทนสีพาสเทลเย็นตาน่ารัก",
+    "isNew": true,
+    "isBestSeller": false,
+    "colors": [
+      {
+        "name": "Soft Lavender (ม่วงลาเวนเดอร์)",
+        "hex": "#E6E6FA",
+        "season": "summer",
+        "image": "images/summer/bottoms/skirts/Change_skirt_color_to_blue_202608051452.jpeg"
+      },
+      {
+        "name": "Fuchsia Pink (บานเย็นซอฟต์)",
+        "hex": "#FF007F",
+        "season": "summer",
+        "image": "images/summer/bottoms/skirts/Change_skirt_color_to_Fuchsia_202608051452.jpeg"
+      },
+      {
+        "name": "Sky Blue (ฟ้าพาสเทล)",
+        "hex": "#87CEEB",
+        "season": "summer",
+        "image": "images/summer/bottoms/skirts/Change_skirt_color_to_lavender_202608051452.jpeg"
+      },
+      {
+        "name": "Teal Blue (ฟ้าอมเขียว)",
+        "hex": "#008080",
+        "season": "summer",
+        "image": "images/summer/bottoms/skirts/Four_skirts_displayed_white_back…_202608051452.jpeg"
+      },
+      {
+        "name": "Rose Pink (ชมพูกุหลาบ)",
+        "hex": "#FFB6C1",
+        "season": "summer",
+        "image": "images/summer/bottoms/skirts/Teal_A-line_skirt_202608051452.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-summer-sandals",
+    "name": "Colorist Summer Leather Strap Sandals",
+    "category": "shoes",
+    "itemType": "sandals",
+    "gender": "unisex",
+    "targetSeason": "summer",
+    "price": 1490,
+    "rating": 4.9,
+    "reviewsCount": 102,
+    "image": "images/summer/shoes/sandals/Change_sandals_color_to_blue_202608051452.jpeg",
+    "description": "รองเท้าแตะรัดส้นสายหนังนุ่ม ใส่เดินสบาย ชิลๆ ต้อนรับซัมเมอร์",
+    "isNew": true,
+    "isBestSeller": true,
+    "colors": [
+      {
+        "name": "Soft Lavender (ม่วงลาเวนเดอร์)",
+        "hex": "#E6E6FA",
+        "season": "summer",
+        "image": "images/summer/shoes/sandals/Change_sandals_color_to_blue_202608051452.jpeg"
+      },
+      {
+        "name": "Fuchsia Pink (บานเย็นซอฟต์)",
+        "hex": "#FF007F",
+        "season": "summer",
+        "image": "images/summer/shoes/sandals/Change_sandal_color_Fuchsia_Pink_202608051452.jpeg"
+      },
+      {
+        "name": "Sky Blue (ฟ้าพาสเทล)",
+        "hex": "#87CEEB",
+        "season": "summer",
+        "image": "images/summer/shoes/sandals/Change_sandal_color_to_Lavender_202608051452.jpeg"
+      },
+      {
+        "name": "Teal Blue (ฟ้าอมเขียว)",
+        "hex": "#008080",
+        "season": "summer",
+        "image": "images/summer/shoes/sandals/Four_pairs_slide_sandals_white_202608051452.jpeg"
+      },
+      {
+        "name": "Rose Pink (ชมพูกุหลาบ)",
+        "hex": "#FFB6C1",
+        "season": "summer",
+        "image": "images/summer/shoes/sandals/Teal_classic_slide_sandals_202608051452.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-summer-sneakers",
+    "name": "Colorist Summer Pastel Low-Top Sneakers",
+    "category": "shoes",
+    "itemType": "sneakers",
+    "gender": "unisex",
+    "targetSeason": "summer",
     "price": 2290,
     "rating": 4.8,
-    "reviewsCount": 34,
-    "image": "assets/autumn/autumn_1.jpeg",
-    "description": "คาร์ดิแกนสีเขียวมะกอกสวมทับเสื้อยืดสีส้มอิฐ เอิร์ธโทนลงตัว อบอุ่น ผ่อนคลาย ดูดีมีเทสต์",
+    "reviewsCount": 77,
+    "image": "images/summer/shoes/sneakers/Change_sneakers_color_sky_blue_202608051452.jpeg",
+    "description": "รองเท้าสนีกเกอร์โทนสีฟ้าพาสเทลและบานเย็น คันติ้งพรีเมียม สวมใส่เบาสบาย",
     "isNew": true,
     "isBestSeller": false,
     "colors": [
       {
-        "name": "Olive Green",
-        "hex": "#A3B18A"
+        "name": "Soft Lavender (ม่วงลาเวนเดอร์)",
+        "hex": "#E6E6FA",
+        "season": "summer",
+        "image": "images/summer/shoes/sneakers/Change_sneakers_color_sky_blue_202608051452.jpeg"
       },
       {
-        "name": "Terracotta",
-        "hex": "#9A3412"
-      }
-    ]
-  },
-  {
-    "id": "prod-au-m4",
-    "name": "Espresso Brown Trench Coat",
-    "category": "clothing",
-    "gender": "men",
-    "targetSeason": "autumn",
-    "targetSubSeason": "deep_autumn",
-    "colorTone": "earthy",
-    "colorHex": "#78350F",
-    "price": 4890,
-    "rating": 4.9,
-    "reviewsCount": 39,
-    "image": "assets/autumn/autumn_1.jpeg",
-    "description": "ทรานช์โค้ทสีน้ำตาลเอสเพรสโซ่เข้ม สไตล์ L'Officiel Hommes ลุ่มลึก อบอุ่น ทรงเสน่ห์น่าค้นหา",
-    "isNew": false,
-    "isBestSeller": false,
-    "colors": [
-      {
-        "name": "Espresso Brown",
-        "hex": "#78350F"
+        "name": "Fuchsia Pink (บานเย็นซอฟต์)",
+        "hex": "#FF007F",
+        "season": "summer",
+        "image": "images/summer/shoes/sneakers/Change_sneakers_to_Fuchsia_Pink_202608051452.jpeg"
       },
       {
-        "name": "Warm Olive",
-        "hex": "#3A5A40"
+        "name": "Sky Blue (ฟ้าพาสเทล)",
+        "hex": "#87CEEB",
+        "season": "summer",
+        "image": "images/summer/shoes/sneakers/Change_sneakers_to_lavender_pastel_202608051452.jpeg"
+      },
+      {
+        "name": "Teal Blue (ฟ้าอมเขียว)",
+        "hex": "#008080",
+        "season": "summer",
+        "image": "images/summer/shoes/sneakers/Four_pairs_sneakers_white_backgr…_202608051452.jpeg"
+      },
+      {
+        "name": "Rose Pink (ชมพูกุหลาบ)",
+        "hex": "#FFB6C1",
+        "season": "summer",
+        "image": "images/summer/shoes/sneakers/Teal_classic_low-top_sneakers_202608051452.jpeg"
       }
-    ]
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
   },
   {
-    "id": "prod-au-m5",
-    "name": "Warm Copper Velvet Blazer",
+    "id": "prod-summer-croptops",
+    "name": "Colorist Summer Pastel Crop Top",
     "category": "clothing",
-    "gender": "men",
-    "targetSeason": "autumn",
-    "targetSubSeason": "warm_autumn",
-    "colorTone": "earthy",
-    "colorHex": "#D97706",
-    "price": 4290,
+    "itemType": "crop-tops",
+    "gender": "unisex",
+    "targetSeason": "summer",
+    "price": 1090,
     "rating": 4.8,
-    "reviewsCount": 26,
-    "image": "assets/autumn/autumn_1.jpeg",
-    "description": "เบลเซอร์ผ้ากำมะหยี่สีทองแดงบรอนซ์อุ่น สวมทับคอเต่าสีดำ ลักชัวรี โดดเด่นในงานปาร์ตี้กลางคืน",
-    "isNew": true,
-    "isBestSeller": false,
-    "colors": [
-      {
-        "name": "Copper Bronze",
-        "hex": "#D97706"
-      },
-      {
-        "name": "Jet Black",
-        "hex": "#111111"
-      }
-    ]
-  },
-  {
-    "id": "prod-wi-f1",
-    "name": "Royal Blue Satin Evening Dress",
-    "category": "clothing",
-    "gender": "women",
-    "targetSeason": "winter",
-    "targetSubSeason": "clear_winter",
-    "colorTone": "neon",
-    "colorHex": "#00B4D8",
-    "price": 4990,
-    "rating": 5,
-    "reviewsCount": 82,
-    "image": "assets/winter/winter_1.jpeg",
-    "description": "เดรสราตรีผ้าซาตินสีรอยัลบลูสดจัด สไตล์ Vogue Cover คอนทราสต์คมวาบ ขับเน้นผิว Cool Winter ให้สว่างจ้า",
-    "isNew": true,
-    "isBestSeller": true,
-    "colors": [
-      {
-        "name": "Royal Blue",
-        "hex": "#00B4D8"
-      },
-      {
-        "name": "Pure White",
-        "hex": "#FFFFFF"
-      }
-    ]
-  },
-  {
-    "id": "prod-wi-f2",
-    "name": "Cool Emerald Green Power Suit",
-    "category": "clothing",
-    "gender": "women",
-    "targetSeason": "winter",
-    "targetSubSeason": "cool_winter",
-    "colorTone": "neon",
-    "colorHex": "#00B4D8",
-    "price": 4190,
-    "rating": 4.9,
-    "reviewsCount": 54,
-    "image": "assets/winter/winter_1.jpeg",
-    "description": "ชุดสูทสีเขียวมรกตเย็นสดแมตช์เชิ้ตไหมพรีเมียมสีขาวบริสุทธิ์ เฉียบคม มั่นใจ สไตล์ผู้บริหารหญิงยุคใหม่",
-    "isNew": true,
-    "isBestSeller": true,
-    "colors": [
-      {
-        "name": "Emerald Green",
-        "hex": "#00B4D8"
-      },
-      {
-        "name": "Pure White",
-        "hex": "#FFFFFF"
-      }
-    ]
-  },
-  {
-    "id": "prod-wi-f3",
-    "name": "Pure White Coat & Fuchsia Pink Dress",
-    "category": "clothing",
-    "gender": "women",
-    "targetSeason": "winter",
-    "targetSubSeason": "deep_winter",
-    "colorTone": "neon",
-    "colorHex": "#7209B7",
-    "price": 4690,
-    "rating": 4.8,
-    "reviewsCount": 37,
-    "image": "assets/winter/winter_1.jpeg",
-    "description": "เสื้อโค้ทสีขาวบริสุทธิ์สวมทับเดรสสีชมพูฟูเชียสดจัด สไตล์ Harper's Bazaar โดดเด่น ออร่าพุ่งกระจาย",
-    "isNew": false,
-    "isBestSeller": false,
-    "colors": [
-      {
-        "name": "Fuchsia Pink",
-        "hex": "#7209B7"
-      },
-      {
-        "name": "Pure White",
-        "hex": "#FFFFFF"
-      }
-    ]
-  },
-  {
-    "id": "prod-wi-f4",
-    "name": "Cool Burgundy Velvet Gown",
-    "category": "clothing",
-    "gender": "women",
-    "targetSeason": "winter",
-    "targetSubSeason": "cool_winter",
-    "colorTone": "neon",
-    "colorHex": "#03045E",
-    "price": 5590,
-    "rating": 4.9,
-    "reviewsCount": 45,
-    "image": "assets/winter/winter_1.jpeg",
-    "description": "ชุดราตรีผ้ากำมะหยี่สีแดงเบอร์กันดีเย็นลุ่มลึก แมตช์เครื่องประดับเพชร เพิ่มเสน่ห์ลึกลับหรูหราสง่างาม",
-    "isNew": false,
-    "isBestSeller": true,
-    "colors": [
-      {
-        "name": "Cool Burgundy",
-        "hex": "#03045E"
-      },
-      {
-        "name": "Diamond Silver",
-        "hex": "#E0E0E0"
-      }
-    ]
-  },
-  {
-    "id": "prod-wi-f5",
-    "name": "Pure Black Leather & Icy Blue Scarf",
-    "category": "clothing",
-    "gender": "women",
-    "targetSeason": "winter",
-    "targetSubSeason": "clear_winter",
-    "colorTone": "neon",
-    "colorHex": "#00B4D8",
-    "price": 3690,
-    "rating": 4.8,
-    "reviewsCount": 29,
-    "image": "assets/winter/winter_1.jpeg",
-    "description": "แจ็กเก็ตหนังสีดำสนิทแมตช์ผ้าพันคอไหมสีฟ้าไอซีบลู สตรีทลุคชิค คมเข้ม คอนทราสต์จัดจ้าน",
-    "isNew": true,
-    "isBestSeller": false,
-    "colors": [
-      {
-        "name": "Pure Black",
-        "hex": "#111111"
-      },
-      {
-        "name": "Icy Blue",
-        "hex": "#00B4D8"
-      }
-    ]
-  },
-  {
-    "id": "prod-wi-m1",
-    "name": "Classic Pure Black & White Tuxedo",
-    "category": "clothing",
-    "gender": "men",
-    "targetSeason": "winter",
-    "targetSubSeason": "cool_winter",
-    "colorTone": "neon",
-    "colorHex": "#111111",
-    "price": 5990,
-    "rating": 5,
     "reviewsCount": 89,
-    "image": "assets/winter/winter_1.jpeg",
-    "description": "ชุดทักซิโด้สีดำสนิทสั่งตัดพิเศษคู่เชิ้ตขาวบริสุทธิ์ สไตล์ GQ Cover หล่อ คมเข้ม คลาสสิกไร้ที่ติ",
+    "image": "images/summer/tops/crop-tops/Four_short-sleeve_crop_tops_202608051405.jpeg",
+    "description": "เสื้อครอปเอวลอยสีพาสเทลน่ารัก สวมสบาย สดใสคลายร้อนต้อนรับชาว Summer",
     "isNew": true,
-    "isBestSeller": true,
+    "isBestSeller": false,
     "colors": [
       {
-        "name": "Pure Black",
-        "hex": "#111111"
+        "name": "Soft Lavender (ม่วงลาเวนเดอร์)",
+        "hex": "#E6E6FA",
+        "season": "summer",
+        "image": "images/summer/tops/crop-tops/Four_short-sleeve_crop_tops_202608051405.jpeg"
       },
       {
-        "name": "Pure White",
-        "hex": "#FFFFFF"
+        "name": "Fuchsia Pink (บานเย็นซอฟต์)",
+        "hex": "#FF007F",
+        "season": "summer",
+        "image": "images/summer/tops/crop-tops/Lavender_pastel_crop_top_202608051405.jpeg"
+      },
+      {
+        "name": "Sky Blue (ฟ้าพาสเทล)",
+        "hex": "#87CEEB",
+        "season": "summer",
+        "image": "images/summer/tops/crop-tops/Short-sleeve_crop_top_Fuchsia_202608051405.jpeg"
+      },
+      {
+        "name": "Teal Blue (ฟ้าอมเขียว)",
+        "hex": "#008080",
+        "season": "summer",
+        "image": "images/summer/tops/crop-tops/Short-sleeve_crop_top_Sky_Blue_202608051405.jpeg"
+      },
+      {
+        "name": "Rose Pink (ชมพูกุหลาบ)",
+        "hex": "#FFB6C1",
+        "season": "summer",
+        "image": "images/summer/tops/crop-tops/Short-sleeve_crop_top_teal_202608051405.jpeg"
       }
-    ]
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
   },
   {
-    "id": "prod-wi-m2",
-    "name": "Sharp Midnight Blue Suit",
+    "id": "prod-summer-shirts",
+    "name": "Colorist Summer Breezy Linen Shirt",
     "category": "clothing",
-    "gender": "men",
-    "targetSeason": "winter",
-    "targetSubSeason": "clear_winter",
-    "colorTone": "neon",
-    "colorHex": "#03045E",
-    "price": 4890,
+    "itemType": "shirts",
+    "gender": "unisex",
+    "targetSeason": "summer",
+    "price": 1690,
     "rating": 4.9,
-    "reviewsCount": 61,
-    "image": "assets/winter/winter_1.jpeg",
-    "description": "สูททรงสลิมสีมิดไนท์บลูเข้มแมตช์เนกไทเงิน คมเข้ม อนาคตนิยม เสริมโครงหน้าให้ดูโดดเด่น",
+    "reviewsCount": 92,
+    "image": "images/summer/tops/shirts/Change_shirt_color_to_blue_202608051451.jpeg",
+    "description": "เสื้อเชิ้ตลินินแขนสั้น/แขนยาว ระบายความร้อนดีเยี่ยม โทนสีฟ้าอมเขียวซอฟต์ๆ",
     "isNew": true,
     "isBestSeller": true,
     "colors": [
       {
-        "name": "Midnight Blue",
-        "hex": "#03045E"
+        "name": "Soft Lavender (ม่วงลาเวนเดอร์)",
+        "hex": "#E6E6FA",
+        "season": "summer",
+        "image": "images/summer/tops/shirts/Change_shirt_color_to_blue_202608051451.jpeg"
       },
       {
-        "name": "Cool Silver",
-        "hex": "#C0C0C0"
+        "name": "Fuchsia Pink (บานเย็นซอฟต์)",
+        "hex": "#FF007F",
+        "season": "summer",
+        "image": "images/summer/tops/shirts/Change_shirt_color_to_Fuchsia_202608051451.jpeg"
+      },
+      {
+        "name": "Sky Blue (ฟ้าพาสเทล)",
+        "hex": "#87CEEB",
+        "season": "summer",
+        "image": "images/summer/tops/shirts/Change_shirt_color_to_lavender_202608051451.jpeg"
+      },
+      {
+        "name": "Teal Blue (ฟ้าอมเขียว)",
+        "hex": "#008080",
+        "season": "summer",
+        "image": "images/summer/tops/shirts/Four_shirts_displayed_side-by-side_202608051451.jpeg"
+      },
+      {
+        "name": "Rose Pink (ชมพูกุหลาบ)",
+        "hex": "#FFB6C1",
+        "season": "summer",
+        "image": "images/summer/tops/shirts/Teal_button-up_shirt_flat_lay_202608051451.jpeg"
       }
-    ]
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
   },
   {
-    "id": "prod-wi-m3",
-    "name": "Deep Crimson Knit Sweater",
+    "id": "prod-summer-tshirts",
+    "name": "Colorist Summer Pastel Tee",
     "category": "clothing",
-    "gender": "men",
-    "targetSeason": "winter",
-    "targetSubSeason": "deep_winter",
-    "colorTone": "neon",
-    "colorHex": "#7209B7",
-    "price": 2390,
+    "itemType": "t-shirts",
+    "gender": "unisex",
+    "targetSeason": "summer",
+    "price": 1290,
     "rating": 4.8,
-    "reviewsCount": 42,
-    "image": "assets/winter/winter_1.jpeg",
-    "description": "สเวตเตอร์ถักสีแดงคริมสันเข้ม สไตล์ L'Officiel Hommes โทนสีสดชัด ขับเน้นสันกรามและผิวโทนเย็น",
-    "isNew": false,
-    "isBestSeller": false,
-    "colors": [
-      {
-        "name": "Deep Crimson",
-        "hex": "#7209B7"
-      },
-      {
-        "name": "Jet Black",
-        "hex": "#111111"
-      }
-    ]
-  },
-  {
-    "id": "prod-wi-m4",
-    "name": "Icy Grey Oversized Wool Coat",
-    "category": "clothing",
-    "gender": "men",
-    "targetSeason": "winter",
-    "targetSubSeason": "cool_winter",
-    "colorTone": "neon",
-    "colorHex": "#00B4D8",
-    "price": 4690,
-    "rating": 4.7,
-    "reviewsCount": 33,
-    "image": "assets/winter/winter_1.jpeg",
-    "description": "เสื้อโค้ทผ้าวูลสีเทาไอซีสวมทับคอเต่าดำสนิท สไตล์มินิมอล ฟิวเจอร์ริสติก หล่อ เท่ เย็นยะเยือก",
+    "reviewsCount": 98,
+    "image": "images/summer/tops/t-shirts/Change_t-shirt_color_to_blue_202608051451.jpeg",
+    "description": "เสื้อยืดคอกลมสีพาสเทลโทนเย็น ขับเน้นผิว Cool Undertone ให้ดูละมุนและมีเสน่ห์",
     "isNew": true,
     "isBestSeller": false,
     "colors": [
       {
-        "name": "Icy Grey",
-        "hex": "#D6DBDF"
+        "name": "Soft Lavender (ม่วงลาเวนเดอร์)",
+        "hex": "#E6E6FA",
+        "season": "summer",
+        "image": "images/summer/tops/t-shirts/Change_t-shirt_color_to_blue_202608051451.jpeg"
       },
       {
-        "name": "Pure Black",
-        "hex": "#111111"
+        "name": "Fuchsia Pink (บานเย็นซอฟต์)",
+        "hex": "#FF007F",
+        "season": "summer",
+        "image": "images/summer/tops/t-shirts/Change_t-shirt_color_to_lavender_202608051451.jpeg"
+      },
+      {
+        "name": "Sky Blue (ฟ้าพาสเทล)",
+        "hex": "#87CEEB",
+        "season": "summer",
+        "image": "images/summer/tops/t-shirts/Change_t-shirt_color_to_pink_202608051451.jpeg"
+      },
+      {
+        "name": "Teal Blue (ฟ้าอมเขียว)",
+        "hex": "#008080",
+        "season": "summer",
+        "image": "images/summer/tops/t-shirts/Four_t-shirts_displayed_side-by-…_202608051451.jpeg"
+      },
+      {
+        "name": "Rose Pink (ชมพูกุหลาบ)",
+        "hex": "#FFB6C1",
+        "season": "summer",
+        "image": "images/summer/tops/t-shirts/Teal_classic_short-sleeve_t-shirt_202608051451.jpeg"
       }
-    ]
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
   },
   {
-    "id": "prod-wi-m5",
-    "name": "Vivid True Red Leather Jacket",
+    "id": "prod-summer-tanktops",
+    "name": "Colorist Summer Sleeveless Tank Top",
     "category": "clothing",
-    "gender": "men",
-    "targetSeason": "winter",
-    "targetSubSeason": "clear_winter",
-    "colorTone": "neon",
-    "colorHex": "#FF007F",
-    "price": 3990,
+    "itemType": "tank-tops",
+    "gender": "unisex",
+    "targetSeason": "summer",
+    "price": 890,
+    "rating": 4.7,
+    "reviewsCount": 114,
+    "image": "images/summer/tops/tank-tops/Change_tank_top_color_Fuchsia_202608051451.jpeg",
+    "description": "เสื้อสายเดี่ยว/กล้ามทรงสปอร์ต ผ้านิ่มยืดหยุ่นสูง โทนสีฟ้าพาสเทลและม่วงลาเวนเดอร์",
+    "isNew": true,
+    "isBestSeller": false,
+    "colors": [
+      {
+        "name": "Soft Lavender (ม่วงลาเวนเดอร์)",
+        "hex": "#E6E6FA",
+        "season": "summer",
+        "image": "images/summer/tops/tank-tops/Change_tank_top_color_Fuchsia_202608051451.jpeg"
+      },
+      {
+        "name": "Fuchsia Pink (บานเย็นซอฟต์)",
+        "hex": "#FF007F",
+        "season": "summer",
+        "image": "images/summer/tops/tank-tops/Change_tank_top_color_lavender_202608051451.jpeg"
+      },
+      {
+        "name": "Sky Blue (ฟ้าพาสเทล)",
+        "hex": "#87CEEB",
+        "season": "summer",
+        "image": "images/summer/tops/tank-tops/Change_tank_top_color_sky_202608051451.jpeg"
+      },
+      {
+        "name": "Teal Blue (ฟ้าอมเขียว)",
+        "hex": "#008080",
+        "season": "summer",
+        "image": "images/summer/tops/tank-tops/Four_tank_tops_displayed_side-by…_202608051451.jpeg"
+      },
+      {
+        "name": "Rose Pink (ชมพูกุหลาบ)",
+        "hex": "#FFB6C1",
+        "season": "summer",
+        "image": "images/summer/tops/tank-tops/Teal_classic_sleeveless_tank_top_202608051451.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-autumn-bags",
+    "name": "Colorist Autumn Leather Tote Bag",
+    "category": "accessories",
+    "itemType": "bags",
+    "gender": "unisex",
+    "targetSeason": "autumn",
+    "price": 2490,
+    "rating": 4.8,
+    "reviewsCount": 75,
+    "image": "images/autumn/accessories/bags/Leather_handbag_on_white_background_202608051121.jpeg",
+    "description": "กระเป๋าโท้ทหนังทรงกว้าง ความจุเยอะ หนังนุ่มพรีเมียม โทนสีขับออร่า Autumn",
+    "isNew": true,
+    "isBestSeller": false,
+    "colors": [
+      {
+        "name": "Burnt Orange (ส้มอิฐ)",
+        "hex": "#CC5500",
+        "season": "autumn",
+        "image": "images/autumn/accessories/bags/Leather_handbag_on_white_background_202608051121.jpeg"
+      },
+      {
+        "name": "Mustard Yellow (เหลืองมัสตาร์ด)",
+        "hex": "#E1AD01",
+        "season": "autumn",
+        "image": "images/autumn/accessories/bags/Leather_handbag_on_white_background_202608051122 (1).jpeg"
+      },
+      {
+        "name": "Olive Green (เขียวมะกอก)",
+        "hex": "#556B2F",
+        "season": "autumn",
+        "image": "images/autumn/accessories/bags/Leather_handbag_on_white_background_202608051122 (2).jpeg"
+      },
+      {
+        "name": "Warm Brown (น้ำตาลอบอุ่น)",
+        "hex": "#8B4513",
+        "season": "autumn",
+        "image": "images/autumn/accessories/bags/Leather_handbag_on_white_background_202608051122.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-autumn-scarves",
+    "name": "Colorist Autumn Wool Cashmere Scarf",
+    "category": "accessories",
+    "itemType": "scarves",
+    "gender": "unisex",
+    "targetSeason": "autumn",
+    "price": 1190,
     "rating": 4.9,
-    "reviewsCount": 55,
-    "image": "assets/winter/winter_1.jpeg",
-    "description": "แจ็กเก็ตหนังสีแดงสดทรูเรดแมตช์เสื้อยืดขาวบริสุทธิ์ สตรีทลุคสุดมั่น คอนทราสต์จัดจ้านสะกดทุกสายตา",
+    "reviewsCount": 62,
+    "image": "images/autumn/accessories/scarves/Change_scarf_color_to_Burnt_202608051122.jpeg",
+    "description": "ผ้าพันคอผ้าพรีเมียมวูลผสมแคชเมียร์ ผ้านุ่มอุ่นสบาย ลายถักประณีต",
     "isNew": true,
     "isBestSeller": true,
     "colors": [
       {
-        "name": "Vivid True Red",
-        "hex": "#FF007F"
+        "name": "Burnt Orange (ส้มอิฐ)",
+        "hex": "#CC5500",
+        "season": "autumn",
+        "image": "images/autumn/accessories/scarves/Change_scarf_color_to_Burnt_202608051122.jpeg"
       },
       {
-        "name": "Pure White",
-        "hex": "#FFFFFF"
+        "name": "Mustard Yellow (เหลืองมัสตาร์ด)",
+        "hex": "#E1AD01",
+        "season": "autumn",
+        "image": "images/autumn/accessories/scarves/Change_scarf_color_to_Olive_202608051122.jpeg"
+      },
+      {
+        "name": "Olive Green (เขียวมะกอก)",
+        "hex": "#556B2F",
+        "season": "autumn",
+        "image": "images/autumn/accessories/scarves/Change_scarf_color_to_yellow_202608051122.jpeg"
+      },
+      {
+        "name": "Warm Brown (น้ำตาลอบอุ่น)",
+        "hex": "#8B4513",
+        "season": "autumn",
+        "image": "images/autumn/accessories/scarves/Soft_woven_scarf_folded_white_202608051122.jpeg"
       }
-    ]
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-autumn-chinos",
+    "name": "Colorist Autumn Chino Pants",
+    "category": "clothing",
+    "itemType": "chinos",
+    "gender": "unisex",
+    "targetSeason": "autumn",
+    "price": 1790,
+    "rating": 4.8,
+    "reviewsCount": 64,
+    "image": "images/autumn/bottoms/chinos/Change_trousers_color_Olive_Green_202608051050.jpeg",
+    "description": "กางเกงชิโน่ทรงสลิมฟิตผ้ายืดหยุ่น โทนสีอุ่นใส่ง่าย เพิ่มความภูมิฐานและมีสไตล์",
+    "isNew": true,
+    "isBestSeller": false,
+    "colors": [
+      {
+        "name": "Burnt Orange (ส้มอิฐ)",
+        "hex": "#CC5500",
+        "season": "autumn",
+        "image": "images/autumn/bottoms/chinos/Change_trousers_color_Olive_Green_202608051050.jpeg"
+      },
+      {
+        "name": "Mustard Yellow (เหลืองมัสตาร์ด)",
+        "hex": "#E1AD01",
+        "season": "autumn",
+        "image": "images/autumn/bottoms/chinos/Change_trousers_color_to_brown_202608051050.jpeg"
+      },
+      {
+        "name": "Olive Green (เขียวมะกอก)",
+        "hex": "#556B2F",
+        "season": "autumn",
+        "image": "images/autumn/bottoms/chinos/Change_trousers_to_Burnt_Orange_202608051050.jpeg"
+      },
+      {
+        "name": "Warm Brown (น้ำตาลอบอุ่น)",
+        "hex": "#8B4513",
+        "season": "autumn",
+        "image": "images/autumn/bottoms/chinos/Change_trousers_to_mustard_yellow_202608051050.jpeg"
+      },
+      {
+        "name": "Caramel Brown (น้ำตาลคาราเมล)",
+        "hex": "#A0522D",
+        "season": "autumn",
+        "image": "images/autumn/bottoms/chinos/Men's_Chino_Pants_studio_photo_202608051050.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-autumn-jeans",
+    "name": "Colorist Autumn Vintage Denim Jeans",
+    "category": "clothing",
+    "itemType": "jeans",
+    "gender": "unisex",
+    "targetSeason": "autumn",
+    "price": 1890,
+    "rating": 4.9,
+    "reviewsCount": 90,
+    "image": "images/autumn/bottoms/jeans/Change_denim_pants_color_brown_202608051050.jpeg",
+    "description": "กางเกงยีนส์เดนิมทรงกระบอกเล็ก ฟอกสีโทนอุ่นสไตล์วินเทจ แมตช์เข้าชุดง่าย",
+    "isNew": true,
+    "isBestSeller": true,
+    "colors": [
+      {
+        "name": "Burnt Orange (ส้มอิฐ)",
+        "hex": "#CC5500",
+        "season": "autumn",
+        "image": "images/autumn/bottoms/jeans/Change_denim_pants_color_brown_202608051050.jpeg"
+      },
+      {
+        "name": "Mustard Yellow (เหลืองมัสตาร์ด)",
+        "hex": "#E1AD01",
+        "season": "autumn",
+        "image": "images/autumn/bottoms/jeans/Change_denim_pants_Olive_Green_202608051050.jpeg"
+      },
+      {
+        "name": "Olive Green (เขียวมะกอก)",
+        "hex": "#556B2F",
+        "season": "autumn",
+        "image": "images/autumn/bottoms/jeans/Change_denim_pants_to_burnt_202608051050.jpeg"
+      },
+      {
+        "name": "Warm Brown (น้ำตาลอบอุ่น)",
+        "hex": "#8B4513",
+        "season": "autumn",
+        "image": "images/autumn/bottoms/jeans/Change_denim_pants_to_yellow_202608051050.jpeg"
+      },
+      {
+        "name": "Caramel Brown (น้ำตาลคาราเมล)",
+        "hex": "#A0522D",
+        "season": "autumn",
+        "image": "images/autumn/bottoms/jeans/Denim_jeans_on_white_background_202608051050.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-autumn-pants",
+    "name": "Colorist Autumn Tailored Trousers",
+    "category": "clothing",
+    "itemType": "pants",
+    "gender": "unisex",
+    "targetSeason": "autumn",
+    "price": 1990,
+    "rating": 4.8,
+    "reviewsCount": 52,
+    "image": "images/autumn/bottoms/pants/Change_pants_color_Burnt_Orange_202608051050.jpeg",
+    "description": "กางเกงสแล็คขากระบอกตรง คัดสรรผ้าเนื้อละเอียด ทรงสวยเป๊ะสำหรับสายแคชชวลและทางการ",
+    "isNew": true,
+    "isBestSeller": false,
+    "colors": [
+      {
+        "name": "Burnt Orange (ส้มอิฐ)",
+        "hex": "#CC5500",
+        "season": "autumn",
+        "image": "images/autumn/bottoms/pants/Change_pants_color_Burnt_Orange_202608051050.jpeg"
+      },
+      {
+        "name": "Mustard Yellow (เหลืองมัสตาร์ด)",
+        "hex": "#E1AD01",
+        "season": "autumn",
+        "image": "images/autumn/bottoms/pants/Change_pants_color_to_Olive_202608051050.jpeg"
+      },
+      {
+        "name": "Olive Green (เขียวมะกอก)",
+        "hex": "#556B2F",
+        "season": "autumn",
+        "image": "images/autumn/bottoms/pants/Change_pants_color_to_Warm_202608051050.jpeg"
+      },
+      {
+        "name": "Warm Brown (น้ำตาลอบอุ่น)",
+        "hex": "#8B4513",
+        "season": "autumn",
+        "image": "images/autumn/bottoms/pants/Change_pants_color_to_yellow_202608051050.jpeg"
+      },
+      {
+        "name": "Caramel Brown (น้ำตาลคาราเมล)",
+        "hex": "#A0522D",
+        "season": "autumn",
+        "image": "images/autumn/bottoms/pants/Pants_in_caramel_brown_202608051050.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-autumn-skirts",
+    "name": "Colorist Autumn Midi Pleated Skirt",
+    "category": "clothing",
+    "itemType": "skirts",
+    "gender": "unisex",
+    "targetSeason": "autumn",
+    "price": 1490,
+    "rating": 4.7,
+    "reviewsCount": 43,
+    "image": "images/autumn/bottoms/skirts/A-line_midi_skirt_brown_202608051050.jpeg",
+    "description": "กระโปรงอัดพลีทความยาวระดับเข่า สีนวลตาขับเรียวขาให้ดูเรียวยาวทรงเสน่ห์",
+    "isNew": true,
+    "isBestSeller": false,
+    "colors": [
+      {
+        "name": "Burnt Orange (ส้มอิฐ)",
+        "hex": "#CC5500",
+        "season": "autumn",
+        "image": "images/autumn/bottoms/skirts/A-line_midi_skirt_brown_202608051050.jpeg"
+      },
+      {
+        "name": "Mustard Yellow (เหลืองมัสตาร์ด)",
+        "hex": "#E1AD01",
+        "season": "autumn",
+        "image": "images/autumn/bottoms/skirts/Change_midi_skirt_color_brown_202608051050.jpeg"
+      },
+      {
+        "name": "Olive Green (เขียวมะกอก)",
+        "hex": "#556B2F",
+        "season": "autumn",
+        "image": "images/autumn/bottoms/skirts/Change_midi_skirt_color_burnt_202608051050.jpeg"
+      },
+      {
+        "name": "Warm Brown (น้ำตาลอบอุ่น)",
+        "hex": "#8B4513",
+        "season": "autumn",
+        "image": "images/autumn/bottoms/skirts/Change_midi_skirt_color_Olive_202608051050.jpeg"
+      },
+      {
+        "name": "Caramel Brown (น้ำตาลคาราเมล)",
+        "hex": "#A0522D",
+        "season": "autumn",
+        "image": "images/autumn/bottoms/skirts/Change_skirt_color_to_yellow_202608051050.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-autumn-boots",
+    "name": "Colorist Autumn Leather Ankle Boots",
+    "category": "shoes",
+    "itemType": "boots",
+    "gender": "unisex",
+    "targetSeason": "autumn",
+    "price": 3290,
+    "rating": 5,
+    "reviewsCount": 110,
+    "image": "images/autumn/shoes/boots/Leather_ankle_boots_burnt_orange_202608051111.jpeg",
+    "description": "รองเท้าบูตหนังข้อสั้น งานตัดเย็บพรีเมียม หนังนุ่มใส่สบาย เสริมลุคสุดชิค",
+    "isNew": true,
+    "isBestSeller": true,
+    "colors": [
+      {
+        "name": "Burnt Orange (ส้มอิฐ)",
+        "hex": "#CC5500",
+        "season": "autumn",
+        "image": "images/autumn/shoes/boots/Leather_ankle_boots_burnt_orange_202608051111.jpeg"
+      },
+      {
+        "name": "Mustard Yellow (เหลืองมัสตาร์ด)",
+        "hex": "#E1AD01",
+        "season": "autumn",
+        "image": "images/autumn/shoes/boots/Leather_ankle_boots_Mustard_Yellow_202608051111.jpeg"
+      },
+      {
+        "name": "Olive Green (เขียวมะกอก)",
+        "hex": "#556B2F",
+        "season": "autumn",
+        "image": "images/autumn/shoes/boots/Leather_ankle_boots_white_backgr…_202608051111 (1).jpeg"
+      },
+      {
+        "name": "Warm Brown (น้ำตาลอบอุ่น)",
+        "hex": "#8B4513",
+        "season": "autumn",
+        "image": "images/autumn/shoes/boots/Leather_ankle_boots_white_backgr…_202608051111.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-autumn-loafers",
+    "name": "Colorist Autumn Classic Loafers",
+    "category": "shoes",
+    "itemType": "loafers",
+    "gender": "unisex",
+    "targetSeason": "autumn",
+    "price": 2690,
+    "rating": 4.9,
+    "reviewsCount": 88,
+    "image": "images/autumn/shoes/loafers/Leather_loafers_on_white_background_202608051111 (1).jpeg",
+    "description": "รองเท้าโลฟเฟอร์หนังแท้ ทรงคลาสสิก โทนสีคาราเมลและน้ำตาลเข้ม เสริมลุคเรียบหรู",
+    "isNew": true,
+    "isBestSeller": true,
+    "colors": [
+      {
+        "name": "Burnt Orange (ส้มอิฐ)",
+        "hex": "#CC5500",
+        "season": "autumn",
+        "image": "images/autumn/shoes/loafers/Leather_loafers_on_white_background_202608051111 (1).jpeg"
+      },
+      {
+        "name": "Mustard Yellow (เหลืองมัสตาร์ด)",
+        "hex": "#E1AD01",
+        "season": "autumn",
+        "image": "images/autumn/shoes/loafers/Leather_loafers_on_white_background_202608051111 (2).jpeg"
+      },
+      {
+        "name": "Olive Green (เขียวมะกอก)",
+        "hex": "#556B2F",
+        "season": "autumn",
+        "image": "images/autumn/shoes/loafers/Leather_loafers_on_white_background_202608051111 (3).jpeg"
+      },
+      {
+        "name": "Warm Brown (น้ำตาลอบอุ่น)",
+        "hex": "#8B4513",
+        "season": "autumn",
+        "image": "images/autumn/shoes/loafers/Leather_loafers_on_white_background_202608051111.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-autumn-hoodies",
+    "name": "Colorist Autumn Pullover Hoodie",
+    "category": "clothing",
+    "itemType": "hoodies",
+    "gender": "unisex",
+    "targetSeason": "autumn",
+    "price": 2290,
+    "rating": 4.9,
+    "reviewsCount": 112,
+    "image": "images/autumn/tops/hoodies/Pullover_hoodie_burnt_orange_color_202608051027.jpeg",
+    "description": "เสื้อฮู้ดดี้ผ้าฟลีซหนานุ่ม คัดสรรโทนสีเอิร์ธโทนตามทฤษฎี Autumn Personal Color เพื่อขับออร่าให้ผิวโทนอุ่น",
+    "isNew": true,
+    "isBestSeller": true,
+    "colors": [
+      {
+        "name": "Burnt Orange (ส้มอิฐ)",
+        "hex": "#CC5500",
+        "season": "autumn",
+        "image": "images/autumn/tops/hoodies/Pullover_hoodie_burnt_orange_color_202608051027.jpeg"
+      },
+      {
+        "name": "Mustard Yellow (เหลืองมัสตาร์ด)",
+        "hex": "#E1AD01",
+        "season": "autumn",
+        "image": "images/autumn/tops/hoodies/Pullover_hoodie_flat_lay_white_202608051027 (1).jpeg"
+      },
+      {
+        "name": "Olive Green (เขียวมะกอก)",
+        "hex": "#556B2F",
+        "season": "autumn",
+        "image": "images/autumn/tops/hoodies/Pullover_hoodie_flat_lay_white_202608051027.jpeg"
+      },
+      {
+        "name": "Warm Brown (น้ำตาลอบอุ่น)",
+        "hex": "#8B4513",
+        "season": "autumn",
+        "image": "images/autumn/tops/hoodies/Pullover_hoodie_Mustard_Yellow_202608051027.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-autumn-jackets",
+    "name": "Colorist Autumn Biker & Zip Jacket",
+    "category": "clothing",
+    "itemType": "jackets",
+    "gender": "unisex",
+    "targetSeason": "autumn",
+    "price": 2990,
+    "rating": 5,
+    "reviewsCount": 94,
+    "image": "images/autumn/tops/jackets/Change_jacket_color_to_brown_202608051027.jpeg",
+    "description": "เสื้อแจ็กเก็ตสตรีทไบค์เกอร์ คัทติ้งพรีเมียม โทนสีคลาสสิกเสริมลุคสง่างามและโดดเด่น",
+    "isNew": true,
+    "isBestSeller": true,
+    "colors": [
+      {
+        "name": "Burnt Orange (ส้มอิฐ)",
+        "hex": "#CC5500",
+        "season": "autumn",
+        "image": "images/autumn/tops/jackets/Change_jacket_color_to_brown_202608051027.jpeg"
+      },
+      {
+        "name": "Mustard Yellow (เหลืองมัสตาร์ด)",
+        "hex": "#E1AD01",
+        "season": "autumn",
+        "image": "images/autumn/tops/jackets/Change_jacket_color_to_Burnt_202608051027.jpeg"
+      },
+      {
+        "name": "Olive Green (เขียวมะกอก)",
+        "hex": "#556B2F",
+        "season": "autumn",
+        "image": "images/autumn/tops/jackets/Change_jacket_color_to_Olive_202608051027.jpeg"
+      },
+      {
+        "name": "Warm Brown (น้ำตาลอบอุ่น)",
+        "hex": "#8B4513",
+        "season": "autumn",
+        "image": "images/autumn/tops/jackets/Change_jacket_color_to_yellow_202608051027.jpeg"
+      },
+      {
+        "name": "Caramel Brown (น้ำตาลคาราเมล)",
+        "hex": "#A0522D",
+        "season": "autumn",
+        "image": "images/autumn/tops/jackets/Leather_biker_jacket_floating_co…_202608051027.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-autumn-shirts",
+    "name": "Colorist Autumn Oxford Shirt",
+    "category": "clothing",
+    "itemType": "shirts",
+    "gender": "unisex",
+    "targetSeason": "autumn",
+    "price": 1590,
+    "rating": 4.7,
+    "reviewsCount": 78,
+    "image": "images/autumn/tops/shirts/Brown_Oxford_shirt_flat_lay_202608051027.jpeg",
+    "description": "เสื้อเชิ้ตผ้าอ็อกฟอร์ดเนื้อพรีเมียม คัดเกรดสีน้ำตาลอบอุ่นใส่ทำงานหรือเที่ยวได้ทุกลุค",
+    "isNew": true,
+    "isBestSeller": false,
+    "colors": [
+      {
+        "name": "Burnt Orange (ส้มอิฐ)",
+        "hex": "#CC5500",
+        "season": "autumn",
+        "image": "images/autumn/tops/shirts/Brown_Oxford_shirt_flat_lay_202608051027.jpeg"
+      },
+      {
+        "name": "Mustard Yellow (เหลืองมัสตาร์ด)",
+        "hex": "#E1AD01",
+        "season": "autumn",
+        "image": "images/autumn/tops/shirts/Change_shirt_color_to_brown_202608051027.jpeg"
+      },
+      {
+        "name": "Olive Green (เขียวมะกอก)",
+        "hex": "#556B2F",
+        "season": "autumn",
+        "image": "images/autumn/tops/shirts/Change_shirt_color_to_Burnt_202608051027.jpeg"
+      },
+      {
+        "name": "Warm Brown (น้ำตาลอบอุ่น)",
+        "hex": "#8B4513",
+        "season": "autumn",
+        "image": "images/autumn/tops/shirts/Change_shirt_color_to_Olive_202608051027.jpeg"
+      },
+      {
+        "name": "Caramel Brown (น้ำตาลคาราเมล)",
+        "hex": "#A0522D",
+        "season": "autumn",
+        "image": "images/autumn/tops/shirts/Change_shirt_color_to_yellow_202608051027.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-autumn-sweaters",
+    "name": "Colorist Autumn Knit Sweater",
+    "category": "clothing",
+    "itemType": "sweaters",
+    "gender": "unisex",
+    "targetSeason": "autumn",
+    "price": 1990,
+    "rating": 4.8,
+    "reviewsCount": 86,
+    "image": "images/autumn/tops/sweaters/Change_sweatshirt_color_Burnt_Or…_202608051027.jpeg",
+    "description": "เสื้อสเวตเตอร์ไหมพรมคอกลมถักละเอียด ผ้านุ่มสวมสบาย ปรับเฉดสีโทนอุ่นเพิ่มความน่าค้นหาสำหรับชาว Autumn",
+    "isNew": true,
+    "isBestSeller": false,
+    "colors": [
+      {
+        "name": "Burnt Orange (ส้มอิฐ)",
+        "hex": "#CC5500",
+        "season": "autumn",
+        "image": "images/autumn/tops/sweaters/Change_sweatshirt_color_Burnt_Or…_202608051027.jpeg"
+      },
+      {
+        "name": "Mustard Yellow (เหลืองมัสตาร์ด)",
+        "hex": "#E1AD01",
+        "season": "autumn",
+        "image": "images/autumn/tops/sweaters/Change_sweatshirt_color_to_brown_202608051027.jpeg"
+      },
+      {
+        "name": "Olive Green (เขียวมะกอก)",
+        "hex": "#556B2F",
+        "season": "autumn",
+        "image": "images/autumn/tops/sweaters/Crewneck_sweatshirt_Mustard_Yellow_202608051027.jpeg"
+      },
+      {
+        "name": "Warm Brown (น้ำตาลอบอุ่น)",
+        "hex": "#8B4513",
+        "season": "autumn",
+        "image": "images/autumn/tops/sweaters/Crewneck_sweatshirt_Olive_Green_202608051027.jpeg"
+      },
+      {
+        "name": "Caramel Brown (น้ำตาลคาราเมล)",
+        "hex": "#A0522D",
+        "season": "autumn",
+        "image": "images/autumn/tops/sweaters/Crewneck_sweatshirt_on_white_bac…_202608051027.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-winter-beanies",
+    "name": "Colorist Winter Ribbed Knit Beanie",
+    "category": "accessories",
+    "itemType": "beanies",
+    "gender": "unisex",
+    "targetSeason": "winter",
+    "price": 790,
+    "rating": 4.8,
+    "reviewsCount": 83,
+    "image": "images/winter/accessories/beanies/Change_beanie_color_Charcoal_Black_202608051604.jpeg",
+    "description": "หมวกไหมพรมถักร่อง กันหนาวนุ่มนวล โทนสีสดใสจัดจ้านเพิ่มกิมมิกให้ชุด",
+    "isNew": true,
+    "isBestSeller": false,
+    "colors": [
+      {
+        "name": "Cobalt Blue (น้ำเงินโคบอลต์)",
+        "hex": "#0047AB",
+        "season": "winter",
+        "image": "images/winter/accessories/beanies/Change_beanie_color_Charcoal_Black_202608051604.jpeg"
+      },
+      {
+        "name": "Crimson Red (แดงคริมสัน)",
+        "hex": "#DC143C",
+        "season": "winter",
+        "image": "images/winter/accessories/beanies/Change_beanie_color_to_blue_202608051604.jpeg"
+      },
+      {
+        "name": "Charcoal Black (ดำชาโคล)",
+        "hex": "#111111",
+        "season": "winter",
+        "image": "images/winter/accessories/beanies/Change_beanie_color_to_red_202608051604.jpeg"
+      },
+      {
+        "name": "Pure White (ขาวบริสุทธิ์)",
+        "hex": "#FFFFFF",
+        "season": "winter",
+        "image": "images/winter/accessories/beanies/Four_knit_beanies_displayed_202608051604.jpeg"
+      },
+      {
+        "name": "Emerald Green (เขียวมรกต)",
+        "hex": "#50C878",
+        "season": "winter",
+        "image": "images/winter/accessories/beanies/White_classic_ribbed_knit_beanie_202608051604.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-winter-gloves",
+    "name": "Colorist Winter Classic Leather Gloves",
+    "category": "accessories",
+    "itemType": "gloves",
+    "gender": "unisex",
+    "targetSeason": "winter",
+    "price": 1190,
+    "rating": 4.9,
+    "reviewsCount": 67,
+    "image": "images/winter/accessories/gloves/Change_gloves_color_Crimson_Red_202608051604.jpeg",
+    "description": "ถุงมือหนังแท้บุขนอุ่นด้านใน กระชับมือ แมตช์กับชุดโค้ตได้อย่างหรูหรา",
+    "isNew": true,
+    "isBestSeller": true,
+    "colors": [
+      {
+        "name": "Cobalt Blue (น้ำเงินโคบอลต์)",
+        "hex": "#0047AB",
+        "season": "winter",
+        "image": "images/winter/accessories/gloves/Change_gloves_color_Crimson_Red_202608051604.jpeg"
+      },
+      {
+        "name": "Crimson Red (แดงคริมสัน)",
+        "hex": "#DC143C",
+        "season": "winter",
+        "image": "images/winter/accessories/gloves/Change_gloves_to_Charcoal_Black_202608051604.jpeg"
+      },
+      {
+        "name": "Charcoal Black (ดำชาโคล)",
+        "hex": "#111111",
+        "season": "winter",
+        "image": "images/winter/accessories/gloves/Change_gloves_to_Cobalt_Blue_202608051604.jpeg"
+      },
+      {
+        "name": "Pure White (ขาวบริสุทธิ์)",
+        "hex": "#FFFFFF",
+        "season": "winter",
+        "image": "images/winter/accessories/gloves/Four_pairs_leather_gloves_displayed_202608051604.jpeg"
+      },
+      {
+        "name": "Emerald Green (เขียวมรกต)",
+        "hex": "#50C878",
+        "season": "winter",
+        "image": "images/winter/accessories/gloves/White_classic_leather_gloves_202608051604.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-winter-jeans",
+    "name": "Colorist Winter Contrast Dark Jeans",
+    "category": "clothing",
+    "itemType": "jeans",
+    "gender": "unisex",
+    "targetSeason": "winter",
+    "price": 1990,
+    "rating": 4.9,
+    "reviewsCount": 88,
+    "image": "images/winter/bottoms/jeans/Change_jeans_color_Charcoal_Black_202608051603.jpeg",
+    "description": "กางเกงยีนส์เดนิมสีเข้มคมชัด ทรงกระบอกสวย เสริมเรียวขาให้ดูเพรียวยาว",
+    "isNew": true,
+    "isBestSeller": true,
+    "colors": [
+      {
+        "name": "Cobalt Blue (น้ำเงินโคบอลต์)",
+        "hex": "#0047AB",
+        "season": "winter",
+        "image": "images/winter/bottoms/jeans/Change_jeans_color_Charcoal_Black_202608051603.jpeg"
+      },
+      {
+        "name": "Crimson Red (แดงคริมสัน)",
+        "hex": "#DC143C",
+        "season": "winter",
+        "image": "images/winter/bottoms/jeans/Change_jeans_color_Cobalt_Blue_202608051603.jpeg"
+      },
+      {
+        "name": "Charcoal Black (ดำชาโคล)",
+        "hex": "#111111",
+        "season": "winter",
+        "image": "images/winter/bottoms/jeans/Change_jeans_color_to_red_202608051603.jpeg"
+      },
+      {
+        "name": "Pure White (ขาวบริสุทธิ์)",
+        "hex": "#FFFFFF",
+        "season": "winter",
+        "image": "images/winter/bottoms/jeans/Four_jeans_displayed_white_backg…_202608051603.jpeg"
+      },
+      {
+        "name": "Emerald Green (เขียวมรกต)",
+        "hex": "#50C878",
+        "season": "winter",
+        "image": "images/winter/bottoms/jeans/White_classic_straight-leg_denim…_202608051603.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-winter-joggers",
+    "name": "Colorist Winter Fleece Jogger Pants",
+    "category": "clothing",
+    "itemType": "joggers",
+    "gender": "unisex",
+    "targetSeason": "winter",
+    "price": 1690,
+    "rating": 4.8,
+    "reviewsCount": 70,
+    "image": "images/winter/bottoms/joggers/Change_jogger_pants_color_Charcoal_202608051604.jpeg",
+    "description": "กางเกงจ๊อกเกอร์ผ้าวอร์มบุขนฟลีซข้างใน อบอุ่น สวมสบายสไตล์สตรีทแฟชั่น",
+    "isNew": true,
+    "isBestSeller": false,
+    "colors": [
+      {
+        "name": "Cobalt Blue (น้ำเงินโคบอลต์)",
+        "hex": "#0047AB",
+        "season": "winter",
+        "image": "images/winter/bottoms/joggers/Change_jogger_pants_color_Charcoal_202608051604.jpeg"
+      },
+      {
+        "name": "Crimson Red (แดงคริมสัน)",
+        "hex": "#DC143C",
+        "season": "winter",
+        "image": "images/winter/bottoms/joggers/Change_jogger_pants_color_Cobalt…_202608051604.jpeg"
+      },
+      {
+        "name": "Charcoal Black (ดำชาโคล)",
+        "hex": "#111111",
+        "season": "winter",
+        "image": "images/winter/bottoms/joggers/Change_jogger_pants_color_crimson_202608051604.jpeg"
+      },
+      {
+        "name": "Pure White (ขาวบริสุทธิ์)",
+        "hex": "#FFFFFF",
+        "season": "winter",
+        "image": "images/winter/bottoms/joggers/Four_jogger_pants_displayed_202608051604.jpeg"
+      },
+      {
+        "name": "Emerald Green (เขียวมรกต)",
+        "hex": "#50C878",
+        "season": "winter",
+        "image": "images/winter/bottoms/joggers/White_classic_jogger_pants_202608051603.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-winter-pants",
+    "name": "Colorist Winter Tailored Dress Pants",
+    "category": "clothing",
+    "itemType": "pants",
+    "gender": "unisex",
+    "targetSeason": "winter",
+    "price": 2090,
+    "rating": 4.9,
+    "reviewsCount": 63,
+    "image": "images/winter/bottoms/pants/Change_trousers_color_Charcoal_B…_202608051604.jpeg",
+    "description": "กางเกงสแล็คตัดเย็บเป๊ะ ทรงสวยเฉียบคม โทนสีดำชาโคลและขาวบริสุทธิ์",
+    "isNew": true,
+    "isBestSeller": true,
+    "colors": [
+      {
+        "name": "Cobalt Blue (น้ำเงินโคบอลต์)",
+        "hex": "#0047AB",
+        "season": "winter",
+        "image": "images/winter/bottoms/pants/Change_trousers_color_Charcoal_B…_202608051604.jpeg"
+      },
+      {
+        "name": "Crimson Red (แดงคริมสัน)",
+        "hex": "#DC143C",
+        "season": "winter",
+        "image": "images/winter/bottoms/pants/Change_trousers_color_to_red_202608051604.jpeg"
+      },
+      {
+        "name": "Charcoal Black (ดำชาโคล)",
+        "hex": "#111111",
+        "season": "winter",
+        "image": "images/winter/bottoms/pants/Change_trousers_to_Cobalt_Blue_202608051604.jpeg"
+      },
+      {
+        "name": "Pure White (ขาวบริสุทธิ์)",
+        "hex": "#FFFFFF",
+        "season": "winter",
+        "image": "images/winter/bottoms/pants/Four_pairs_of_pants_202608051604.jpeg"
+      },
+      {
+        "name": "Emerald Green (เขียวมรกต)",
+        "hex": "#50C878",
+        "season": "winter",
+        "image": "images/winter/bottoms/pants/White_classic_tailored_pants_202608051604.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-winter-skirts",
+    "name": "Colorist Winter A-Line Wool Skirt",
+    "category": "clothing",
+    "itemType": "skirts",
+    "gender": "unisex",
+    "targetSeason": "winter",
+    "price": 1590,
+    "rating": 4.8,
+    "reviewsCount": 51,
+    "image": "images/winter/bottoms/skirts/Change_skirt_color_Charcoal_Black_202608051604.jpeg",
+    "description": "กระโปรงทรงเอผ้าเนื้อหนา อุ่นสบาย ใส่คู่กับถุงน่องหรือรองเท้าบูตได้อย่างลงตัว",
+    "isNew": true,
+    "isBestSeller": false,
+    "colors": [
+      {
+        "name": "Cobalt Blue (น้ำเงินโคบอลต์)",
+        "hex": "#0047AB",
+        "season": "winter",
+        "image": "images/winter/bottoms/skirts/Change_skirt_color_Charcoal_Black_202608051604.jpeg"
+      },
+      {
+        "name": "Crimson Red (แดงคริมสัน)",
+        "hex": "#DC143C",
+        "season": "winter",
+        "image": "images/winter/bottoms/skirts/Change_skirt_color_to_blue_202608051604.jpeg"
+      },
+      {
+        "name": "Charcoal Black (ดำชาโคล)",
+        "hex": "#111111",
+        "season": "winter",
+        "image": "images/winter/bottoms/skirts/Change_skirt_color_to_red_202608051604.jpeg"
+      },
+      {
+        "name": "Pure White (ขาวบริสุทธิ์)",
+        "hex": "#FFFFFF",
+        "season": "winter",
+        "image": "images/winter/bottoms/skirts/Four_skirts_displayed_on_white_202608051604.jpeg"
+      },
+      {
+        "name": "Emerald Green (เขียวมรกต)",
+        "hex": "#50C878",
+        "season": "winter",
+        "image": "images/winter/bottoms/skirts/White_A-line_skirt_flat_lay_202608051604.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-winter-boots",
+    "name": "Colorist Winter Chelsea Leather Boots",
+    "category": "shoes",
+    "itemType": "boots",
+    "gender": "unisex",
+    "targetSeason": "winter",
+    "price": 3490,
+    "rating": 5,
+    "reviewsCount": 115,
+    "image": "images/winter/shoes/boots/Change_boots_color_Cobalt_Blue_202608051604.jpeg",
+    "description": "รองเท้าเชลซีบูตหนังแท้ทรงสวย หนังเงางาม ทนทาน ลุยหิมะและอากาศหนาวได้สบาย",
+    "isNew": true,
+    "isBestSeller": true,
+    "colors": [
+      {
+        "name": "Cobalt Blue (น้ำเงินโคบอลต์)",
+        "hex": "#0047AB",
+        "season": "winter",
+        "image": "images/winter/shoes/boots/Change_boots_color_Cobalt_Blue_202608051604.jpeg"
+      },
+      {
+        "name": "Crimson Red (แดงคริมสัน)",
+        "hex": "#DC143C",
+        "season": "winter",
+        "image": "images/winter/shoes/boots/Change_boots_color_crimson_red_202608051604.jpeg"
+      },
+      {
+        "name": "Charcoal Black (ดำชาโคล)",
+        "hex": "#111111",
+        "season": "winter",
+        "image": "images/winter/shoes/boots/Change_boot_color_Charcoal_Black_202608051604.jpeg"
+      },
+      {
+        "name": "Pure White (ขาวบริสุทธิ์)",
+        "hex": "#FFFFFF",
+        "season": "winter",
+        "image": "images/winter/shoes/boots/Four_pairs_Chelsea_boots_displayed_202608051604.jpeg"
+      },
+      {
+        "name": "Emerald Green (เขียวมรกต)",
+        "hex": "#50C878",
+        "season": "winter",
+        "image": "images/winter/shoes/boots/White_Chelsea_ankle_boots_202608051604.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-winter-sneakers",
+    "name": "Colorist Winter Low-Top Leather Sneakers",
+    "category": "shoes",
+    "itemType": "sneakers",
+    "gender": "unisex",
+    "targetSeason": "winter",
+    "price": 2490,
+    "rating": 4.9,
+    "reviewsCount": 97,
+    "image": "images/winter/shoes/sneakers/Change_sneakers_color_Charcoal_B…_202608051604.jpeg",
+    "description": "รองเท้าสนีกเกอร์หนังข้อสั้น คอนทราสต์สีสดใส ทรงสวยคลาสสิกสวมสบาย",
+    "isNew": true,
+    "isBestSeller": true,
+    "colors": [
+      {
+        "name": "Cobalt Blue (น้ำเงินโคบอลต์)",
+        "hex": "#0047AB",
+        "season": "winter",
+        "image": "images/winter/shoes/sneakers/Change_sneakers_color_Charcoal_B…_202608051604.jpeg"
+      },
+      {
+        "name": "Crimson Red (แดงคริมสัน)",
+        "hex": "#DC143C",
+        "season": "winter",
+        "image": "images/winter/shoes/sneakers/Change_sneakers_color_Crimson_Red_202608051604.jpeg"
+      },
+      {
+        "name": "Charcoal Black (ดำชาโคล)",
+        "hex": "#111111",
+        "season": "winter",
+        "image": "images/winter/shoes/sneakers/Change_sneakers_to_Cobalt_Blue_202608051604.jpeg"
+      },
+      {
+        "name": "Pure White (ขาวบริสุทธิ์)",
+        "hex": "#FFFFFF",
+        "season": "winter",
+        "image": "images/winter/shoes/sneakers/Four_pairs_sneakers_white_backgr…_202608051604.jpeg"
+      },
+      {
+        "name": "Emerald Green (เขียวมรกต)",
+        "hex": "#50C878",
+        "season": "winter",
+        "image": "images/winter/shoes/sneakers/White_classic_low-top_sneakers_202608051604.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-winter-coats",
+    "name": "Colorist Winter Tailored Overcoat",
+    "category": "clothing",
+    "itemType": "coats",
+    "gender": "unisex",
+    "targetSeason": "winter",
+    "price": 3890,
+    "rating": 5,
+    "reviewsCount": 142,
+    "image": "images/winter/tops/coats/Change_overcoat_color_Charcoal_B…_202608051603.jpeg",
+    "description": "เสื้อโค้ตยาววูลเนื้อหนาพิเศษ ทรงสวยสง่างาม โทนสีคอนทราสต์สูงสำหรับชาว Winter",
+    "isNew": true,
+    "isBestSeller": true,
+    "colors": [
+      {
+        "name": "Cobalt Blue (น้ำเงินโคบอลต์)",
+        "hex": "#0047AB",
+        "season": "winter",
+        "image": "images/winter/tops/coats/Change_overcoat_color_Charcoal_B…_202608051603.jpeg"
+      },
+      {
+        "name": "Crimson Red (แดงคริมสัน)",
+        "hex": "#DC143C",
+        "season": "winter",
+        "image": "images/winter/tops/coats/Change_overcoat_color_Cobalt_Blue_202608051603.jpeg"
+      },
+      {
+        "name": "Charcoal Black (ดำชาโคล)",
+        "hex": "#111111",
+        "season": "winter",
+        "image": "images/winter/tops/coats/Change_overcoat_color_to_red_202608051603.jpeg"
+      },
+      {
+        "name": "Pure White (ขาวบริสุทธิ์)",
+        "hex": "#FFFFFF",
+        "season": "winter",
+        "image": "images/winter/tops/coats/Four_tailored_overcoats_displayed_202608051603.jpeg"
+      },
+      {
+        "name": "Emerald Green (เขียวมรกต)",
+        "hex": "#50C878",
+        "season": "winter",
+        "image": "images/winter/tops/coats/White_classic_tailored_overcoat_202608051603.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-winter-hoodies",
+    "name": "Colorist Winter Vivid Hoodie",
+    "category": "clothing",
+    "itemType": "hoodies",
+    "gender": "unisex",
+    "targetSeason": "winter",
+    "price": 2490,
+    "rating": 5,
+    "reviewsCount": 128,
+    "image": "images/winter/tops/hoodies/Change_hoodie_color_Charcoal_Black_202608051603.jpeg",
+    "description": "เสื้อฮู้ดดี้สีสดจัดจ้านคอนทราสต์สูง ขับโครงหน้าให้โดดเด่นสว่างไสว",
+    "isNew": true,
+    "isBestSeller": true,
+    "colors": [
+      {
+        "name": "Cobalt Blue (น้ำเงินโคบอลต์)",
+        "hex": "#0047AB",
+        "season": "winter",
+        "image": "images/winter/tops/hoodies/Change_hoodie_color_Charcoal_Black_202608051603.jpeg"
+      },
+      {
+        "name": "Crimson Red (แดงคริมสัน)",
+        "hex": "#DC143C",
+        "season": "winter",
+        "image": "images/winter/tops/hoodies/Change_hoodie_color_Crimson_Red_202608051603.jpeg"
+      },
+      {
+        "name": "Charcoal Black (ดำชาโคล)",
+        "hex": "#111111",
+        "season": "winter",
+        "image": "images/winter/tops/hoodies/Change_hoodie_color_to_blue_202608051603.jpeg"
+      },
+      {
+        "name": "Pure White (ขาวบริสุทธิ์)",
+        "hex": "#FFFFFF",
+        "season": "winter",
+        "image": "images/winter/tops/hoodies/Four_hoodies_displayed_side-by-side_202608051603.jpeg"
+      },
+      {
+        "name": "Emerald Green (เขียวมรกต)",
+        "hex": "#50C878",
+        "season": "winter",
+        "image": "images/winter/tops/hoodies/White_pullover_hoodie_flat_lay_202608051603.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-winter-jackets",
+    "name": "Colorist Winter Street Zip-Up Jacket",
+    "category": "clothing",
+    "itemType": "jackets",
+    "gender": "unisex",
+    "targetSeason": "winter",
+    "price": 2890,
+    "rating": 4.9,
+    "reviewsCount": 91,
+    "image": "images/winter/tops/jackets/Change_jacket_color_Charcoal_Black_202608051603.jpeg",
+    "description": "เสื้อแจ็กเก็ตซิปหน้าสไตล์สตรีท ผ้าร่มกันลมอย่างดี โทนสีคูลโทนคมเข้ม",
+    "isNew": true,
+    "isBestSeller": true,
+    "colors": [
+      {
+        "name": "Cobalt Blue (น้ำเงินโคบอลต์)",
+        "hex": "#0047AB",
+        "season": "winter",
+        "image": "images/winter/tops/jackets/Change_jacket_color_Charcoal_Black_202608051603.jpeg"
+      },
+      {
+        "name": "Crimson Red (แดงคริมสัน)",
+        "hex": "#DC143C",
+        "season": "winter",
+        "image": "images/winter/tops/jackets/Change_jacket_color_Cobalt_Blue_202608051603.jpeg"
+      },
+      {
+        "name": "Charcoal Black (ดำชาโคล)",
+        "hex": "#111111",
+        "season": "winter",
+        "image": "images/winter/tops/jackets/Change_jacket_color_to_red_202608051603.jpeg"
+      },
+      {
+        "name": "Pure White (ขาวบริสุทธิ์)",
+        "hex": "#FFFFFF",
+        "season": "winter",
+        "image": "images/winter/tops/jackets/Four_zip-up_jackets_displayed_202608051603.jpeg"
+      },
+      {
+        "name": "Emerald Green (เขียวมรกต)",
+        "hex": "#50C878",
+        "season": "winter",
+        "image": "images/winter/tops/jackets/White_zip-up_jacket_202608051603.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
+  },
+  {
+    "id": "prod-winter-sweaters",
+    "name": "Colorist Winter Crewneck Knit Sweater",
+    "category": "clothing",
+    "itemType": "sweaters",
+    "gender": "unisex",
+    "targetSeason": "winter",
+    "price": 2190,
+    "rating": 4.8,
+    "reviewsCount": 79,
+    "image": "images/winter/tops/sweaters/Change_sweater_color_Charcoal_Black_202608051603.jpeg",
+    "description": "เสื้อสเวตเตอร์ไหมพรมถักหนานุ่ม ให้ความอบอุ่นสูงสุด สีขาว pure white และน้ำเงิน cobalt",
+    "isNew": true,
+    "isBestSeller": false,
+    "colors": [
+      {
+        "name": "Cobalt Blue (น้ำเงินโคบอลต์)",
+        "hex": "#0047AB",
+        "season": "winter",
+        "image": "images/winter/tops/sweaters/Change_sweater_color_Charcoal_Black_202608051603.jpeg"
+      },
+      {
+        "name": "Crimson Red (แดงคริมสัน)",
+        "hex": "#DC143C",
+        "season": "winter",
+        "image": "images/winter/tops/sweaters/Change_sweater_color_to_blue_202608051603.jpeg"
+      },
+      {
+        "name": "Charcoal Black (ดำชาโคล)",
+        "hex": "#111111",
+        "season": "winter",
+        "image": "images/winter/tops/sweaters/Change_sweater_color_to_red_202608051603.jpeg"
+      },
+      {
+        "name": "Pure White (ขาวบริสุทธิ์)",
+        "hex": "#FFFFFF",
+        "season": "winter",
+        "image": "images/winter/tops/sweaters/Four_sweaters_displayed_side-by-…_202608051603.jpeg"
+      },
+      {
+        "name": "Emerald Green (เขียวมรกต)",
+        "hex": "#50C878",
+        "season": "winter",
+        "image": "images/winter/tops/sweaters/White_crewneck_knit_sweater_202608051603.jpeg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeChart": {
+      "S": "รอบอก/เอว 34-36\" ยาว 26\"",
+      "M": "รอบอก/เอว 38-40\" ยาว 27\"",
+      "L": "รอบอก/เอว 42-44\" ยาว 28\"",
+      "XL": "รอบอก/เอว 46-48\" ยาว 29\""
+    }
   }
 ]

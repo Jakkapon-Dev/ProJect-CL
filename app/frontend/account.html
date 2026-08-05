@@ -325,11 +325,8 @@
     <header class="wishlist-header">
         <h2 class="wishlist-title"><i class="fa-regular fa-heart"></i> Your Wishlist</h2>
     </header>
-    <div class="wishlist-empty-card">
-        <i class="fa-solid fa-heart-circle-plus wishlist-empty-icon"></i>
-        <h3>Your wishlist is empty</h3>
-        <p>Explore items and save your favorite outfits here!</p>
-        <a href="#shopping" class="btn-shop-now"><i class="fa-solid fa-bag-shopping"></i> Start Shopping</a>
+    <div id="wishlistItemsContainer">
+        <!-- Dynamic wishlist cards or empty state -->
     </div>
     </section>
 
@@ -360,7 +357,90 @@
 
                 if (historyPanel) historyPanel.style.display = (tabName === 'history' ? 'flex' : 'none');
                 if (walletPanel) walletPanel.style.display = (tabName === 'wallet' ? 'flex' : 'none');
-                if (wishlistPanel) wishlistPanel.style.display = (tabName === 'wishlist' ? 'flex' : 'none');
+                if (wishlistPanel) {
+                    wishlistPanel.style.display = (tabName === 'wishlist' ? 'flex' : 'none');
+                    if (tabName === 'wishlist') renderWishlist();
+                }
+            }
+
+            // Wishlist Engine
+            let allProductsCache = [];
+            async function loadWishlistProducts() {
+                if (allProductsCache.length > 0) return allProductsCache;
+                try {
+                    try {
+                        const resApi = await fetch('http://localhost:5000/api/products');
+                        const data = await resApi.json();
+                        if (data && data.success) allProductsCache = data.data;
+                    } catch(errApi) {
+                        const res = await fetch('../backend/data/products.json');
+                        allProductsCache = await res.json();
+                    }
+                } catch(e) {
+                    console.error("Failed to load products database", e);
+                }
+                return allProductsCache;
+            }
+
+            async function renderWishlist() {
+                const container = document.getElementById('wishlistItemsContainer');
+                if (!container) return;
+
+                container.innerHTML = `<div style="text-align: center; padding: 3rem; color: var(--text-secondary);"><i class="fa-solid fa-circle-notch fa-spin"></i> กำลังโหลดรายการโปรด...</div>`;
+
+                const wishlistIds = JSON.parse(localStorage.getItem('colorist_wishlist') || '[]');
+                if (wishlistIds.length === 0) {
+                    renderEmptyWishlist();
+                    return;
+                }
+
+                const products = await loadWishlistProducts();
+                const matched = products.filter(p => wishlistIds.includes(p.id));
+
+                if (matched.length === 0) {
+                    renderEmptyWishlist();
+                    return;
+                }
+
+                container.innerHTML = `
+                    <div class="wishlist-grid">
+                        ${matched.map(p => `
+                            <div class="wishlist-card" id="wishlist-card-${p.id}">
+                                <div class="wishlist-img-box">
+                                    <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null; this.src='images/defaults/${p.targetSeason || 'spring'}-product.png';">
+                                    <button class="wishlist-remove-btn" onclick="removeFromWishlist('${p.id}')" title="ลบออกจากรายการโปรด">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </div>
+                                <div class="wishlist-info">
+                                    <h4>${p.name}</h4>
+                                    <p>฿${p.price.toLocaleString()}</p>
+                                    <a href="view-all.html?search=${encodeURIComponent(p.name)}" class="btn-wishlist-view">ดูรายละเอียดสินค้า</a>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            function renderEmptyWishlist() {
+                const container = document.getElementById('wishlistItemsContainer');
+                if (!container) return;
+                container.innerHTML = `
+                    <div class="wishlist-empty-card">
+                        <i class="fa-solid fa-heart-circle-plus wishlist-empty-icon"></i>
+                        <h3>ไม่มีสินค้าในรายการโปรด</h3>
+                        <p>ค้นหาและเลือกชมสินค้าเฉดสีของคุณเพื่อเพิ่มรายการโปรดที่นี่</p>
+                        <a href="view-all.html" class="btn-shop-now"><i class="fa-solid fa-bag-shopping"></i> ไปช้อปปิ้งกันเลย</a>
+                    </div>
+                `;
+            }
+
+            window.removeFromWishlist = function(id) {
+                let wishlistIds = JSON.parse(localStorage.getItem('colorist_wishlist') || '[]');
+                wishlistIds = wishlistIds.filter(itemId => itemId !== id);
+                localStorage.setItem('colorist_wishlist', JSON.stringify(wishlistIds));
+                renderWishlist();
             }
 
             // Click listener for left sidebar menu links
@@ -469,6 +549,19 @@
                         this.innerHTML = originalHTML;
                         this.style.backgroundColor = '';
                     }, 2000);
+                });
+            }
+
+            // Sign out button handler to clear session
+            const signOutBtn = document.getElementById('signOutBtn');
+            if (signOutBtn) {
+                signOutBtn.addEventListener('click', function() {
+                    localStorage.removeItem('isLoggedIn');
+                    localStorage.removeItem('userName');
+                    localStorage.removeItem('userRole');
+                    localStorage.removeItem('userId');
+                    localStorage.removeItem('colorist_user');
+                    localStorage.removeItem('userAvatar');
                 });
             }
         });

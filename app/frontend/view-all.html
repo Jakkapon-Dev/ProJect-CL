@@ -2952,6 +2952,84 @@
             applyFiltersAndRender();
         }
 
+        // Derive itemType from image path structure: images/{season}/{category}/{type}/...
+        // e.g. images/spring/tops/t-shirt/... → "t-shirts"
+        //      images/summer/bottoms/jeans/... → "jeans"
+        function deriveItemType(product) {
+            if (product.itemType) return product.itemType;
+
+            const img = (product.image || '').replace(/\\/g, '/');
+            const parts = img.split('/');
+            const imagesIdx = parts.indexOf('images');
+            if (imagesIdx >= 0 && parts.length > imagesIdx + 3) {
+                const folder = parts[imagesIdx + 3].toLowerCase();
+                // Remove file extension and suffixes like "_flat_lay", "_202608051323"
+                const cleanFolder = folder.replace(/(_flat_lay|_20\d{6,}|\.jpeg|\.jpg|\.png)$/i, '');
+                const mapped = folderMap[cleanFolder];
+                if (mapped) return mapped;
+            }
+
+            // Fallback: infer from product name
+            const name = (product.name || '').toLowerCase();
+            if (name.includes('t-shirt') || name.includes('tees') || name.includes('tee')) return 't-shirts';
+            if (name.includes('polo')) return 'polo-shirts';
+            if (name.includes('shirt') || name.includes('blouse') || name.includes('linen shirt')) return 'shirts';
+            if (name.includes('cardigan')) return 'cardigans';
+            if (name.includes('jacket') || name.includes('blazer') || name.includes('zipped jacket')) return 'jackets';
+            if (name.includes('sweater') || name.includes('knit') || name.includes('turtleneck')) return 'sweaters';
+            if (name.includes('hoodie')) return 'hoodies';
+            if (name.includes('coat') || name.includes('trench') || name.includes('wool coat')) return 'coats';
+            if (name.includes('dress')) return 'dresses';
+            if (name.includes('suit')) return 'suits';
+            if (name.includes('jeans') || name.includes('denim')) return 'jeans';
+            if (name.includes('chino') || name.includes('trousers') || name.includes('pants') || name.includes('trouser')) return 'pants';
+            if (name.includes('shorts')) return 'shorts';
+            if (name.includes('skirt')) return 'skirts';
+            if (name.includes('sneaker')) return 'sneakers';
+            if (name.includes('loafer')) return 'loafers';
+            if (name.includes('boot')) return 'boots';
+            if (name.includes('sandal')) return 'sandals';
+            if (name.includes('bag') || name.includes('tote')) return 'bags';
+            if (name.includes('scarf')) return 'scarves';
+            if (name.includes('hat')) return 'hats';
+            if (name.includes('sunglass')) return 'sunglasses';
+            if (name.includes('crop top')) return 'crop-tops';
+            if (name.includes('tank top')) return 'tank-tops';
+            if (name.includes('crop')) return 'crop-tops';
+
+            return product.category || 'clothing';
+        }
+
+        const folderMap = {
+            't-shirt': 't-shirts', 't-shirts': 't-shirts',
+            'shirt': 'shirts', 'shirts': 'shirts',
+            'jacket': 'jackets', 'jackets': 'jackets', 'zipped_jacket_on': 'jackets',
+            'cardigan': 'cardigans', 'cardigans': 'cardigans',
+            'polo-shirt': 'polo-shirts', 'polo-shirts': 'polo-shirts', 'poloshirt': 'polo-shirts',
+            'jeans': 'jeans', 'jean': 'jeans',
+            'pant': 'pants', 'pants': 'pants', 'trousers': 'pants', 'trouser': 'pants',
+            'chinos': 'chinos', 'chino': 'chinos',
+            'shorts': 'shorts', 'short': 'shorts',
+            'skirt': 'skirts', 'skirts': 'skirts',
+            'sneaker': 'sneakers', 'sneakers': 'sneakers',
+            'loafer': 'loafers', 'loafers': 'loafers',
+            'boot': 'boots', 'boots': 'boots',
+            'sandal': 'sandals', 'sandals': 'sandals',
+            'bag': 'bags', 'bags': 'bags', 'tote': 'bags',
+            'scarf': 'scarves', 'scarves': 'scarves',
+            'hat': 'hats', 'hats': 'hats',
+            'sunglass': 'sunglasses', 'sunglasses': 'sunglasses',
+            'crop-top': 'crop-tops', 'crop-tops': 'crop-tops', 'croptop': 'crop-tops',
+            'tank-top': 'tank-tops', 'tank-tops': 'tank-tops', 'tanktop': 'tank-tops',
+            'linen-pant': 'linen-pants', 'linen-pants': 'linen-pants',
+            'sweater': 'sweaters', 'sweaters': 'sweaters',
+            'hoodie': 'hoodies', 'hoodies': 'hoodies',
+            'coat': 'coats', 'coats': 'coats',
+            'jogger': 'joggers', 'joggers': 'joggers',
+            'dress': 'dresses', 'dresses': 'dresses',
+            'suit': 'suits', 'suits': 'suits',
+        };
+
         // 3. Filter & Sort Engine
         function applyFiltersAndRender() {
             const productsGrid = document.getElementById('productsGrid');
@@ -2999,7 +3077,7 @@
                 resultsCount.textContent = `แสดงสินค้า ${filtered.length} จาก ${allProducts.length} รายการ`;
             }
 
-            // Render Product Cards
+            // Render Product Cards grouped by season
             if (filtered.length === 0) {
                 productsGrid.innerHTML = `
                     <div class="empty-results">
@@ -3012,79 +3090,100 @@
                 return;
             }
 
-            productsGrid.innerHTML = filtered.map(p => {
-                const isLiked = currentWishlist.includes(p.id);
-                const heartClass = isLiked ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
-                const activeClass = isLiked ? 'active' : '';
+            // Group by season
+            const seasons = ['spring', 'summer', 'autumn', 'winter'];
+            const seasonNames = { spring: '🌸 Spring', summer: '☀️ Summer', autumn: '🍂 Autumn', winter: '❄️ Winter' };
+            let html = '';
 
-                let initialColor = p.colors && p.colors.length > 0 ? p.colors[0] : null;
-                if (activeSeasonFilter && activeSeasonFilter !== 'all') {
-                    const matchedColor = (p.colors || []).find(c => (c.season || '').toLowerCase() === activeSeasonFilter);
-                    if (matchedColor) initialColor = matchedColor;
-                }
+            seasons.forEach(season => {
+                const seasonProducts = filtered.filter(p => p.targetSeason === season);
+                if (seasonProducts.length === 0) return;
 
-                const initialImage = initialColor ? initialColor.image : p.image;
-                const initialColorName = initialColor ? initialColor.name : '';
+                // Group by itemType within season
+                const typeGroups = {};
+                seasonProducts.forEach(p => {
+                    const type = deriveItemType(p);
+                    if (!typeGroups[type]) typeGroups[type] = [];
+                    typeGroups[type].push(p);
+                });
 
-                const colorSwatchesHtml = (p.colors || []).map((c) => {
-                    const safeName = (c.name || '').replace(/'/g, '');
-                    const isSelected = initialColor && c.name === initialColor.name;
-                    return `
-                        <span class="card-color-swatch ${isSelected ? 'active' : ''}" 
-                              style="background: ${c.hex};" 
-                              title="${c.name}"
-                              data-color="${c.name}"
-                              onclick="changeCardColor(event, '${p.id}', '${c.hex}', '${safeName}', '${c.image}')">
+                html += `<section class="season-group-section" id="group-${season}">`;
+                html += `<h2 class="season-group-title">${seasonNames[season] || season} Collection</h2>`;
+
+                Object.keys(typeGroups).forEach(type => {
+                    const typeProducts = typeGroups[type];
+                    const representative = typeProducts[0]; // 1 card per type
+
+                    const isLiked = currentWishlist.includes(representative.id);
+                    const heartClass = isLiked ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
+                    const activeClass = isLiked ? 'active' : '';
+
+                    let initialColor = representative.colors && representative.colors.length > 0 ? representative.colors[0] : null;
+                    const initialImage = initialColor ? initialColor.image : representative.image;
+                    const initialColorName = initialColor ? initialColor.name : '';
+
+                    const colorSwatchesHtml = (representative.colors || []).map((c) => {
+                        const safeName = (c.name || '').replace(/'/g, '');
+                        const isSelected = initialColor && c.name === initialColor.name;
+                        return `
+                            <span class="card-color-swatch ${isSelected ? 'active' : ''}"
+                                  style="background: ${c.hex};"
+                                  title="${c.name}"
+                                  data-color="${c.name}"
+                                  onclick="changeCardColor(event, '${representative.id}', '${c.hex}', '${safeName}', '${c.image}')">
+                            </span>
+                        `;
+                    }).join('');
+
+                    const sizesHtml = (representative.sizes || ['S', 'M', 'L', 'XL']).map((sz, i) => `
+                        <span class="card-size-pill ${i === 0 ? 'active' : ''}"
+                              onclick="selectCardSize(event, '${representative.id}', '${sz}')">
+                            ${sz}
                         </span>
-                    `;
-                }).join('');
+                    `).join('');
 
-                const sizesHtml = (p.sizes || ['S', 'M', 'L', 'XL']).map((sz, i) => `
-                    <span class="card-size-pill ${i === 0 ? 'active' : ''}" 
-                          onclick="selectCardSize(event, '${p.id}', '${sz}')">
-                        ${sz}
-                    </span>
-                `).join('');
+                    const typeLabel = representative.itemType || representative.category || 'clothing';
 
-                return `
-                    <div class="product-card" id="card-${p.id}" style="cursor: pointer; position: relative;" onclick="openProductDetailModal('${p.id}')">
-                        <div class="product-img-box">
-                            <img id="card-img-${p.id}" src="${initialImage}" alt="${p.name}" onerror="this.onerror=null; this.src='images/defaults/spring-product.png';">
-                            <span class="product-season-badge ${(p.targetSeason || 'spring').toLowerCase()}">${(p.itemType || p.category || 'clothing').toUpperCase()}</span>
-                            <button class="wishlist-heart-btn ${activeClass}" data-id="${p.id}" onclick="handleWishlistClick(event, '${p.id}')">
-                                <i class="${heartClass}"></i>
-                            </button>
-                        </div>
-                        <!-- Color Swatches Bar (below image) -->
-                        <div class="card-color-swatches" onclick="event.stopPropagation()">
-                            <span class="card-swatches-label">สี</span>
-                            ${colorSwatchesHtml}
-                        </div>
-                        <div class="product-details">
-                            <div class="product-meta-row">
-                                <span>🚻 Unisex</span>
-                                <span class="rating-star">★ ${p.rating} (${p.reviewsCount || 30})</span>
-                            </div>
-                            <h3 class="product-name" id="card-title-${p.id}">${p.name}</h3>
-
-                            <!-- Size Pills -->
-                            <div class="card-options-section" onclick="event.stopPropagation()">
-                                <div class="card-sizes-title">ไซส์</div>
-                                <div class="card-sizes-row">
-                                    ${sizesHtml}
-                                </div>
-                            </div>
-
-                            <div class="product-price-row" style="margin-top: 12px; display: flex; align-items: center; justify-content: space-between;">
-                                <span class="price-amount">฿${p.price.toLocaleString()}</span>
-                                <button class="quick-add-btn" onclick="openProductDetailModal('${p.id}')" style="margin: 0; padding: 6px 14px; font-size: 0.85rem;">
-                                    <i class="fa-solid fa-eye"></i> ดูรายละเอียด
+                    html += `
+                        <div class="product-card" id="card-${representative.id}" style="cursor: pointer; position: relative;" onclick="openProductDetailModal('${representative.id}')">
+                            <div class="product-img-box">
+                                <img id="card-img-${representative.id}" src="${initialImage}" alt="${representative.name}" onerror="this.onerror=null; this.src='images/defaults/spring-product.png';">
+                                <span class="product-season-badge ${(representative.targetSeason || 'spring').toLowerCase()}">${typeLabel.toUpperCase()}</span>
+                                <button class="wishlist-heart-btn ${activeClass}" data-id="${representative.id}" onclick="handleWishlistClick(event, '${representative.id}')">
+                                    <i class="${heartClass}"></i>
                                 </button>
                             </div>
+                            <div class="card-color-swatches" onclick="event.stopPropagation()">
+                                <span class="card-swatches-label">สี</span>
+                                ${colorSwatchesHtml}
+                            </div>
+                            <div class="product-details">
+                                <div class="product-meta-row">
+                                    <span>🚻 Unisex</span>
+                                    <span class="rating-star">★ ${representative.rating} (${representative.reviewsCount || 30})</span>
+                                </div>
+                                <h3 class="product-name" id="card-title-${representative.id}">${representative.name}</h3>
+                                <div class="card-options-section" onclick="event.stopPropagation()">
+                                    <div class="card-sizes-title">ไซส์</div>
+                                    <div class="card-sizes-row">
+                                        ${sizesHtml}
+                                    </div>
+                                </div>
+                                <div class="product-price-row" style="margin-top: 12px; display: flex; align-items: center; justify-content: space-between;">
+                                    <span class="price-amount">฿${representative.price.toLocaleString()}</span>
+                                    <button class="quick-add-btn" onclick="openProductDetailModal('${representative.id}')" style="margin: 0; padding: 6px 14px; font-size: 0.85rem;">
+                                        <i class="fa-solid fa-eye"></i> ดูรายละเอียด
+                                    </button>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                `;
-            }).join('');
+                    `;
+                });
+
+                html += `</section>`;
+            });
+
+            productsGrid.innerHTML = html;
         }
 
         // Card Swatch & Size Selectors

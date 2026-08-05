@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const fs = require('fs');
+const bcrypt = require('bcryptjs');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -367,7 +368,7 @@ app.get('/api/lookbooks', (req, res) => {
 });
 
 // POST /api/auth/login - Authentication endpoint
-app.post('/api/auth/login', (req, res) => {
+app.post('/api/auth/login', async (req, res) => {
   try {
     const { username, password } = req.body;
     if (!username || !password) {
@@ -375,17 +376,38 @@ app.post('/api/auth/login', (req, res) => {
     }
 
     const users = getUsersData();
-    const user = users.find(u => 
-      (u.username === username || u.email === username || u.user_id === username) && 
-      u.password === password
+    const user = users.find(u =>
+      u.username === username || u.email === username || u.user_id === username
     );
 
     if (!user) {
       return res.status(401).json({ success: false, message: 'Username หรือ Password ไม่ถูกต้อง' });
     }
 
-    // Return user info excluding raw password
-    const { password: _, ...userSafe } = user;
+    // Support both bcrypt hashed passwords and legacy plain text (dev seed data)
+    const isHashed = user.password_hash
+      ? user.password_hash.startsWith('$2')
+      : user.password && user.password.startsWith('$2');
+
+    const storedPw = user.password_hash || user.password || '';
+
+    let passwordMatch = false;
+    if (isHashed) {
+      passwordMatch = await bcrypt.compare(password, storedPw);
+    } else {
+      // Legacy plain text — allow login but warn in console
+      passwordMatch = storedPw === password;
+      if (passwordMatch) {
+        console.warn(`[SECURITY] User "${user.username || user.user_id}" has plain-text password. Please migrate to bcrypt.`);
+      }
+    }
+
+    if (!passwordMatch) {
+      return res.status(401).json({ success: false, message: 'Username หรือ Password ไม่ถูกต้อง' });
+    }
+
+    // Return user info excluding password fields
+    const { password: _pw, password_hash: _ph, ...userSafe } = user;
     res.json({
       success: true,
       message: 'เข้าสู่ระบบสำเร็จ',
@@ -399,8 +421,48 @@ app.post('/api/auth/login', (req, res) => {
 // GET /api/users - List users (Admin/Dev endpoint)
 app.get('/api/users', (req, res) => {
   try {
-    const users = getUsersData().map(({ password, ...u }) => u);
+    const users = getUsersData().map(({ password, password_hash, ...u }) => u);
     res.json({ success: true, count: users.length, data: users });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+// POST /api/auth/register - Register new user with hashed password
+app.post('/api/auth/register', async (req, res) => {
+  try {
+    const { username, email, password, full_name, season } = req.body;
+
+    if (!username || !email || !password) {
+      return res.status(400).json({ success: false, message: 'กรุณากรอกข้อมูลให้ครบถ้วน' });
+    }
+
+    const users = getUsersData();
+    const exists = users.find(u => u.email === email || u.username === username);
+    if (exists) {
+      return res.status(409).json({ success: false, message: 'Email หรือ Username นี้ถูกใช้งานแล้ว' });
+    }
+
+    const salt = await bcrypt.genSalt(10);
+    const password_hash = await bcrypt.hash(password, salt);
+
+    const newUser = {
+      user_id: 'user-' + Date.now(),
+      username,
+      email,
+      password_hash,
+      full_name: full_name || username,
+      role: 'customer',
+      season: season || 'unknown',
+      profile_img: 'https://i.pinimg.com/736x/9d/16/4e/9d164e4e074d11ce4de0a508914537a8.jpg'
+    };
+
+    users.push(newUser);
+    const filePath = path.join(__dirname, 'data', 'users.json');
+    fs.writeFileSync(filePath, JSON.stringify(users, null, 2));
+
+    const { password_hash: _ph, ...userSafe } = newUser;
+    res.status(201).json({ success: true, message: 'สมัครสมาชิกสำเร็จ', user: userSafe });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }

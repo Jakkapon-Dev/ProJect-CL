@@ -674,8 +674,8 @@ function renderCartPage() {
       </div>
     `;
 
-    row.querySelector('.dec-btn').addEventListener('click', () => updateCartQty(item.cartKey, -1));
-    row.querySelector('.inc-btn').addEventListener('click', () => updateCartQty(item.cartKey, 1));
+    row.querySelector('.dec-btn').addEventListener('click', () => updateCartQty(item.cartKey || item.id, -1));
+    row.querySelector('.inc-btn').addEventListener('click', () => updateCartQty(item.cartKey || item.id, 1));
     container.appendChild(row);
   });
 
@@ -683,11 +683,11 @@ function renderCartPage() {
 }
 
 function updateCartQty(cartKey, delta) {
-  const item = state.cart.find(i => i.cartKey === cartKey);
+  const item = state.cart.find(i => (i.cartKey || i.id) === cartKey);
   if (!item) return;
   item.quantity += delta;
   if (item.quantity <= 0) {
-    state.cart = state.cart.filter(i => i.cartKey !== cartKey);
+    state.cart = state.cart.filter(i => (i.cartKey || i.id) !== cartKey);
   }
   localStorage.setItem('clr_cart', JSON.stringify(state.cart));
   updateCartBadges();
