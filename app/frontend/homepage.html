@@ -700,6 +700,50 @@
             });
 
             // 2. Fetch all products ONCE on page load and cache them
+            // Fallback products ใช้เมื่อ API ออฟไลน์
+            const HOMEPAGE_FALLBACK_PRODUCTS = [
+                {
+                    id: "prod-spring-shirts", name: "Colorist Spring Soft Linen Shirt",
+                    category: "clothing", targetSeason: "spring", price: 1690, rating: 4.9, reviewsCount: 104,
+                    image: "images/spring/tops/shirts/Change_shirt_color_to_Coral_202608051323 (1).jpeg",
+                    colors: [
+                        { name: "Soft Peach", hex: "#FFDAB9", image: "images/spring/tops/shirts/Change_shirt_color_to_Coral_202608051323 (1).jpeg" },
+                        { name: "Coral Pink", hex: "#FF7F50", image: "images/spring/tops/shirts/Change_shirt_color_to_Coral_202608051323.jpeg" }
+                    ],
+                    sizes: ["S","M","L","XL"], description: "เสื้อเชิ้ตผ้าลินินแท้ พลิ้วไหวสบาย โทนสีครีมและทองสดใส"
+                },
+                {
+                    id: "prod-summer-shirts", name: "Colorist Summer Breezy Linen Shirt",
+                    category: "clothing", targetSeason: "summer", price: 1690, rating: 4.9, reviewsCount: 92,
+                    image: "images/summer/tops/shirts/Change_shirt_color_to_blue_202608051451.jpeg",
+                    colors: [
+                        { name: "Soft Lavender", hex: "#E6E6FA", image: "images/summer/tops/shirts/Change_shirt_color_to_blue_202608051451.jpeg" },
+                        { name: "Fuchsia Pink", hex: "#FF007F", image: "images/summer/tops/shirts/Change_shirt_color_to_Fuchsia_202608051451.jpeg" }
+                    ],
+                    sizes: ["S","M","L","XL"], description: "เสื้อเชิ้ตลินินแขนสั้น ระบายความร้อนดีเยี่ยม โทนสีฟ้าอมเขียวซอฟต์"
+                },
+                {
+                    id: "prod-autumn-hoodies", name: "Colorist Autumn Pullover Hoodie",
+                    category: "clothing", targetSeason: "autumn", price: 2290, rating: 4.9, reviewsCount: 112,
+                    image: "images/autumn/tops/hoodies/Pullover_hoodie_burnt_orange_color_202608051027.jpeg",
+                    colors: [
+                        { name: "Burnt Orange", hex: "#CC5500", image: "images/autumn/tops/hoodies/Pullover_hoodie_burnt_orange_color_202608051027.jpeg" },
+                        { name: "Mustard Yellow", hex: "#E1AD01", image: "images/autumn/tops/hoodies/Pullover_hoodie_Mustard_Yellow_202608051027.jpeg" }
+                    ],
+                    sizes: ["S","M","L","XL"], description: "เสื้อฮู้ดดี้ผ้าฟลีซหนานุ่ม โทนสีเอิร์ธโทนขับออร่าผิวโทนอุ่น"
+                },
+                {
+                    id: "prod-winter-coats", name: "Colorist Winter Tailored Overcoat",
+                    category: "clothing", targetSeason: "winter", price: 3890, rating: 5.0, reviewsCount: 142,
+                    image: "images/winter/tops/coats/Change_overcoat_color_Cobalt_Blue_202608051603.jpeg",
+                    colors: [
+                        { name: "Cobalt Blue", hex: "#0047AB", image: "images/winter/tops/coats/Change_overcoat_color_Cobalt_Blue_202608051603.jpeg" },
+                        { name: "Crimson Red", hex: "#DC143C", image: "images/winter/tops/coats/Change_overcoat_color_to_red_202608051603.jpeg" }
+                    ],
+                    sizes: ["S","M","L","XL"], description: "เสื้อโค้ตยาววูลเนื้อหนาพิเศษ ทรงสวยสง่างาม โทนสีคอนทราสต์สูง"
+                }
+            ];
+
             async function initProducts() {
                 try {
                     let products = [];
@@ -714,38 +758,46 @@
                             if (data && data.success && data.data && data.data.length > 0) products = data.data;
                         } catch (e2) {}
                     }
+                    // Fallback to hardcoded products ถ้า API ออฟไลน์
                     if (!products || products.length === 0) {
-                        products = typeof DEFAULT_PRODUCTS !== 'undefined' ? DEFAULT_PRODUCTS : [];
+                        products = HOMEPAGE_FALLBACK_PRODUCTS;
                     }
                     allProducts = products;
                 } catch (e) {
                     console.error("Failed to load products database:", e);
-                    if (typeof DEFAULT_PRODUCTS !== 'undefined') allProducts = DEFAULT_PRODUCTS;
+                    allProducts = HOMEPAGE_FALLBACK_PRODUCTS;
                 }
                 loadCatalogProducts('all');
                 updateCartCounter();
             }
 
-            // Local cache filter for 0ms lag
+            // Local cache filter — คืน 1 ตัวแทนต่อ season (4 การ์ด)
             function loadCatalogProducts(seasonFilter = 'all') {
-                if (allProducts.length === 0) {
-                    productsGrid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 4rem;"><i class="fa-solid fa-circle-notch fa-spin"></i> กำลังโหลดคอลเลกชันสินค้า...</div>`;
+                // ถ้ายังไม่มีสินค้าเลย แสดง loading state แต่ไม่ค้างตลอด
+                if (!allProducts || allProducts.length === 0) {
+                    productsGrid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 4rem; color: var(--color-text-muted);">
+                        <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 2rem; margin-bottom: 1rem; display: block;"></i>
+                        กำลังโหลดคอลเลกชันสินค้า...
+                    </div>`;
                     return;
                 }
 
-                let filtered = allProducts;
+                let filtered;
                 if (seasonFilter === 'all') {
+                    // คืน 1 สินค้าตัวแทนต่อฤดูกาล (4 cards รวม)
                     const seasons = ['spring', 'summer', 'autumn', 'winter'];
                     filtered = seasons.map(s => allProducts.find(p => p.targetSeason === s)).filter(Boolean);
                 } else {
-                    filtered = allProducts.filter(p => p.targetSeason === seasonFilter);
+                    // กรองตาม season แล้ว slice 4 ตัวแรก
+                    filtered = allProducts.filter(p => p.targetSeason === seasonFilter).slice(0, 4);
                 }
+
                 renderProductGrid(filtered);
             }
 
             function renderProductGrid(items) {
                 if (!items || items.length === 0) {
-                    productsGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center;">ไม่พบสินค้าในหมวดหมู่นี้</p>`;
+                    productsGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; padding: 3rem; color: var(--color-text-muted);">ไม่พบสินค้าในหมวดหมู่นี้</p>`;
                     return;
                 }
 
@@ -757,10 +809,14 @@
                     const heartClass = isLiked ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
                     const activeClass = isLiked ? 'active' : '';
 
+                    // รูปหลัก — ใช้ p.image หรือ fallback จาก colors[0].image
+                    const firstColor = p.colors && p.colors.length > 0 ? p.colors[0] : null;
+                    const displayImage = p.image || (firstColor && firstColor.image) || `images/defaults/${p.targetSeason || 'spring'}-product.png`;
+
                     return `
                         <div class="product-item" style="cursor: pointer; position: relative;" onclick="openProductDetailModal('${p.id}')">
                             <div class="product-img-box">
-                                <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null; this.src='images/defaults/${p.targetSeason || 'spring'}-product.png';">
+                                <img src="${displayImage}" alt="${p.name}" onerror="this.onerror=null; this.src='images/defaults/${p.targetSeason || 'spring'}-product.png';">
                                 <span class="product-tag">${(p.targetSeason || 'spring').toUpperCase()}</span>
                                 <button class="wishlist-heart-btn ${activeClass}" data-id="${p.id}" onclick="handleWishlistClick(event, '${p.id}')">
                                     <i class="${heartClass}"></i>
