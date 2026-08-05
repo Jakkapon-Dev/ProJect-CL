@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View All Collections | ColoristShop สินค้าทั้งหมด 40 ลุคประจำฤดูกาล</title>
+    <meta name="description" content="คอลเลกชันสินค้าแฟชั่น Personal Color ทั้งหมด 4 ฤดูกาล (Spring, Summer, Autumn, Winter) ค้นหาเฉดสีที่ใช่สำหรับคุณ">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- View All Stylesheet -->
+    <link rel="stylesheet" href="view-all.css">
+</head>
+<body>
+
+    <!-- 1. HEADER NAV -->
+    <header class="site-header">
+        <div class="header-container">
+            <a href="homepage.html" class="logo">COLORIST<span>SHOP.</span></a>
+            
+            <nav class="nav-categories">
+                <a href="homepage.html" class="nav-link">หน้าแรก</a>
+                <a href="homepage.html#seasons" class="nav-link">4 ฤดูกาล</a>
+                <a href="view-all.html" class="nav-link active">สินค้าทั้งหมด</a>
+                <a href="homepage.html#journal" class="nav-link">บทความ</a>
+            </nav>
+
+            <div class="nav-utilities">
+                <a href="homepage.html#cart" class="nav-link" id="cartNavBtn"><i class="fa-solid fa-bag-shopping"></i> ตะกร้า (<span id="cart-count">0</span>)</a>
+                <div id="userAuthContainer">
+                    <a href="TEST-signin.html" class="btn-header-login" id="openAuthBtn"><i class="fa-regular fa-user"></i> เข้าสู่ระบบ / สมัครสมาชิก</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO BANNER SECTION -->
+    <section class="view-all-hero">
+        <div class="hero-inner">
+            <span class="hero-subtitle-tag"><i class="fa-solid fa-layer-group"></i> All Personal Color Collections</span>
+            <h1 class="hero-main-title">คอลเลกชันสินค้าทั้งหมด</h1>
+            <p class="hero-description">รวบรวมไอเทมแฟชั่น 40 ลุคที่ผ่านการคัดสรรเฉดสีอย่างพิถีพิถันตามทฤษฎี 4 ฤดูกาล ขับออร่าและเสริมความมั่นใจให้คุณในทุกวัน</p>
+
+            <div class="season-badges-row">
+                <span class="season-badge-pill spring">🌸 Spring Collection</span>
+                <span class="season-badge-pill summer">☀️ Summer Collection</span>
+                <span class="season-badge-pill autumn">🍂 Autumn Collection</span>
+                <span class="season-badge-pill winter">❄️ Winter Collection</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. FILTER & CONTROL BAR SECTION -->
+    <section class="controls-section">
+        <div class="controls-card">
+            <!-- Top Controls Row -->
+            <div class="controls-top-row">
+                <!-- Search Input -->
+                <div class="search-box-wrapper">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="searchInput" class="search-input" placeholder="ค้นหาชื่อสินค้า, โทนสี หรือประเภทเสื้อผ้า...">
+                </div>
+
+                <!-- Gender & Sort Controls -->
+                <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                    <div class="sort-select-wrapper">
+                        <span class="select-label">เพศ:</span>
+                        <select id="genderFilter" class="custom-select">
+                            <option value="all">ทั้งหมด (ชาย / หญิง)</option>
+                            <option value="women">👩 เสื้อผ้าผู้หญิง</option>
+                            <option value="men">👨 เสื้อผ้าผู้ชาย</option>
+                        </select>
+                    </div>
+
+                    <div class="sort-select-wrapper">
+                        <span class="select-label">เรียงตาม:</span>
+                        <select id="sortSelect" class="custom-select">
+                            <option value="featured">แนะนำ (Featured)</option>
+                            <option value="price-low">ราคา: ต่ำสุด - สูงสุด</option>
+                            <option value="price-high">ราคา: สูงสุด - ต่ำสุด</option>
+                            <option value="rating">คะแนนรีวิวสูงสุด</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Season & Category Pills Row -->
+            <div class="controls-pills-row">
+                <span style="font-size: 0.82rem; font-weight: 700; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-right: 0.4rem;">ฤดูกาล:</span>
+                <button class="filter-pill-btn active" data-season="all">ทั้งหมด (40)</button>
+                <button class="filter-pill-btn" data-season="spring">🌸 Spring</button>
+                <button class="filter-pill-btn" data-season="summer">☀️ Summer</button>
+                <button class="filter-pill-btn" data-season="autumn">🍂 Autumn</button>
+                <button class="filter-pill-btn" data-season="winter">❄️ Winter</button>
+
+                <div class="results-count-text" id="resultsCount">แสดงสินค้า 40 จาก 40 รายการ</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PRODUCTS GRID SECTION -->
+    <main class="catalog-products-section">
+        <div class="products-grid" id="productsGrid">
+            <!-- Dynamic Products Cards HTML -->
+        </div>
+    </main>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- 5. FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div>
+                <a href="homepage.html" class="footer-logo">COLORIST<span>SHOP.</span></a>
+                <p class="footer-desc">แพลตฟอร์มแฟชั่น E-Commerce ด้าน Personal Color 4 ฤดูกาล คัดสรรเฉดสีเสื้อผ้าที่ขับออร่าของคุณมากที่สุด</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 1rem; font-size: 0.95rem; color: #fff;">4 Seasons</h4>
+                <p style="font-size: 0.85rem; color: #9e948a; margin-bottom: 0.4rem;">🌸 Spring Collection</p>
+                <p style="font-size: 0.85rem; color: #9e948a; margin-bottom: 0.4rem;">☀️ Summer Collection</p>
+                <p style="font-size: 0.85rem; color: #9e948a; margin-bottom: 0.4rem;">🍂 Autumn Collection</p>
+                <p style="font-size: 0.85rem; color: #9e948a;">❄️ Winter Collection</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 1rem; font-size: 0.95rem; color: #fff;">Support</h4>
+                <p style="font-size: 0.85rem; color: #9e948a; margin-bottom: 0.4rem;">คู่มือ Personal Color</p>
+                <p style="font-size: 0.85rem; color: #9e948a; margin-bottom: 0.4rem;">บริการจัดส่งทั่วประเทศ</p>
+                <p style="font-size: 0.85rem; color: #9e948a;">เงื่อนไขการคืนสินค้า</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 1rem; font-size: 0.95rem; color: #fff;">Contact</h4>
+                <p style="font-size: 0.85rem; color: #9e948a;">support@coloristshop.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ColoristShop. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT -->
+    <script>
+        let allProducts = [];
+        let currentCart = JSON.parse(localStorage.getItem('colorist_cart') || '[]');
+        let activeSeasonFilter = 'all';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const seasonParam = urlParams.get('season');
+            if (seasonParam) {
+                activeSeasonFilter = seasonParam.toLowerCase();
+                const seasonBtns = document.querySelectorAll('.filter-pill-btn');
+                seasonBtns.forEach(btn => {
+                    if (btn.getAttribute('data-season') === activeSeasonFilter) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+            }
+
+            checkHeaderAuth();
+            updateCartCounter();
+            loadProductsData();
+            setupEventListeners();
+        });
+
+        // 1. Check Header Auth State from LocalStorage
+        function checkHeaderAuth() {
+            const userAuthContainer = document.getElementById('userAuthContainer');
+            if (!userAuthContainer) return;
+
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const userName = localStorage.getItem('userName') || 'Autumn Gurll';
+            const userRole = localStorage.getItem('userRole');
+            const userAvatar = localStorage.getItem('userAvatar') || 'https://i.pinimg.com/736x/9d/16/4e/9d164e4e074d11ce4de0a508914537a8.jpg';
+
+            if (isLoggedIn) {
+                const adminTag = userRole === 'admin' ? ' <span style="background:#e74c3c; color:#fff; font-size:0.7rem; padding:2px 6px; border-radius:10px;">👑 Admin</span>' : '';
+                userAuthContainer.innerHTML = `
+                    <a href="account.html" class="btn-header-user" title="เข้าสู่หน้าบัญชีผู้ใช้">
+                        <img src="${userAvatar}" alt="${userName}" class="header-user-avatar" onerror="this.onerror=null; this.src='assets/autumn/autumn_1.jpeg';">
+                        <span>${userName}${adminTag}</span>
+                    </a>
+                `;
+            } else {
+                userAuthContainer.innerHTML = `
+                    <a href="TEST-signin.html" class="btn-header-login" id="openAuthBtn">
+                        <i class="fa-regular fa-user"></i> เข้าสู่ระบบ / สมัครสมาชิก
+                    </a>
+                `;
+            }
+        }
+
+        // 2. Fetch Products Data
+        async function loadProductsData() {
+            const productsGrid = document.getElementById('productsGrid');
+            productsGrid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 4rem;"><i class="fa-solid fa-circle-notch fa-spin"></i> กำลังโหลดคอลเลกชันสินค้าทั้งหมด...</div>`;
+
+            try {
+                let products = [];
+                try {
+                    const resApi = await fetch('http://localhost:5000/api/products');
+                    const data = await resApi.json();
+                    if (data && data.success) products = data.data;
+                } catch (errApi) {
+                    const res = await fetch('../backend/data/products.json');
+                    products = await res.json();
+                }
+                allProducts = products;
+                applyFiltersAndRender();
+            } catch (err) {
+                productsGrid.innerHTML = `<div class="empty-results"><i class="fa-solid fa-triangle-exclamation empty-icon"></i><h3 class="empty-title">เกิดข้อผิดพลาดในการโหลดสินค้า</h3><p class="empty-desc">ไม่สามารถเชื่อมต่อฐานข้อมูลสินค้าได้ กรุณาลองใหม่อีกครั้ง</p></div>`;
+            }
+        }
+
+        // 3. Filter & Sort Engine
+        function applyFiltersAndRender() {
+            const productsGrid = document.getElementById('productsGrid');
+            const searchInput = document.getElementById('searchInput');
+            const genderFilter = document.getElementById('genderFilter');
+            const sortSelect = document.getElementById('sortSelect');
+            const resultsCount = document.getElementById('resultsCount');
+
+            const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+            const selectedGender = genderFilter ? genderFilter.value : 'all';
+            const selectedSort = sortSelect ? sortSelect.value : 'featured';
+
+            let filtered = [...allProducts];
+
+            // Season Filter
+            if (activeSeasonFilter !== 'all') {
+                filtered = filtered.filter(p => p.targetSeason === activeSeasonFilter);
+            }
+
+            // Gender Filter
+            if (selectedGender !== 'all') {
+                filtered = filtered.filter(p => p.gender === selectedGender || p.gender === 'unisex');
+            }
+
+            // Search Query Filter
+            if (query) {
+                filtered = filtered.filter(p => 
+                    p.name.toLowerCase().includes(query) ||
+                    (p.description && p.description.toLowerCase().includes(query)) ||
+                    (p.targetSeason && p.targetSeason.toLowerCase().includes(query))
+                );
+            }
+
+            // Sorting Engine
+            if (selectedSort === 'price-low') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (selectedSort === 'price-high') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (selectedSort === 'rating') {
+                filtered.sort((a, b) => b.rating - a.rating);
+            }
+
+            // Update Counter Text
+            if (resultsCount) {
+                resultsCount.textContent = `แสดงสินค้า ${filtered.length} จาก ${allProducts.length} รายการ`;
+            }
+
+            // Render Product Cards
+            if (filtered.length === 0) {
+                productsGrid.innerHTML = `
+                    <div class="empty-results">
+                        <i class="fa-solid fa-basket-shopping empty-icon"></i>
+                        <h3 class="empty-title">ไม่พบสินค้าที่ตรงกับการค้นหา</h3>
+                        <p class="empty-desc">ลองเปลี่ยนคำค้นหา หรือรีเซ็ตตัวกรองฤดูกาลและหมวดหมู่ใหม่</p>
+                        <button class="btn-reset-filters" onclick="resetFilters()">รีเซ็ตตัวกรองทั้งหมด</button>
+                    </div>
+                `;
+                return;
+            }
+
+            productsGrid.innerHTML = filtered.map(p => `
+                <div class="product-card">
+                    <div class="product-img-box">
+                        <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null; this.src='assets/spring/spring_1.jpeg';">
+                        <span class="product-season-badge ${(p.targetSeason || 'spring').toLowerCase()}">${(p.targetSeason || 'spring').toUpperCase()}</span>
+                        <button class="quick-add-btn" onclick="addToCart('${p.id}', '${p.name.replace(/'/g, "\\'")}', ${p.price}, '${p.image}')">
+                            <i class="fa-solid fa-bag-shopping"></i> เพิ่มลงตะกร้า
+                        </button>
+                    </div>
+                    <div class="product-details">
+                        <div class="product-meta-row">
+                            <span>${p.gender === 'women' ? '👩 ผู้หญิง' : (p.gender === 'men' ? '👨 ผู้ชาย' : '🚻 Unisex')}</span>
+                            <span class="rating-star">★ ${p.rating} (${p.reviewsCount || 30})</span>
+                        </div>
+                        <h3 class="product-name">${p.name}</h3>
+                        <div class="product-price-row">
+                            <span class="price-amount">฿${p.price.toLocaleString()}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 4. Setup Event Listeners
+        function setupEventListeners() {
+            const searchInput = document.getElementById('searchInput');
+            const genderFilter = document.getElementById('genderFilter');
+            const sortSelect = document.getElementById('sortSelect');
+            const seasonBtns = document.querySelectorAll('.filter-pill-btn');
+
+            if (searchInput) {
+                searchInput.addEventListener('input', applyFiltersAndRender);
+            }
+            if (genderFilter) {
+                genderFilter.addEventListener('change', applyFiltersAndRender);
+            }
+            if (sortSelect) {
+                sortSelect.addEventListener('change', applyFiltersAndRender);
+            }
+
+            seasonBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    seasonBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeSeasonFilter = btn.getAttribute('data-season');
+                    applyFiltersAndRender();
+                });
+            });
+        }
+
+        function resetFilters() {
+            activeSeasonFilter = 'all';
+            const searchInput = document.getElementById('searchInput');
+            const genderFilter = document.getElementById('genderFilter');
+            const sortSelect = document.getElementById('sortSelect');
+            const seasonBtns = document.querySelectorAll('.filter-pill-btn');
+
+            if (searchInput) searchInput.value = '';
+            if (genderFilter) genderFilter.value = 'all';
+            if (sortSelect) sortSelect.value = 'featured';
+
+            seasonBtns.forEach(b => {
+                if (b.getAttribute('data-season') === 'all') b.classList.add('active');
+                else b.classList.remove('active');
+            });
+
+            applyFiltersAndRender();
+        }
+
+        // 5. Add to Cart & Toast System
+        function addToCart(id, name, price, image) {
+            const existing = currentCart.find(item => item.id === id);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                currentCart.push({ id, name, price, image, quantity: 1 });
+            }
+
+            localStorage.setItem('colorist_cart', JSON.stringify(currentCart));
+            updateCartCounter();
+            showToast(`เพิ่ม "${name}" ลงในตะกร้าเรียบร้อยแล้ว!`);
+        }
+
+        function updateCartCounter() {
+            const countEl = document.getElementById('cart-count');
+            if (countEl) {
+                const total = currentCart.reduce((sum, item) => sum + item.quantity, 0);
+                countEl.textContent = total;
+            }
+        }
+
+        function showToast(message) {
+            const toastContainer = document.getElementById('toastContainer');
+            if (!toastContainer) return;
+
+            const toast = document.createElement('div');
+            toast.className = 'toast-item';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check" style="color: #2ece7e; font-size: 1.1rem;"></i> <span>${message}</span>`;
+            
+            toastContainer.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

@@ -37,7 +37,7 @@
             <nav class="nav-categories">
                 <a href="#hero" class="nav-link active">หน้าแรก</a>
                 <a href="#seasons" class="nav-link">4 ฤดูกาล</a>
-                <a href="#shop" class="nav-link">สินค้า</a>
+                <a href="view-all.html" class="nav-link">สินค้าทั้งหมด</a>
                 <a href="#journal" class="nav-link">บทความ</a>
             </nav>
 
@@ -71,7 +71,7 @@
                 </div>
 
                 <div class="hero-actions">
-                    <a href="#shop" class="btn-hero-primary filter-season-trigger" data-season="spring">ช้อป Spring Collection <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="view-all.html?season=spring" class="btn-hero-primary filter-season-trigger" data-season="spring">ช้อป Spring Collection <i class="fa-solid fa-arrow-right"></i></a>
                     <button class="btn-hero-secondary open-quiz-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> ทดสอบสีผิวของคุณ</button>
                 </div>
             </div>
@@ -106,7 +106,7 @@
                 </div>
 
                 <div class="hero-actions">
-                    <a href="#shop" class="btn-hero-primary filter-season-trigger" data-season="summer">ช้อป Summer Collection <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="view-all.html?season=summer" class="btn-hero-primary filter-season-trigger" data-season="summer">ช้อป Summer Collection <i class="fa-solid fa-arrow-right"></i></a>
                     <button class="btn-hero-secondary open-quiz-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> ทดสอบสีผิวของคุณ</button>
                 </div>
             </div>
@@ -141,7 +141,7 @@
                 </div>
 
                 <div class="hero-actions">
-                    <a href="#shop" class="btn-hero-primary filter-season-trigger" data-season="autumn">ช้อป Autumn Collection <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="view-all.html?season=autumn" class="btn-hero-primary filter-season-trigger" data-season="autumn">ช้อป Autumn Collection <i class="fa-solid fa-arrow-right"></i></a>
                     <button class="btn-hero-secondary open-quiz-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> ทดสอบสีผิวของคุณ</button>
                 </div>
             </div>
@@ -176,7 +176,7 @@
                 </div>
 
                 <div class="hero-actions">
-                    <a href="#shop" class="btn-hero-primary filter-season-trigger" data-season="winter">ช้อป Winter Collection <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="view-all.html?season=winter" class="btn-hero-primary filter-season-trigger" data-season="winter">ช้อป Winter Collection <i class="fa-solid fa-arrow-right"></i></a>
                     <button class="btn-hero-secondary open-quiz-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> ทดสอบสีผิวของคุณ</button>
                 </div>
             </div>
@@ -291,19 +291,19 @@
         </div>
     </section>
 
-    <!-- 6. CURATED 40 LOOKS CATALOG SECTION -->
+    <!-- 6. CURATED CATALOG SECTION -->
     <section class="catalog-section" id="shop">
         <div class="catalog-filters-bar">
             <div>
                 <span class="section-sub">Curated Personal Color Collection</span>
-                <h2 class="section-title">คอลเลกชัน 40 ลุคประจำฤดูกาล</h2>
+                <h2 class="section-title">คอลเลกชันประจำฤดูกาล</h2>
             </div>
             <div class="filter-pills">
-                <button class="filter-pill active" data-filter="all">ทั้งหมด (40)</button>
-                <button class="filter-pill" data-filter="spring">🌸 Spring (10)</button>
-                <button class="filter-pill" data-filter="summer">☀️ Summer (10)</button>
-                <button class="filter-pill" data-filter="autumn">🍂 Autumn (10)</button>
-                <button class="filter-pill" data-filter="winter">❄️ Winter (10)</button>
+                <button class="filter-pill active" data-filter="all">ทั้งหมด</button>
+                <button class="filter-pill" data-filter="spring">🌸 Spring</button>
+                <button class="filter-pill" data-filter="summer">☀️ Summer</button>
+                <button class="filter-pill" data-filter="autumn">🍂 Autumn</button>
+                <button class="filter-pill" data-filter="winter">❄️ Winter</button>
             </div>
         </div>
 
@@ -312,8 +312,8 @@
         </div>
 
         <div class="view-all-container">
-            <a href="index.html#shop" class="btn-view-all-products">
-                ดูสินค้าทั้งหมด 40 ลุค (View All Collections) <i class="fa-solid fa-arrow-right"></i>
+            <a href="view-all.html" class="btn-view-all-products">
+                View All Collections <i class="fa-solid fa-arrow-right"></i>
             </a>
         </div>
     </section>
@@ -592,7 +592,10 @@
                         products = await res.json();
                     }
                     let filtered = products;
-                    if (seasonFilter !== 'all') {
+                    if (seasonFilter === 'all') {
+                        const seasons = ['spring', 'summer', 'autumn', 'winter'];
+                        filtered = seasons.map(s => products.find(p => p.targetSeason === s)).filter(Boolean);
+                    } else {
                         filtered = products.filter(p => p.targetSeason === seasonFilter);
                     }
                     renderProductGrid(filtered);

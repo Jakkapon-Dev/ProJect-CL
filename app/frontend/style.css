@@ -893,9 +893,10 @@ body.landing-mode .main-footer {
     height: 100%;
     object-fit: cover;
     object-position: center 20%;
+    transform: scale(1.08);
     transition: opacity 0.25s ease, filter 0.5s ease;
     image-rendering: -webkit-optimize-contrast;
-    will-change: opacity;
+    will-change: opacity, transform;
 }
 
 .season-visual-box:hover img {

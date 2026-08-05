@@ -1147,13 +1147,13 @@ document.addEventListener('DOMContentLoaded', () => {
             }
           );
 
-          // Option 1: Horizontal Lookbook Gallery Motion
+          // Smooth Vertical Parallax Motion (with scale to avoid side gaps)
           if (visualImg) {
             gsap.fromTo(visualImg,
-              { x: 30 },
+              { scale: 1.15, y: -20 },
               {
                 scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 1.2 },
-                x: -30, ease: 'none'
+                scale: 1.08, y: 20, ease: 'none'
               }
             );
           }
