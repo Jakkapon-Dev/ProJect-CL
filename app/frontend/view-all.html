@@ -2952,56 +2952,6 @@
             applyFiltersAndRender();
         }
 
-        // Helper: derive itemType from product image path
-        // e.g. "images/tops/spring/t-shirt/..." → "t-shirts"
-        //      "images/bottoms/summer/jeans/..." → "jeans"
-        function deriveItemType(product) {
-            if (product.itemType) return product.itemType;
-            const img = (product.image || '').replace(/\\/g, '/');
-            const parts = img.split('/');
-            // Path: images/{category}/{season}/{type}/...
-            // Find "images" index, then type is 3 levels up from filename
-            const imagesIdx = parts.indexOf('images');
-            if (imagesIdx >= 0 && parts.length > imagesIdx + 3) {
-                let type = parts[imagesIdx + 3];
-                // Normalize: singular → plural for consistency
-                const singularToPlural = {
-                    't-shirt': 't-shirts', 't-shirts': 't-shirts',
-                    'shirt': 'shirts', 'shirts': 'shirts',
-                    'shirt': 'shirts', 'shirts': 'shirts',
-                    'jacket': 'jackets', 'jackets': 'jackets',
-                    'cardigan': 'cardigans', 'cardigans': 'cardigans',
-                    'polo-shirt': 'polo-shirts', 'polo-shirts': 'polo-shirts',
-                    'poloshirt': 'polo-shirts',
-                    'jeans': 'jeans', 'jean': 'jeans',
-                    'pant': 'pants', 'pants': 'pants',
-                    'trouser': 'pants', 'trousers': 'pants',
-                    'chino': 'chinos', 'chinos': 'chinos',
-                    'shorts': 'shorts', 'short': 'shorts',
-                    'skirt': 'skirts', 'skirts': 'skirts',
-                    'sneaker': 'sneakers', 'sneakers': 'sneakers',
-                    'loafer': 'loafers', 'loafers': 'loafers',
-                    'boot': 'boots', 'boots': 'boots',
-                    'sandal': 'sandals', 'sandals': 'sandals',
-                    'bag': 'bags', 'bags': 'bags',
-                    'scarf': 'scarves', 'scarves': 'scarves',
-                    'hat': 'hats', 'hats': 'hats',
-                    'sunglass': 'sunglasses', 'sunglasses': 'sunglasses',
-                    'crop-top': 'crop-tops', 'crop-tops': 'crop-tops',
-                    'croptop': 'crop-tops',
-                    'tank-top': 'tank-tops', 'tank-tops': 'tank-tops',
-                    'tanktop': 'tank-tops',
-                    'linen-pant': 'linen-pants', 'linen-pants': 'linen-pants',
-                    'sweater': 'sweaters', 'sweaters': 'sweaters',
-                    'hoodie': 'hoodies', 'hoodies': 'hoodies',
-                    'coat': 'coats', 'coats': 'coats',
-                    'jogger': 'joggers', 'joggers': 'joggers',
-                };
-                return singularToPlural[type] || type;
-            }
-            return product.category || 'clothing';
-        }
-
         // 3. Filter & Sort Engine
         function applyFiltersAndRender() {
             const productsGrid = document.getElementById('productsGrid');
@@ -3043,17 +2993,6 @@
             } else if (selectedSort === 'rating') {
                 filtered.sort((a, b) => b.rating - a.rating);
             }
-
-            // Deduplicate by itemType (keep 1 representative per type per season)
-            const seenTypes = new Set();
-            const keyPrefix = activeSeasonFilter !== 'all' ? activeSeasonFilter : '';
-            filtered = filtered.filter(p => {
-                const type = deriveItemType(p);
-                const key = keyPrefix + '|' + type;
-                if (seenTypes.has(key)) return false;
-                seenTypes.add(key);
-                return true;
-            });
 
             // Update Counter Text
             if (resultsCount) {
@@ -3111,7 +3050,7 @@
                     <div class="product-card" id="card-${p.id}" style="cursor: pointer; position: relative;" onclick="openProductDetailModal('${p.id}')">
                         <div class="product-img-box">
                             <img id="card-img-${p.id}" src="${initialImage}" alt="${p.name}" onerror="this.onerror=null; this.src='images/defaults/spring-product.png';">
-                            <span class="product-season-badge ${(p.targetSeason || 'spring').toLowerCase()}">${deriveItemType(p).toUpperCase()}</span>
+                            <span class="product-season-badge ${(p.targetSeason || 'spring').toLowerCase()}">${(p.itemType || p.category || 'clothing').toUpperCase()}</span>
                             <button class="wishlist-heart-btn ${activeClass}" data-id="${p.id}" onclick="handleWishlistClick(event, '${p.id}')">
                                 <i class="${heartClass}"></i>
                             </button>
