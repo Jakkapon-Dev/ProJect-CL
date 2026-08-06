@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="th" data-season="default">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mix & Match Capsule Wardrobe Builder | ColoristShop</title>
+    <meta name="description"
+        content="จัดลุคเสื้อผ้าตาม Personal Color 4 ฤดูกาล ปรับแต่งชุดแคปซูลพร้อมคำนวณ Color Harmony Score แบบเรียลไทม์ที่ ColoristShop">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
+
+    <!-- Custom Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mix-match.css">
+</head>
+
+<body class="mix-match-page">
+
+    <!-- 1. PROMO BAR -->
+    <div class="promo-bar" id="promoBar">
+        <span>✨ Mix & Match Capsule Wardrobe | จัดเซ็ตเสื้อผ้าคุมโทนสีประจำฤดูกาล รับส่วนลดพิเศษเพิ่มเติม 15%</span>
+        <button class="promo-close" onclick="document.getElementById('promoBar').style.display='none'">&times;</button>
+    </div>
+
+    <!-- 2. SITE HEADER NAVBAR -->
+    <header class="site-header">
+        <div class="header-container">
+            <a href="homepage.html" class="logo">COLORIST<span>SHOP.</span></a>
+
+            <nav class="nav-categories">
+                <a href="homepage.html" class="nav-link">หน้าแรก</a>
+                <a href="homepage.html#seasons" class="nav-link">4 ฤดูกาล</a>
+                <a href="mix-match.html" class="nav-link active"><i class="fa-solid fa-layer-group"></i> Mix & Match</a>
+                <a href="view-all.html" class="nav-link">สินค้าทั้งหมด</a>
+                <a href="homepage.html#journal" class="nav-link">บทความ</a>
+            </nav>
+
+            <div class="nav-utilities">
+                <a href="homepage.html#cart" class="nav-link" id="cartNavBtn"><i class="fa-solid fa-bag-shopping"></i> ตะกร้า (<span id="cart-count">0</span>)</a>
+                <div id="userAuthContainer">
+                    <a href="TEST-signin.html" class="btn-header-login" id="openAuthBtn"><i class="fa-regular fa-user"></i> เข้าสู่ระบบ / สมัครสมาชิก</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. HERO & PAGE TITLE SECTION -->
+    <section class="mix-hero-section">
+        <div class="mix-hero-container">
+            <span class="mix-badge"><i class="fa-solid fa-sparkles"></i> Personal Color Styling Studio</span>
+            <h1 class="mix-hero-title">Capsule Wardrobe Builder</h1>
+            <p class="mix-hero-desc">สนุกกับการมิกซ์แอนด์แมตช์เสื้อผ้า กระเป๋า และรองเท้าเฉพาะเฉดสีของคุณ พร้อมระบบคำนวณคะแนนความเข้ากันของโทนสี (Color Harmony Score) แบบเรียลไทม์</p>
+        </div>
+    </section>
+
+    <!-- 4. MAIN WARDROBE BUILDER WORKSPACE -->
+    <main class="mix-workspace-container">
+        <div class="mix-layout-grid">
+            
+            <!-- LEFT COLUMN: OUTFIT CANVAS & SCORE METER -->
+            <div class="mix-canvas-panel">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-shirt"></i> ลุคที่คุณกำลังจัด (Your Outfit Canvas)</h2>
+                        <div class="canvas-action-btns">
+                            <button class="btn-random-look" onclick="randomizeOutfitLook()"><i class="fa-solid fa-dice"></i> สุ่มจัดชุด</button>
+                            <button class="btn-reset-look" onclick="resetOutfitLook()"><i class="fa-solid fa-rotate-left"></i> รีเซ็ต</button>
+                        </div>
+                    </div>
+
+                    <div class="outfit-preview-canvas" id="outfitCanvas">
+                        <!-- Slot 1: Top -->
+                        <div class="outfit-slot-card active-slot" id="slotTop" data-slot="top" onclick="switchCategoryTab('top')">
+                            <span class="slot-badge">👕 ท่อนบน (Top)</span>
+                            <div class="slot-content-empty">ยังไม่ได้เลือกเสื้อ</div>
+                        </div>
+
+                        <!-- Slot 2: Bottom -->
+                        <div class="outfit-slot-card" id="slotBottom" data-slot="bottom" onclick="switchCategoryTab('bottom')">
+                            <span class="slot-badge">👖 ท่อนล่าง (Bottom)</span>
+                            <div class="slot-content-empty">ยังไม่ได้เลือกกางเกง/กระโปรง</div>
+                        </div>
+
+                        <!-- Slot 3: Bag -->
+                        <div class="outfit-slot-card" id="slotBag" data-slot="bag" onclick="switchCategoryTab('bag')">
+                            <span class="slot-badge">👜 กระเป๋า (Bag)</span>
+                            <div class="slot-content-empty">ยังไม่ได้เลือกกระเป๋า</div>
+                        </div>
+
+                        <!-- Slot 4: Shoes -->
+                        <div class="outfit-slot-card" id="slotShoes" data-slot="shoes" onclick="switchCategoryTab('shoes')">
+                            <span class="slot-badge">👠 รองเท้า (Shoes)</span>
+                            <div class="slot-content-empty">ยังไม่ได้เลือกรองเท้า</div>
+                        </div>
+
+                        <!-- Slot 5: Accessories -->
+                        <div class="outfit-slot-card" id="slotAccessories" data-slot="accessories" onclick="switchCategoryTab('accessories')">
+                            <span class="slot-badge">💍 เครื่องประดับ (Accessories)</span>
+                            <div class="slot-content-empty">ยังไม่ได้เลือกเครื่องประดับ</div>
+                        </div>
+                    </div>
+
+                    <!-- COLOR HARMONY SCORE CARD -->
+                    <div class="harmony-score-box">
+                        <div class="score-top-row">
+                            <span><i class="fa-solid fa-wand-magic-sparkles"></i> Color Harmony Score</span>
+                            <strong id="harmonyScoreVal">100%</strong>
+                        </div>
+                        <div class="score-track">
+                            <div class="score-bar" id="harmonyScoreBar" style="width: 100%;"></div>
+                        </div>
+                        <p class="score-feedback" id="harmonyFeedbackText">🌟 Perfect Harmony! ทั้งลุคเป็นจานสีฤดูกาลเดียวกัน เสริมออร่าได้สูงสุด</p>
+                        
+                        <div class="total-price-row">
+                            <span>ราคารวมทั้งเซ็ต:</span>
+                            <strong id="totalOutfitPrice">฿0</strong>
+                        </div>
+
+                        <button class="btn-add-full-look" onclick="addFullLookToCart()">
+                            <i class="fa-solid fa-cart-plus"></i> เพิ่มไอเท็มทั้งเซ็ตลงตะกร้าสินค้า
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: ITEM PICKER GRID & FILTERS -->
+            <div class="mix-picker-panel">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-boxes-stacked"></i> เลือกไอเท็มสินค้า (Outfit Picker)</h2>
+                        <span class="item-count-badge" id="itemCountBadge">20 ไอเท็ม</span>
+                    </div>
+
+                    <!-- SEASON FILTER BAR -->
+                    <div class="season-filter-bar">
+                        <button class="season-filter-btn active" data-season="all" onclick="filterPickerBySeason('all')">✨ ทั้งหมด</button>
+                        <button class="season-filter-btn spring" data-season="spring" onclick="filterPickerBySeason('spring')">🌸 Spring</button>
+                        <button class="season-filter-btn summer" data-season="summer" onclick="filterPickerBySeason('summer')">☀️ Summer</button>
+                        <button class="season-filter-btn autumn" data-season="autumn" onclick="filterPickerBySeason('autumn')">🍂 Autumn</button>
+                        <button class="season-filter-btn winter" data-season="winter" onclick="filterPickerBySeason('winter')">❄️ Winter</button>
+                    </div>
+
+                    <!-- CATEGORY TABS -->
+                    <div class="category-tabs-bar">
+                        <button class="cat-tab-btn active" onclick="switchCategoryTab('top')">👕 เสื้อผ้าท่อนบน</button>
+                        <button class="cat-tab-btn" onclick="switchCategoryTab('bottom')">👖 ท่อนล่าง</button>
+                        <button class="cat-tab-btn" onclick="switchCategoryTab('bag')">👜 กระเป๋า</button>
+                        <button class="cat-tab-btn" onclick="switchCategoryTab('shoes')">👠 รองเท้า</button>
+                        <button class="cat-tab-btn" onclick="switchCategoryTab('accessories')">💍 เครื่องประดับ</button>
+                    </div>
+
+                    <!-- PRODUCTS GRID -->
+                    <div class="products-picker-grid" id="pickerGrid">
+                        <!-- Dynamic items loaded via mix-match.js -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- 5. FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col brand">
+                <a href="homepage.html" class="footer-logo">COLORIST<span>SHOP.</span></a>
+                <p>แพลตฟอร์มแฟชั่น Personal Color 4 ฤดูกาล ค้นหาเฉดสีที่ใช่ ส่องประกายความเป็นคุณ</p>
+            </div>
+            <div class="footer-col">
+                <h4>เมนูแนะนำ</h4>
+                <a href="homepage.html">หน้าแรก</a>
+                <a href="mix-match.html">Mix & Match Builder</a>
+                <a href="view-all.html">สินค้าทั้งหมด</a>
+            </div>
+            <div class="footer-col">
+                <h4>4 Personal Color Seasons</h4>
+                <a href="view-all.html?season=spring">🌸 Spring Palette</a>
+                <a href="view-all.html?season=summer">☀️ Summer Palette</a>
+                <a href="view-all.html?season=autumn">🍂 Autumn Palette</a>
+                <a href="view-all.html?season=winter">❄️ Winter Palette</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 COLORISTSHOP. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="mix-match.js"></script>
+</body>
+
+</html>

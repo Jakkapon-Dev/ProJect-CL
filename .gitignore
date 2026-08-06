@@ -14,7 +14,7 @@ skills/
 .mcp.json
 .ignore
 
-# Technical Docs, Diagrams, Excalidraw & Analysis Files (Excluded from Git)
+# Technical Docs, Diagrams, Excalidraw, Bug Screenshots & Analysis Files (Excluded from Git)
 TECHNICAL*
 TECHNICAL.md
 Use-case*
@@ -23,6 +23,7 @@ er-diagram*
 analyze*
 analyze.js
 scratch/
+bug/
 *.tmp
 *.bak
 

@@ -123,6 +123,9 @@ function renderCatalog() {
   if (hpState.activeFilter !== 'all') {
     list = list.filter(p => (p.season || p.targetSeason) === hpState.activeFilter);
   }
+  if (hpState.hexFilter && hpState.hexFilter !== 'all') {
+    list = list.filter(p => p.colors && p.colors.some(c => c.hex.toLowerCase() === hpState.hexFilter.toLowerCase()));
+  }
   list = list.slice(0, 4);
 
   grid.innerHTML = list.length === 0
@@ -186,9 +189,17 @@ function initCatalogFilters() {
       document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
       pill.classList.add('active');
       hpState.activeFilter = pill.dataset.filter;
+      hpState.hexFilter = 'all';
       renderCatalog();
     });
   });
+
+  if (typeof injectHexSwatchFilter === 'function') {
+    injectHexSwatchFilter('productsGrid', (hex) => {
+      hpState.hexFilter = hex;
+      renderCatalog();
+    });
+  }
 }
 
 
@@ -201,6 +212,7 @@ function initHeroSlider() {
     slides.forEach(s => s.classList.toggle('active', s.dataset.slideSeason === season));
     tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tabSeason === season));
     document.documentElement.setAttribute('data-season', season);
+    if (window.coloristSound) window.coloristSound.playSeasonTone(season);
   }
 
   tabBtns.forEach(btn => {
