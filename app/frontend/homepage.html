@@ -711,7 +711,7 @@
                         { name: "Soft Peach (สีพีชละมุน)", hex: "#FFDAB9", image: "images/products/spring/tops/shirts/color_3_peach.jpeg" },
                         { name: "Pure White (ขาวสะอาด)", hex: "#FFFFF0", image: "images/products/spring/tops/shirts/color_4_white.jpeg" }
                     ],
-                    sizes: ["S","M","L","XL"], description: "เสื้อเชิ้ตผ้าลินินแท้ พลิ้วไหวสบาย โทนสีครีมและทองสดใส",
+                    sizes: ["S", "M", "L", "XL"], description: "เสื้อเชิ้ตผ้าลินินแท้ พลิ้วไหวสบาย โทนสีครีมและทองสดใส",
                     isBestSeller: true, isNew: true
                 },
                 {
@@ -724,7 +724,7 @@
                         { name: "Soft Lavender (ม่วงลาเวนเดอร์)", hex: "#E6E6FA", image: "images/products/summer/tops/shirts/color_3_lavender.jpeg" },
                         { name: "Teal Blue (ฟ้าอมเขียว)", hex: "#008080", image: "images/products/summer/tops/shirts/color_4_teal.jpeg" }
                     ],
-                    sizes: ["S","M","L","XL"], description: "เสื้อเชิ้ตลินินแขนสั้น ระบายความร้อนดีเยี่ยม โทนสีฟ้าอมเขียวซอฟต์",
+                    sizes: ["S", "M", "L", "XL"], description: "เสื้อเชิ้ตลินินแขนสั้น ระบายความร้อนดีเยี่ยม โทนสีฟ้าอมเขียวซอฟต์",
                     isBestSeller: true, isNew: true
                 },
                 {
@@ -737,7 +737,7 @@
                         { name: "Olive Green (เขียวออลีฟ)", hex: "#556B2F", image: "images/products/autumn/tops/hoodies/color_3_white.jpeg" },
                         { name: "Warm Brown (น้ำตาลอบอุ่น)", hex: "#8B4513", image: "images/products/autumn/tops/hoodies/color_4_yellow.jpeg" }
                     ],
-                    sizes: ["S","M","L","XL"], description: "เสื้อฮู้ดดี้ผ้าฟลีซหนานุ่ม โทนสีเอิร์ธโทนขับออร่าผิวโทนอุ่น",
+                    sizes: ["S", "M", "L", "XL"], description: "เสื้อฮู้ดดี้ผ้าฟลีซหนานุ่ม โทนสีเอิร์ธโทนขับออร่าผิวโทนอุ่น",
                     isBestSeller: true, isNew: true
                 },
                 {
@@ -750,7 +750,7 @@
                         { name: "Crimson Red (แดงกุหลาบสด)", hex: "#DC143C", image: "images/products/winter/tops/coats/color_3_red.jpeg" },
                         { name: "Pure White (ขาวบริสุทธิ์)", hex: "#FFFFFF", image: "images/products/winter/tops/coats/color_4_white.jpeg" }
                     ],
-                    sizes: ["S","M","L","XL"], description: "เสื้อโค้ตยาววูลเนื้อหนาพิเศษ ทรงสวยสง่างาม โทนสีคอนทราสต์สูง",
+                    sizes: ["S", "M", "L", "XL"], description: "เสื้อโค้ตยาววูลเนื้อหนาพิเศษ ทรงสวยสง่างาม โทนสีคอนทราสต์สูง",
                     isBestSeller: true, isNew: true
                 }
             ];
@@ -761,14 +761,14 @@
                     try {
                         const res = await fetch('../backend/data/products.json');
                         if (res.ok) products = await res.json();
-                    } catch (e0) {}
+                    } catch (e0) { }
 
                     if (!products || products.length === 0) {
                         try {
                             const resApi = await fetch('http://localhost:5000/api/products');
                             const data = await resApi.json();
                             if (data && data.success && data.data && data.data.length > 0) products = data.data;
-                        } catch (errApi) {}
+                        } catch (errApi) { }
                     }
 
                     if (!products || products.length === 0) {

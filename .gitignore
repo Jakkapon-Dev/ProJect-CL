@@ -1,6 +1,44 @@
 # Dependencies
 node_modules/
 
+# Agent & Skill Directories (Excluded from Git)
+.claude/
+.agents/
+.gemini/
+.kiro/
+.cursor/
+.windsurf/
+.antigravity/
+claude-skills/
+skills/
+.mcp.json
+.ignore
+
+# Technical Docs, Diagrams, Excalidraw & Analysis Files (Excluded from Git)
+TECHNICAL*
+TECHNICAL.md
+Use-case*
+er-diagram*
+*.excalidraw
+analyze*
+analyze.js
+scratch/
+*.tmp
+*.bak
+
+# Environment & Logs
+.env
+.env.local
+.env.*
+*.log
+
+# OS & IDE Junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
 # Excluded html & asset files (User Request)
 /assets/
 assets/
@@ -9,19 +47,6 @@ index.html
 index เพิ่มตัวเลือก.html
 index อนิเมะชั่น.html
 
-# Environment & logs
-.env
-.env.local
-*.log
-
-# OS & IDE junk
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-
-# Agent & Skill directories
-claude-skills/
-.claude/
-.agents/
-
+# Graft local cache
+graft/
+.cache/
