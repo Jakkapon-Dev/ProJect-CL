@@ -407,7 +407,7 @@
                         ${matched.map(p => `
                             <div class="wishlist-card" id="wishlist-card-${p.id}">
                                 <div class="wishlist-img-box">
-                                    <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null; this.src='images/defaults/${p.targetSeason || 'spring'}-product.png';">
+                                    <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null; this.src='assets/defaults/${p.targetSeason || 'spring'}-product.png';">
                                     <button class="wishlist-remove-btn" onclick="removeFromWishlist('${p.id}')" title="ลบออกจากรายการโปรด">
                                         <i class="fa-solid fa-trash-can"></i>
                                     </button>
