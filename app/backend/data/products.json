@@ -198,7 +198,12 @@
         "image": "images/products/spring/bottoms/shorts/color_4_cream.jpeg"
       }
     ],
-    "sizes": ["S", "M", "L", "XL"],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
     "sizeChart": {
       "S": "รอบอก/เอว 34-36\" ยาว 26\"",
       "M": "รอบอก/เอว 38-40\" ยาว 27\"",
@@ -246,7 +251,12 @@
         "image": "images/products/spring/bottoms/skirts/color_4_cream.jpeg"
       }
     ],
-    "sizes": ["S", "M", "L", "XL"],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
     "sizeChart": {
       "S": "รอบอก/เอว 34-36\" ยาว 26\"",
       "M": "รอบอก/เอว 38-40\" ยาว 27\"",
@@ -1408,8 +1418,8 @@
         "image": "images/products/autumn/bottoms/chinos/color_4_mustard.jpeg"
       },
       {
-        "name": "Caramel Glow (คาราเมลโกลว์)",
-        "hex": "#C5832B",
+        "name": "Terracotta (แดงอิฐ)",
+        "hex": "#E2725B",
         "season": "autumn",
         "image": "images/products/autumn/bottoms/chinos/color_5_caramel.jpeg"
       }
@@ -1467,8 +1477,8 @@
         "image": "images/products/autumn/bottoms/jeans/color_4_mustard.jpeg"
       },
       {
-        "name": "Caramel Glow (คาราเมลโกลว์)",
-        "hex": "#C5832B",
+        "name": "Terracotta (แดงอิฐ)",
+        "hex": "#E2725B",
         "season": "autumn",
         "image": "images/products/autumn/bottoms/jeans/color_5_caramel.jpeg"
       }
@@ -1526,8 +1536,8 @@
         "image": "images/products/autumn/bottoms/pants/color_4_mustard.jpeg"
       },
       {
-        "name": "Caramel Glow (คาราเมลโกลว์)",
-        "hex": "#C5832B",
+        "name": "Terracotta (แดงอิฐ)",
+        "hex": "#E2725B",
         "season": "autumn",
         "image": "images/products/autumn/bottoms/pants/color_5_caramel.jpeg"
       }
@@ -1585,8 +1595,8 @@
         "image": "images/products/autumn/bottoms/skirts/color_4_olive.jpeg"
       },
       {
-        "name": "Caramel Glow (คาราเมลโกลว์)",
-        "hex": "#C5832B",
+        "name": "Terracotta (แดงอิฐ)",
+        "hex": "#E2725B",
         "season": "autumn",
         "image": "images/products/autumn/bottoms/skirts/color_5_mustard.jpeg"
       }
@@ -1803,8 +1813,8 @@
         "image": "images/products/autumn/tops/jackets/color_4_mustard.jpeg"
       },
       {
-        "name": "Caramel Glow (คาราเมลโกลว์)",
-        "hex": "#C5832B",
+        "name": "Terracotta (แดงอิฐ)",
+        "hex": "#E2725B",
         "season": "autumn",
         "image": "images/products/autumn/tops/jackets/color_5_caramel.jpeg"
       }
@@ -1862,8 +1872,8 @@
         "image": "images/products/autumn/tops/shirts/color_4_olive.jpeg"
       },
       {
-        "name": "Caramel Glow (คาราเมลโกลว์)",
-        "hex": "#C5832B",
+        "name": "Terracotta (แดงอิฐ)",
+        "hex": "#E2725B",
         "season": "autumn",
         "image": "images/products/autumn/tops/shirts/color_5_mustard.jpeg"
       }
@@ -1921,8 +1931,8 @@
         "image": "images/products/autumn/tops/sweaters/color_4_olive.jpeg"
       },
       {
-        "name": "Caramel Glow (คาราเมลโกลว์)",
-        "hex": "#C5832B",
+        "name": "Terracotta (แดงอิฐ)",
+        "hex": "#E2725B",
         "season": "autumn",
         "image": "images/products/autumn/tops/sweaters/color_5_caramel.jpeg"
       }

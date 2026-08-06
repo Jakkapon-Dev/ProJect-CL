@@ -763,7 +763,7 @@ a {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 15%;
+    object-position: center top;
     transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -2067,8 +2067,13 @@ a {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 15%;
+    object-position: center top;
     transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-card[data-itemtype="bags"] .product-img-box img,
+.product-card[data-itemtype="bags"] .card-img-wrapper img {
+    object-position: center 58% !important;
 }
 
 .product-card:hover .card-img-wrapper img {

@@ -1,19 +1,19 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="th">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>à¸«à¸™à¹‰à¸²à¹€à¸‚à¹‰à¸²à¸ªà¸¹à¹ˆà¸£à¸°à¸šà¸š</title>
-    <!-- à¹€à¸Šà¸·à¹ˆà¸­à¸¡à¹‚à¸¢à¸‡à¹„à¸Ÿà¸¥à¹Œà¸•à¸à¹à¸•à¹ˆà¸‡ CSS -->
+    <title>หน้าเข้าสู่ระบบ</title>
+    <!-- เชื่อมโยงไฟล์ตกแต่ง CSS -->
     <link rel="stylesheet" href="TEST-signin.css" />
   </head>
   <body>
-    <!-- à¸à¸¥à¹ˆà¸­à¸‡à¸£à¸§à¸¡à¸Ÿà¸­à¸£à¹Œà¸¡ signin à¸«à¸¥à¸±à¸ -->
+    <!-- กล่องรวมฟอร์ม signin หลัก -->
     <div class="signin-card">
       <h2>Sign in</h2>
 
       <form>
-        <!-- à¸Šà¹ˆà¸­à¸‡à¸à¸£à¸­à¸à¸Šà¸·à¹ˆà¸­à¸œà¸¹à¹‰à¹ƒà¸Šà¹‰ -->
+        <!-- ช่องกรอกชื่อผู้ใช้ -->
         <div class="signin-card__field">
           <label for="username">Username or Email</label>
           <input
@@ -24,7 +24,7 @@
           />
         </div>
 
-        <!-- à¸Šà¹ˆà¸­à¸‡à¸à¸£à¸­à¸à¸£à¸«à¸±à¸ªà¸œà¹ˆà¸²à¸™ -->
+        <!-- ช่องกรอกรหัสผ่าน -->
         <div class="signin-card__field">
           <label for="password">Password</label>
           <div class="password-wrapper">
@@ -34,7 +34,7 @@
               placeholder="Enter your password"
               required
             />
-            <!-- à¹ƒà¸ªà¹ˆà¸›à¸¸à¹ˆà¸¡à¸—à¸µà¹ˆà¸šà¸£à¸£à¸ˆà¸¸à¹‚à¸„à¹‰à¸”à¸£à¸¹à¸›à¸•à¸² SVG à¸¥à¸²à¸¢à¹€à¸ªà¹‰à¸™à¸¡à¸´à¸™à¸´à¸¡à¸­à¸¥à¹„à¸§à¹‰à¸”à¹‰à¸²à¸™à¹ƒà¸™ -->
+            <!-- ใส่ปุ่มที่บรรจุโค้ดรูปตา SVG ลายเส้นมินิมอลไว้ด้านใน -->
             <button type="button" id="togglePassword" class="toggle-btn">
               <svg
                 id="eyeIcon"
@@ -47,7 +47,7 @@
                 stroke-linecap="round"
                 stroke-linejoin="round"
               >
-                <!-- à¹‚à¸„à¹‰à¸”à¸§à¸²à¸”à¸£à¸¹à¸›à¸•à¸²à¹€à¸›à¸´à¸” -->
+                <!-- โค้ดวาดรูปตาเปิด -->
                 <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                 <circle cx="12" cy="12" r="3"></circle>
               </svg>
@@ -55,28 +55,113 @@
           </div>
         </div>
 
-        <!-- à¹à¸—à¸£à¸à¹‚à¸„à¹‰à¸”à¸Šà¸¸à¸”à¸™à¸µà¹‰à¹„à¸§à¹‰à¹ƒà¸•à¹‰à¸Šà¹ˆà¸­à¸‡à¸à¸£à¸­à¸à¸£à¸«à¸±à¸ªà¸œà¹ˆà¸²à¸™ -->
+        <!-- แทรกโค้ดชุดนี้ไว้ใต้ช่องกรอกรหัสผ่าน -->
         <div class="remember-me-card">
           <input type="checkbox" id="remember-me" />
           <label for="remember-me">Keep me signed in</label>
         </div>
 
-        <!-- à¸›à¸¸à¹ˆà¸¡à¸à¸”à¸¥à¹‡à¸­à¸à¸­à¸´à¸™ -->
+        <!-- ปุ่มกดล็อกอิน -->
         <button type="submit" class="signin-btn">Sign in</button>
 
-        <!-- à¸¥à¸´à¸‡à¸à¹Œà¸Šà¹ˆà¸§à¸¢à¹€à¸«à¸¥à¸·à¸­à¸”à¹‰à¸²à¸™à¸¥à¹ˆà¸²à¸‡à¸ªà¸¸à¸” -->
+        <!-- ลิงก์ช่วยเหลือด้านล่างสุด -->
         <a href="signup.html" class="signIn">Sign up</a>
         <div class="form-footer">
           <a href="#">Forgot password?</a>
         </div>
         <div style="margin-top: 15px; text-align: center;">
-          <a href="homepage.html" style="color: #666; font-size: 0.85rem; text-decoration: none;">â† à¸à¸¥à¸±à¸šà¸ªà¸¹à¹ˆà¸«à¸™à¹‰à¸²à¸«à¸¥à¸±à¸ (Homepage)</a>
+          <a href="homepage.html" style="color: #666; font-size: 0.85rem; text-decoration: none;">← กลับสู่หน้าหลัก (Homepage)</a>
         </div>
       </form>
     </div>
 
-    <!-- JavaScript à¹€à¸›à¸´à¸”-à¸›à¸´à¸”à¸£à¸«à¸±à¸ªà¸œà¹ˆà¸²à¸™ à¹à¸¥à¸°à¸ˆà¸³à¸¥à¸­à¸‡à¸à¸²à¸£à¸¥à¹‡à¸­à¸à¸­à¸´à¸™ -->
-    <!-- External Signin JavaScript -->
-    <script src="TEST-signin.js"></script>
+    <!-- JavaScript เปิด-ปิดรหัสผ่าน และจำลองการล็อกอิน -->
+    <script>
+      const passwordInput = document.getElementById("password");
+      const togglePasswordButton = document.getElementById("togglePassword");
+      const eyeIcon = document.getElementById("eyeIcon");
+
+      // เก็บโค้ดลายเส้นภายในของตาเปิดและตาปิดไว้สลับใช้งาน
+      const eyeOpenSvg = `
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+    `;
+      const eyeCloseSvg = `
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+        <line x1="1" y1="1" x2="23" y2="23"></line>
+    `;
+
+      if (togglePasswordButton && passwordInput && eyeIcon) {
+        togglePasswordButton.addEventListener("click", function () {
+          if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            eyeIcon.innerHTML = eyeCloseSvg;
+          } else {
+            passwordInput.type = "password";
+            eyeIcon.innerHTML = eyeOpenSvg;
+          }
+        });
+      }
+
+      // จัดการการส่งฟอร์มเข้าสู่ระบบ (Sign In)
+      const signinForm = document.querySelector(".signin-card form");
+      if (signinForm) {
+        signinForm.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const usernameInput = document.getElementById("username");
+          const passwordInput = document.getElementById("password");
+
+          const userVal = usernameInput ? usernameInput.value.trim() : "";
+          const passVal = passwordInput ? passwordInput.value.trim() : "";
+
+          if (!userVal || !passVal) {
+            alert("กรุณากรอก Username/Email และ Password");
+            return;
+          }
+
+          // พยายามเรียก API Backend เพื่อตรวจสอบบัญชีผู้ใช้
+          try {
+            const response = await fetch("http://localhost:5000/api/auth/login", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ username: userVal, password: passVal })
+            });
+            const result = await response.json();
+
+            if (result.success) {
+              localStorage.setItem("isLoggedIn", "true");
+              localStorage.setItem("userName", result.user.full_name || result.user.username);
+              localStorage.setItem("userRole", result.user.role || "customer");
+              localStorage.setItem("userId", result.user.user_id);
+              window.location.href = "account.html";
+              return;
+            } else {
+              alert(result.message || "Username หรือ Password ไม่ถูกต้อง");
+              return;
+            }
+          } catch (err) {
+            // กรณี Backend ไม่ได้เปิดรุกการทำงาน (Offline Fallback)
+            if (userVal.toLowerCase() === "admin") {
+              if (passVal === "123456") {
+                localStorage.setItem("isLoggedIn", "true");
+                localStorage.setItem("userName", "System Administrator (Admin)");
+                localStorage.setItem("userRole", "admin");
+                localStorage.setItem("userId", "admin");
+                window.location.href = "account.html";
+              } else {
+                alert("รหัสผ่านสำหรับ Admin ไม่ถูกต้อง");
+              }
+            } else {
+              // ผู้ใช้ทั่วไป
+              localStorage.setItem("isLoggedIn", "true");
+              localStorage.setItem("userName", userVal || "Autumn Gurll");
+              localStorage.setItem("userRole", "customer");
+              window.location.href = "account.html";
+            }
+          }
+        });
+      }
+    </script>
   </body>
 </html>
