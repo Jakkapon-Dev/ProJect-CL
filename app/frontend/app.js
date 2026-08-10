@@ -17,15 +17,15 @@ const MOCK_PRODUCTS = [
     price: 3490,
     rating: 4.9,
     reviewsCount: 42,
-    image: "./assets/winter/winter_1.jpeg",
+    image: "images/products/winter/tops/jackets/all_colors.jpeg",
     description: "แจ็กเก็ตโอเวอร์ไซส์สไตล์ Cyberpunk ปักด้วยด้ายสะท้อนแสงนีออน ออกแบบด้วยผ้ากันน้ำเกรดพรีเมียม ระบายอากาศได้ดี ให้ลุคโดดเด่นในทุกสายตา",
     isNew: true,
     isBestSeller: true,
     sizes: ["S", "M", "L", "XL"],
     colors: [
-      { name: "Neon Cyan", hex: "#00f0ff" },
-      { name: "Vivid Magenta", hex: "#ff007f" },
-      { name: "Deep Shadow", hex: "#1a1a2e" }
+      { name: "Neon Cyan", hex: "#00f0ff", image: "images/products/winter/tops/jackets/color_1_charcoal.jpeg" },
+      { name: "Vivid Magenta", hex: "#ff007f", image: "images/products/winter/tops/jackets/color_2_cobalt.jpeg" },
+      { name: "Deep Shadow", hex: "#1a1a2e", image: "images/products/winter/tops/jackets/color_3_red.jpeg" }
     ],
     aiMatchReason: "เหมาะที่สุดกับคนซีซั่น Winter ❄️ เพราะเฉดสี Neon Cyan สว่างคมตัดกับพื้นหลังเข้ม ช่วยขับสีผิวโทนเย็นให้สว่างโดดเด่นมีออร่า"
   },
@@ -40,15 +40,15 @@ const MOCK_PRODUCTS = [
     price: 4290,
     rating: 4.8,
     reviewsCount: 67,
-    image: "./assets/spring/spring_1.jpeg",
+    image: "images/products/spring/shoes/sneakers/all_colors.jpeg",
     description: "รองเท้าสนีกเกอร์ตัดต่อสีสันสดใส ออกแบบตามหลักสรีรศาสตร์พร้อมพื้น Air Cushion ซับแรงกระแทก นุ่มสบายตลอดการเดิน",
     isNew: true,
     isBestSeller: true,
     sizes: ["38", "39", "40", "41", "42", "43"],
     colors: [
-      { name: "Electric Pulse", hex: "#ff007f" },
-      { name: "Cyber Blue", hex: "#00d4ff" },
-      { name: "Solar Flare", hex: "#ffaa00" }
+      { name: "Electric Pulse", hex: "#ff007f", image: "images/products/spring/shoes/sneakers/color_3_coral.jpeg" },
+      { name: "Cyber Blue", hex: "#00d4ff", image: "images/products/spring/shoes/sneakers/color_1_gold.jpeg" },
+      { name: "Solar Flare", hex: "#ffaa00", image: "images/products/spring/shoes/sneakers/color_2_peach.jpeg" }
     ],
     aiMatchReason: "เข้ากันได้ดีเยี่ยมกับสาวก Spring 🌸 สีสันสดใสทรงพลังช่วยเสริมลุคให้ดูมีชีวิตชีวา อบอุ่น และเปี่ยมพลังงาน positive"
   },
@@ -63,15 +63,15 @@ const MOCK_PRODUCTS = [
     price: 2890,
     rating: 5.0,
     reviewsCount: 29,
-    image: "./assets/summer/summer_1.jpeg",
+    image: "images/products/summer/accessories/hats/all_colors.jpeg",
     description: "กระเป๋าโท้ทหนังแท้เคลือบผิวโฮโลแกรมสลับสีพาสเทล เล่นแสงทุกมิติความเคลื่อนไหว มีช่องใส่ของกว้างขวางพร้อมช่องกันกระแทกใส่ iPad/Laptop",
     isNew: false,
     isBestSeller: true,
     sizes: ["One Size"],
     colors: [
-      { name: "Prism Pastel", hex: "#a855f7" },
-      { name: "Rose Gold Glow", hex: "#f43f5e" },
-      { name: "Mint Aurora", hex: "#10b981" }
+      { name: "Prism Pastel", hex: "#a855f7", image: "images/products/summer/accessories/hats/color_2_lavender.jpeg" },
+      { name: "Rose Gold Glow", hex: "#f43f5e", image: "images/products/summer/accessories/hats/color_1_fuchsia.jpeg" },
+      { name: "Mint Aurora", hex: "#10b981", image: "images/products/summer/accessories/hats/color_3_sky.jpeg" }
     ],
     aiMatchReason: "ไอเทมลับของซีซั่น Summer ☀️ โทนสีพาสเทลละมุนตาช่วยเกื้อหนุนให้ผิวโทนซอฟต์ดูนุ่มนวล เรียบหรู และสะอาดตา"
   },
@@ -86,14 +86,14 @@ const MOCK_PRODUCTS = [
     price: 1890,
     rating: 4.7,
     reviewsCount: 53,
-    image: "./assets/winter/winter_2.jpeg",
+    image: "images/products/winter/accessories/gloves/all_colors.jpeg",
     description: "แว่นตากันแดดเลนส์โพลาไรซ์เคลือบสีสเปกตรัม UV400 กรอบน้ำหนักเบาสบายพิเศษ ดีไซน์ Geometric อนาคตนิยม",
     isNew: true,
     isBestSeller: false,
     sizes: ["One Size"],
     colors: [
-      { name: "Spectrum Blue", hex: "#3b82f6" },
-      { name: "Neon Amber", hex: "#f59e0b" }
+      { name: "Spectrum Blue", hex: "#3b82f6", image: "images/products/winter/accessories/gloves/color_3_cobalt.jpeg" },
+      { name: "Neon Amber", hex: "#f59e0b", image: "images/products/winter/accessories/gloves/color_1_crimson.jpeg" }
     ],
     aiMatchReason: "เติมความคมเข้มให้ Winter Profile ❄️ เลนส์สะท้อนแสงโพลาไรซ์ช่วยเน้นโครงหน้าให้ดูเฉียบคม สะท้อนความมั่นใจ"
   },
@@ -108,7 +108,7 @@ const MOCK_PRODUCTS = [
     price: 4990,
     rating: 4.9,
     reviewsCount: 38,
-    image: "./assets/autumn/autumn_1.jpeg",
+    image: "images/products/autumn/shoes/boots/all_colors.jpeg",
     description: "รองเท้าบูทเสริมส้นหนังนิ่มโทนสีเอิร์ธโทนแอมเบอร์ ดีไซน์เรียบหรู คล่องตัว พื้นกันมวนเดินได้มั่นใจทุกพื้นผิว",
     isNew: false,
     isBestSeller: true,
@@ -674,8 +674,8 @@ function renderCartPage() {
       </div>
     `;
 
-    row.querySelector('.dec-btn').addEventListener('click', () => updateCartQty(item.cartKey, -1));
-    row.querySelector('.inc-btn').addEventListener('click', () => updateCartQty(item.cartKey, 1));
+    row.querySelector('.dec-btn').addEventListener('click', () => updateCartQty(item.cartKey || item.id, -1));
+    row.querySelector('.inc-btn').addEventListener('click', () => updateCartQty(item.cartKey || item.id, 1));
     container.appendChild(row);
   });
 
@@ -683,11 +683,11 @@ function renderCartPage() {
 }
 
 function updateCartQty(cartKey, delta) {
-  const item = state.cart.find(i => i.cartKey === cartKey);
+  const item = state.cart.find(i => (i.cartKey || i.id) === cartKey);
   if (!item) return;
   item.quantity += delta;
   if (item.quantity <= 0) {
-    state.cart = state.cart.filter(i => i.cartKey !== cartKey);
+    state.cart = state.cart.filter(i => (i.cartKey || i.id) !== cartKey);
   }
   localStorage.setItem('clr_cart', JSON.stringify(state.cart));
   updateCartBadges();

@@ -1,0 +1,666 @@
+/* ==========================================================================
+   mix-match.css — Standalone Mix & Match Capsule Wardrobe Builder Styling
+   ========================================================================== */
+
+/* ── CSS Variables (standalone — ไม่พึ่ง homepage.css) ─────────────────────── */
+:root {
+  /* Brand */
+  --color-brand-primary: #d4a373;
+  --color-brand-hover:   #bc8a5f;
+  --color-brand-dark:    #2c221e;
+  --font-serif:          'Playfair Display', Georgia, serif;
+  --font-primary:        'Outfit', 'Inter', -apple-system, sans-serif;
+
+  /* Palette */
+  --color-bg:            #faf7f2;
+  --color-card:          #ffffff;
+  --color-card-subtle:   #f4efe6;
+  --color-text-dark:     #2c221e;
+  --color-text-muted:    #7a6b63;
+  --color-border:        #ebdcd0;
+
+  /* Misc */
+  --color-bg-light:      #f8fafc;
+  --color-card-border:   #e2e8f0;
+  --shadow-soft:         0 10px 30px rgba(44, 34, 30, 0.05);
+  --shadow-card:         0 15px 35px rgba(44, 34, 30, 0.08);
+  --transition-fast:     all 0.2s ease-in-out;
+  --transition-smooth:   all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Global link reset ─────────────────────────────────────────────────────── */
+a { color: inherit; text-decoration: none; }
+
+/* ── Promo Bar ────────────────────────────────────────────────────────────── */
+.promo-bar {
+  background-color: #2c221e;
+  color: #f4efe6;
+  text-align: center;
+  padding: 9px 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  position: relative;
+  z-index: 1010;
+}
+.promo-close {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* ── Site Header ──────────────────────────────────────────────────────────── */
+body.mix-match-page .site-header {
+  background: rgba(250, 247, 242, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: var(--transition-fast);
+}
+body.mix-match-page .header-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 1.2rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+body.mix-match-page .logo {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text-dark);
+}
+body.mix-match-page .logo span {
+  color: var(--color-brand-primary);
+  font-family: var(--font-primary);
+}
+body.mix-match-page .nav-categories {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+body.mix-match-page .nav-link {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  transition: var(--transition-fast);
+}
+body.mix-match-page .nav-link:hover,
+body.mix-match-page .nav-link.active {
+  color: var(--color-text-dark);
+  font-weight: 700;
+}
+body.mix-match-page .nav-utilities {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+body.mix-match-page .btn-header-login {
+  background: transparent;
+  color: var(--color-text-dark);
+  border: 1.5px solid var(--color-border);
+  padding: 0.5rem 1.1rem;
+  border-radius: 25px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+body.mix-match-page .btn-header-login:hover {
+  background: var(--color-card-subtle);
+  border-color: var(--color-text-dark);
+  transform: translateY(-1px);
+}
+
+/* ── Site Footer ──────────────────────────────────────────────────────────── */
+.site-footer {
+  background: #2c221e;
+  color: #f4efe6;
+  padding: 5rem 2rem 2rem;
+  margin-top: 4rem;
+}
+.footer-container {
+  max-width: 1320px;
+  margin: 0 auto 4rem;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+}
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.footer-col h4 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #f4efe6;
+  margin-bottom: 0.35rem;
+}
+.footer-col a {
+  font-size: 0.88rem;
+  color: #b0a49c;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: #f4efe6; }
+.footer-col.brand p {
+  font-size: 0.88rem;
+  color: #b0a49c;
+  line-height: 1.6;
+  margin-top: 0.5rem;
+}
+.footer-logo {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.footer-logo span { color: var(--color-brand-primary); }
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 2rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #8c7f76;
+}
+
+/* Responsive footer */
+@media (max-width: 768px) {
+  .footer-container { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .nav-categories { display: none; }
+}
+@media (max-width: 480px) {
+  .footer-container { grid-template-columns: 1fr; }
+}
+
+body.mix-match-page {
+  background-color: #f1f5f9;
+  font-family: 'Outfit', 'Inter', sans-serif;
+  color: #1e293b;
+  margin: 0;
+  padding: 0;
+  /* Override style.css ที่ set --bg-dark เป็นสี dark theme ของ index.html */
+  --bg-dark: #f1f5f9;
+  --text-main: #1e293b;
+}
+
+/* 1. Hero Section */
+.mix-hero-section {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  color: #ffffff;
+  padding: 3.5rem 1.5rem 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.mix-hero-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(201, 125, 78, 0.25) 0%, rgba(0, 0, 0, 0) 70%);
+  pointer-events: none;
+}
+
+.mix-hero-container {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.mix-badge {
+  display: inline-block;
+  background: rgba(201, 125, 78, 0.2);
+  color: #fdba74;
+  border: 1px solid rgba(251, 146, 60, 0.3);
+  padding: 0.4rem 1.1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.mix-hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.75rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+  letter-spacing: -0.5px;
+}
+
+.mix-hero-desc {
+  font-size: 1.05rem;
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin: 0 auto;
+  max-width: 650px;
+}
+
+/* 2. Workspace Layout */
+.mix-workspace-container {
+  max-width: 1280px;
+  margin: -1.5rem auto 4rem;
+  padding: 0 1.5rem;
+  position: relative;
+  z-index: 10;
+}
+
+.mix-layout-grid {
+  display: grid;
+  grid-template-columns: 460px 1fr;
+  gap: 2rem;
+}
+
+@media (max-width: 1024px) {
+  .mix-layout-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 1.75rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.panel-header h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.panel-header h2 i {
+  color: var(--color-brand-primary);
+}
+
+.canvas-action-btns {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.btn-random-look {
+  background: linear-gradient(135deg, #c97d4e 0%, #e0915c 100%);
+  color: #ffffff;
+  border: none;
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(201, 125, 78, 0.25);
+  transition: all 0.2s ease;
+}
+
+.btn-random-look:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(201, 125, 78, 0.35);
+}
+
+.btn-reset-look {
+  background: #f1f5f9;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-reset-look:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.outfit-slot-card.active-slot {
+  border-color: var(--color-brand-primary);
+  background: #fdf8f5;
+  box-shadow: 0 0 0 3px rgba(201, 125, 78, 0.2), 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+.item-count-badge {
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.35rem 0.8rem;
+  border-radius: 20px;
+}
+
+/* 3. Outfit Preview Canvas (Left Column) */
+.outfit-preview-canvas {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: #f8fafc;
+  border: 2px dashed #cbd5e1;
+  border-radius: 16px;
+  padding: 1.25rem;
+}
+
+.outfit-slot-card {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 0.85rem;
+  position: relative;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.outfit-slot-card:hover {
+  border-color: #cbd5e1;
+  transform: translateY(-2px);
+}
+
+.slot-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.slot-content-empty {
+  font-size: 0.88rem;
+  color: #94a3b8;
+  padding: 0.75rem;
+  text-align: center;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px dashed #cbd5e1;
+}
+
+.slot-content-filled {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.slot-content-filled img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.slot-details strong {
+  display: block;
+  font-size: 0.95rem;
+  color: #0f172a;
+  margin-bottom: 0.2rem;
+}
+
+.slot-details span {
+  font-size: 0.85rem;
+  color: var(--color-brand-primary);
+  font-weight: 700;
+}
+
+.slot-details small {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.15rem 0.5rem;
+  background: #f1f5f9;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+/* Harmony Score Box */
+.harmony-score-box {
+  margin-top: 1.5rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.score-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.score-top-row i {
+  color: var(--color-brand-primary);
+}
+
+.score-track {
+  height: 12px;
+  background: #e2e8f0;
+  border-radius: 6px;
+  margin: 0.75rem 0;
+  overflow: hidden;
+}
+
+.score-bar {
+  height: 100%;
+  background: #2d6a4f;
+  border-radius: 6px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.score-feedback {
+  font-size: 0.85rem;
+  color: #475569;
+  margin: 0 0 1rem;
+  line-height: 1.4;
+}
+
+.total-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-top: 1px dashed #e2e8f0;
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+.total-price-row strong {
+  font-size: 1.35rem;
+  color: #0f172a;
+}
+
+.btn-add-full-look {
+  width: 100%;
+  padding: 0.95rem;
+  border-radius: 12px;
+  background: #0f172a;
+  color: #ffffff;
+  border: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
+}
+
+.btn-add-full-look:hover {
+  background: var(--color-brand-primary);
+  box-shadow: 0 12px 28px rgba(201, 125, 78, 0.35);
+  transform: translateY(-2px);
+}
+
+/* 4. Outfit Picker (Right Column) */
+.season-filter-bar {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.season-filter-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.season-filter-btn.active {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.category-tabs-bar {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid #f1f5f9;
+}
+
+.cat-tab-btn {
+  flex: 1;
+  padding: 0.75rem 0.5rem;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s;
+}
+
+.cat-tab-btn.active {
+  color: var(--color-brand-primary);
+}
+
+.cat-tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--color-brand-primary);
+  border-radius: 3px 3px 0 0;
+}
+
+/* Products Grid */
+.products-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 1rem;
+  max-height: 560px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.picker-item-card {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 0.75rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.picker-item-card:hover {
+  border-color: var(--color-brand-primary);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.picker-item-card.active {
+  border-color: var(--color-brand-primary);
+  background: #fff7ed;
+}
+
+.picker-item-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 0.6rem;
+}
+
+.picker-season-tag {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  padding: 0.2rem 0.55rem;
+  border-radius: 12px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+}
+
+.picker-item-info h4 {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.3rem;
+  line-height: 1.3;
+}
+
+.picker-item-info p {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-brand-primary);
+  margin: 0;
+}

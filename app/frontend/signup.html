@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -79,25 +79,7 @@
     </main>
 
     <!-- Sign up form submission script -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const signupForm = document.querySelector('.signup--form');
-            if (signupForm) {
-                signupForm.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    const emailInput = document.getElementById('email');
-                    const emailVal = emailInput ? emailInput.value.trim() : '';
-                    const nameVal = emailVal ? emailVal.split('@')[0] : 'New Member';
-
-                    localStorage.setItem('isLoggedIn', 'true');
-                    localStorage.setItem('userName', nameVal);
-                    localStorage.setItem('userRole', 'customer');
-
-                    alert('🎉 สมัครสมาชิกสำเร็จ! ยินดีต้อนรับเข้าสู่ ColoristShop');
-                    window.location.href = 'account.html';
-                });
-            }
-        });
-    </script>
+    <!-- External Signup JavaScript -->
+    <script src="signup.js"></script>
 </body>
 </html>

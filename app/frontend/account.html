@@ -16,6 +16,7 @@
     
     <!-- Custom Account Stylesheet -->
     <link rel="stylesheet" href="account.css">
+    <link rel="stylesheet" href="features-innovations.css">
 </head>
 <body>
     <div class="page-wrapper">
@@ -58,6 +59,72 @@
         </div>
     </dl>
     </section>
+
+    <!-- Personal Color Digital Passport Widget -->
+    <div class="cs-passport-widget" style="background: linear-gradient(135deg, #1e293b, #0f172a); color: #fff; border-radius: 16px; padding: 1.2rem; margin-top: 1rem; border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 10px 25px rgba(0,0,0,0.3);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+            <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #fbbf24; font-weight: 700;">🍂 Autumn Warm VIP Pass</span>
+            <i class="fa-solid fa-passport" style="color: #fbbf24; font-size: 1.2rem;"></i>
+        </div>
+        <h4 style="margin: 0 0 0.2rem; font-size: 1.1rem; color: #fff;">Autumn Gurll</h4>
+        <p style="margin: 0 0 0.8rem; font-size: 0.78rem; color: #94a3b8;">Personal Palette Code: #AUTUMN-9821</p>
+        <div style="display: flex; gap: 0.4rem; margin-bottom: 0.8rem;">
+            <span style="width: 22px; height: 22px; border-radius: 50%; background: #cc5500; display: inline-block;" title="Burnt Orange"></span>
+            <span style="width: 22px; height: 22px; border-radius: 50%; background: #e1ad01; display: inline-block;" title="Mustard Yellow"></span>
+            <span style="width: 22px; height: 22px; border-radius: 50%; background: #1e4620; display: inline-block;" title="Forest Green"></span>
+            <span style="width: 22px; height: 22px; border-radius: 50%; background: #8b4513; display: inline-block;" title="Warm Brown"></span>
+        </div>
+        <div style="background: rgba(255,255,255,0.08); padding: 0.6rem; border-radius: 8px; font-size: 0.75rem; display: flex; justify-content: space-between;">
+            <span>✨ Daily Lucky Color:</span>
+            <strong style="color: #fbbf24;">Mustard Gold (#E1AD01)</strong>
+        </div>
+    </div>
+
+    <!-- Admin Seasonal Demographics Analytics Widget -->
+    <div class="cs-admin-analytics-widget" style="background: #ffffff; border-radius: 16px; padding: 1.2rem; margin-top: 1rem; border: 1px solid #e2e8f0; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+        <h4 style="margin: 0 0 0.8rem; font-size: 0.95rem; font-weight: 700; color: #1e293b;"><i class="fa-solid fa-chart-pie" style="color:#c97d4e;"></i> Admin Seasonal Analytics</h4>
+        <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.78rem;">
+            <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.2rem;">
+                    <span>🌸 Spring Season Users</span>
+                    <strong>42%</strong>
+                </div>
+                <div style="height: 6px; background: #e2e8f0; border-radius: 3px; overflow: hidden;">
+                    <div style="width: 42%; height: 100%; background: #ff7f50;"></div>
+                </div>
+            </div>
+            <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.2rem;">
+                    <span>☀️ Summer Season Users</span>
+                    <strong>28%</strong>
+                </div>
+                <div style="height: 6px; background: #e2e8f0; border-radius: 3px; overflow: hidden;">
+                    <div style="width: 28%; height: 100%; background: #ff007f;"></div>
+                </div>
+            </div>
+            <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.2rem;">
+                    <span>🍂 Autumn Season Users</span>
+                    <strong>18%</strong>
+                </div>
+                <div style="height: 6px; background: #e2e8f0; border-radius: 3px; overflow: hidden;">
+                    <div style="width: 18%; height: 100%; background: #cc5500;"></div>
+                </div>
+            </div>
+            <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.2rem;">
+                    <span>❄️ Winter Season Users</span>
+                    <strong>12%</strong>
+                </div>
+                <div style="height: 6px; background: #e2e8f0; border-radius: 3px; overflow: hidden;">
+                    <div style="width: 12%; height: 100%; background: #0047ab;"></div>
+                </div>
+            </div>
+        </div>
+        <div style="margin-top: 0.8rem; padding-top: 0.6rem; border-top: 1px dashed #e2e8f0; font-size: 0.75rem; color: #64748b;">
+            <i class="fa-solid fa-boxes-stacked"></i> <strong>Top Stock Swatch:</strong> Coral Pink (#FF7F50)
+        </div>
+    </div>
     </header>
 
     <!-- Left Navigation Menu -->
@@ -101,8 +168,13 @@
     <nav class="top-nav-bar" aria-label="Main Store Quick Navigation">
     <ul class="top-nav-list">
         <li>
-            <a href="#homepage" class="nav-tab">
+            <a href="homepage.html" class="nav-tab">
                 <i class="fa-solid fa-house" aria-hidden="true"></i> Home Page
+            </a>
+        </li>
+        <li>
+            <a href="mix-match.html" class="nav-tab">
+                <i class="fa-solid fa-layer-group" aria-hidden="true"></i> Mix & Match
             </a>
         </li>
         <li>
@@ -325,11 +397,8 @@
     <header class="wishlist-header">
         <h2 class="wishlist-title"><i class="fa-regular fa-heart"></i> Your Wishlist</h2>
     </header>
-    <div class="wishlist-empty-card">
-        <i class="fa-solid fa-heart-circle-plus wishlist-empty-icon"></i>
-        <h3>Your wishlist is empty</h3>
-        <p>Explore items and save your favorite outfits here!</p>
-        <a href="#shopping" class="btn-shop-now"><i class="fa-solid fa-bag-shopping"></i> Start Shopping</a>
+    <div id="wishlistItemsContainer">
+        <!-- Dynamic wishlist cards or empty state -->
     </div>
     </section>
 
@@ -360,7 +429,90 @@
 
                 if (historyPanel) historyPanel.style.display = (tabName === 'history' ? 'flex' : 'none');
                 if (walletPanel) walletPanel.style.display = (tabName === 'wallet' ? 'flex' : 'none');
-                if (wishlistPanel) wishlistPanel.style.display = (tabName === 'wishlist' ? 'flex' : 'none');
+                if (wishlistPanel) {
+                    wishlistPanel.style.display = (tabName === 'wishlist' ? 'flex' : 'none');
+                    if (tabName === 'wishlist') renderWishlist();
+                }
+            }
+
+            // Wishlist Engine
+            let allProductsCache = [];
+            async function loadWishlistProducts() {
+                if (allProductsCache.length > 0) return allProductsCache;
+                try {
+                    try {
+                        const resApi = await fetch('http://localhost:5000/api/products');
+                        const data = await resApi.json();
+                        if (data && data.success) allProductsCache = data.data;
+                    } catch(errApi) {
+                        const res = await fetch('../backend/data/products.json');
+                        allProductsCache = await res.json();
+                    }
+                } catch(e) {
+                    console.error("Failed to load products database", e);
+                }
+                return allProductsCache;
+            }
+
+            async function renderWishlist() {
+                const container = document.getElementById('wishlistItemsContainer');
+                if (!container) return;
+
+                container.innerHTML = `<div style="text-align: center; padding: 3rem; color: var(--text-secondary);"><i class="fa-solid fa-circle-notch fa-spin"></i> กำลังโหลดรายการโปรด...</div>`;
+
+                const wishlistIds = JSON.parse(localStorage.getItem('colorist_wishlist') || '[]');
+                if (wishlistIds.length === 0) {
+                    renderEmptyWishlist();
+                    return;
+                }
+
+                const products = await loadWishlistProducts();
+                const matched = products.filter(p => wishlistIds.includes(p.id));
+
+                if (matched.length === 0) {
+                    renderEmptyWishlist();
+                    return;
+                }
+
+                container.innerHTML = `
+                    <div class="wishlist-grid">
+                        ${matched.map(p => `
+                            <div class="wishlist-card" id="wishlist-card-${p.id}">
+                                <div class="wishlist-img-box">
+                                    <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null; this.src='images/defaults/${p.targetSeason || 'spring'}-product.png';">
+                                    <button class="wishlist-remove-btn" onclick="removeFromWishlist('${p.id}')" title="ลบออกจากรายการโปรด">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </div>
+                                <div class="wishlist-info">
+                                    <h4>${p.name}</h4>
+                                    <p>฿${p.price.toLocaleString()}</p>
+                                    <a href="view-all.html?search=${encodeURIComponent(p.name)}" class="btn-wishlist-view">ดูรายละเอียดสินค้า</a>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            function renderEmptyWishlist() {
+                const container = document.getElementById('wishlistItemsContainer');
+                if (!container) return;
+                container.innerHTML = `
+                    <div class="wishlist-empty-card">
+                        <i class="fa-solid fa-heart-circle-plus wishlist-empty-icon"></i>
+                        <h3>ไม่มีสินค้าในรายการโปรด</h3>
+                        <p>ค้นหาและเลือกชมสินค้าเฉดสีของคุณเพื่อเพิ่มรายการโปรดที่นี่</p>
+                        <a href="view-all.html" class="btn-shop-now"><i class="fa-solid fa-bag-shopping"></i> ไปช้อปปิ้งกันเลย</a>
+                    </div>
+                `;
+            }
+
+            window.removeFromWishlist = function(id) {
+                let wishlistIds = JSON.parse(localStorage.getItem('colorist_wishlist') || '[]');
+                wishlistIds = wishlistIds.filter(itemId => itemId !== id);
+                localStorage.setItem('colorist_wishlist', JSON.stringify(wishlistIds));
+                renderWishlist();
             }
 
             // Click listener for left sidebar menu links
@@ -471,7 +623,21 @@
                     }, 2000);
                 });
             }
+
+            // Sign out button handler to clear session
+            const signOutBtn = document.getElementById('signOutBtn');
+            if (signOutBtn) {
+                signOutBtn.addEventListener('click', function() {
+                    localStorage.removeItem('isLoggedIn');
+                    localStorage.removeItem('userName');
+                    localStorage.removeItem('userRole');
+                    localStorage.removeItem('userId');
+                    localStorage.removeItem('colorist_user');
+                    localStorage.removeItem('userAvatar');
+                });
+            }
         });
     </script>
+    <script src="features-innovations.js"></script>
 </body>
 </html>
