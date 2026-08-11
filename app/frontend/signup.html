@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="signup.css">
     <title>ColoristShop-signup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link 
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&family=Caveat:wght@600&display=swap"
+    rel="stylesheet"/>
 </head>
 <body>
     <!--Navbar-->
@@ -12,10 +17,16 @@
         <div class="navbar--container">
             <div class="navbar--container--left">
                 <a href="homepage.html" class="navbar--logo">COLORIST<span>SHOP.</span></a>
-                <a href="signup.html" class="navbar--signup">sign up</a>
+            </div>
+            <div class="navbar--container--center">
+                <a href="#">ค้นหา</a>
+                <a href="shop" class="navbar--link">Shop</a>
+                <a href="ourus" class="navbar--link">OUR CREW</a>
+                <a href="contect" class="navbar--link">Contact</a>
             </div>
             <div class="navbar--container--right">
-                <a href="homepage.html" class="navbar--link">Home</a>
+                <a href="homepage.html" class="navbar--link">Mix&Match</a>
+                <a href="#">รายการที่อยากได้</a>
                 <a href="TEST-signin.html" class="navbar--link">Sign In</a>
             </div>
         </div>
@@ -79,7 +90,77 @@
     </main>
 
     <!-- Sign up form submission script -->
-    <!-- External Signup JavaScript -->
-    <script src="signup.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const signupForm = document.querySelector('.signup--form');
+            if (signupForm) {
+                signupForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const emailInput = document.getElementById('email');
+                    const emailVal = emailInput ? emailInput.value.trim() : '';
+                    const nameVal = emailVal ? emailVal.split('@')[0] : 'New Member';
+
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('userName', nameVal);
+                    localStorage.setItem('userRole', 'customer');
+
+                    alert('🎉 สมัครสมาชิกสำเร็จ! ยินดีต้อนรับเข้าสู่ ColoristShop');
+                    window.location.href = 'account.html';
+                });
+            }
+        });
+    </script>
+<!-- ส่วนท้าย (Footer) -->
+    <footer class="footer">
+        <div class="footer-region">
+            <a href="#">THAILAND • ไทย &rarr;</a>
+        </div>
+
+        <div class="footer-social">
+            <a href="#">INSTAGRAM</a>
+            <a href="#">FACEBOOK</a>
+            <a href="#">YOUTUBE</a>
+            <a href="#">TIKTOK</a>
+            <a href="#">SPOTIFY</a>
+            <a href="#">PINTEREST</a>
+            <a href="#">X</a>
+            <a href="#">LINKEDIN</a>
+        </div>
+
+        <div class="footer-links">
+            <div class="link-column">
+                <a href="#">ความช่วยเหลือ</a>
+                <a href="#">การซื้อของฉัน</a>
+                <a href="#">การส่งคืน</a>
+            </div>
+            <div class="link-column">
+                <a href="#">บริษัท</a>
+                <a href="#">ColoristShop</a>
+            </div>
+            <div class="link-column">
+                <a href="#">แฟรนไชส์</a>
+                <a href="#">แผนผังเว็บไซต์</a>
+            </div>
+            <div class="link-column">
+                <a href="#">ความรับผิดชอบ</a>
+                <a href="#">ร้านค้า</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="legal-links">
+                <a href="#">นโยบายความเป็นส่วนตัวและคุกกี้</a>
+                <a href="#">ข้อกำหนดและเงื่อนไข</a>
+                <a href="#">วิถีทางทางจริยธรรม</a>
+            </div>
+            <div class="copyright">
+                <!--<p>&copy; 2026 MANGO สงวนลิขสิทธิ์</p>-->
+            </div>
+        </div>
+    </footer>
+
+    <!-- ปุ่มแชทมุมขวาล่าง -->
+    <button class="chat-btn">💬</button>
+
 </body>
 </html>
